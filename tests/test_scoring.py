@@ -110,3 +110,11 @@ def test_cross_consistency_observes_analyses_without_inventing_external_sources(
     with pytest.raises(ValidationError): CriterionScore.model_validate(data)
     data['evidence_kind']='assessment'
     with pytest.raises(ValidationError): CriterionScore.model_validate(data)
+
+
+@pytest.mark.parametrize('criterion',['evidence_strength','cross_consistency','delivery_readiness','public_value'])
+def test_all_four_judge_criteria_use_internal_assessment_provenance(ready,criterion):
+    data=next(s.model_dump() for s in ready.judge_review.scores if s.criterion==criterion)
+    for kind in ('observed','assessment'):
+        data.update(evidence_kind=kind,source_ids=[])
+        assert CriterionScore.model_validate(data).evidence_kind=='assessment'

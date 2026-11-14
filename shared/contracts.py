@@ -151,11 +151,11 @@ class CriterionScore(Contract):
     def check_criterion(self):
         if self.criterion not in CRITERIA:
             raise ValueError("Unknown scoring criterion")
-        # Consistency is observed in the supplied analyst replies, not an external source.
-        if self.criterion == "cross_consistency" and self.evidence_kind == "observed" and not self.source_ids:
+        # Judge criteria assess the supplied analyses and inputs, not new external observations.
+        if CRITERIA[self.criterion]["group"] == "judge" and self.evidence_kind == "observed" and not self.source_ids:
             self.evidence_kind = "assessment"
-        if self.evidence_kind == "assessment" and self.criterion != "cross_consistency":
-            raise ValueError("Internal assessment provenance is reserved for cross-consistency")
+        if self.evidence_kind == "assessment" and CRITERIA[self.criterion]["group"] != "judge":
+            raise ValueError("Internal assessment provenance is reserved for Judge criteria")
         if self.evidence_kind == "observed" and not self.source_ids:
             raise ValueError("Observed scoring evidence needs a source")
         return self
