@@ -10,6 +10,90 @@ All four receive the complete original proposal, prepared context (including all
 manual comparables), backend budget figures and optional previous `JudgeReview`.
 Only the system prompt differs. No analyst reads another analyst's result.
 
+## What data do we feed the analysts?
+
+The same ordinary JSON payload goes to all four calls. The prompts in
+`shared/prompts.py` tell each role which fields to prioritize; no separate data
+pipeline or model tools are needed.
+
+| Payload field | Contents | Origin |
+| --- | --- | --- |
+| `proposal` | Description, location, estimated cost, available budget, currency, goals; capacity can be stated in the description | Current form input |
+| `context.region_summary` | Brief regional context relevant to this proposal | Prepared local JSON |
+| `context.demand_notes` | Visitor need, seasonality, occupancy/overflow, alternatives and the observation's site/period where available | Prepared local JSON |
+| `context.location_environment_notes` | Access, trails/services, facilities, ownership, permits and environmental constraints, including explicit unknowns | Prepared local JSON |
+| `context.cost_notes` | What the capital estimate includes; operating/maintenance costs, operator and benefit/revenue assumptions if known | Prepared local JSON |
+| `context.funding_notes` | Budget status, committed versus possible funding, grant conditions and exclusions | Prepared local JSON |
+| `context.similar_projects` | About three manually selected projects: description, location, amount, currency, and whether the amount is a total cost or a grant | Prepared local JSON |
+| `context.sources` | Source IDs, titles and optional URLs; actual supporting facts must be in the notes/project text | Prepared local JSON |
+| `budget_figures` | Current cost, budget, currency and backend-computed gap; missing amounts remain null | Backend before model calls |
+| `judge_feedback` | Null initially, previous Judge review on a full repeat | Runner |
+
+Each note/project carries `kind: observed/assumed/synthetic` and `source_ids`.
+The models do not open source links, fetch datasets or search for comparables.
+Current form money and backend figures take precedence over stale narrative notes.
+
+| Role | Main decision | Most useful prepared evidence |
+| --- | --- | --- |
+| Demand | Is there need for this facility and scale? | Site/season observations, existing capacity/alternatives, visitor problem |
+| Location | Does the site fit, and which site constraints remain? | Access, parcel/site detail, facilities, ownership, environmental/permit notes |
+| Economics | Do benefits justify investment and ongoing operation? | Cost scope, maintenance/operator, demand, supplied income or public benefits |
+| Budget | Can the entered proposal fit the available funding? | Cost/budget/gap, funding commitment and conditions |
+
+### What is actually in the current example?
+
+`examples/proposal.json` describes a hypothetical Poloniny trailhead parking
+project costing **EUR 120,000** with **EUR 90,000** available. The backend gap is
+**EUR 30,000**. No capacity or actual parcel is specified.
+
+`examples/context.json` is a contract/demo fixture: **demand_notes is empty**,
+road access is only assumed, ownership/permits/environmental conditions are
+unverified, operating costs are absent, and no additional grant is promised.
+All three comparables are fictional: a EUR 100,000 total-cost parking example,
+a EUR 40,000 grant-only information point, and a trailhead example with no amount.
+Its only source is `demo-scenario`, with no external URL. These are not real
+local observations or historical project records.
+
+That input supports a negative Budget verdict for the current funding scenario.
+Demand should remain unknown; the other roles should report useful partial
+findings and unknowns rather than invent feasibility, economic returns or permits.
+These are expected interpretations, not evidence of a live model evaluation.
+
+### Smallest useful prepared pack for the parking demonstration
+
+Keep the existing schema. Replace the fixture with #20's prepared local context,
+or select that context in the runner when integrated. For one site, a few concise
+notes are enough:
+
+- Demand: one site/season-specific observation about parking use or overflow and
+  existing alternatives. Put the observation period and scope in the note text.
+- Location: a site description and known road/trail access, plus explicit known
+  or unknown ownership, permit and environmental conditions.
+- Economics: the supplied capital-cost scope, a maintenance/operator note and
+  the intended public benefit; include income only if supplied.
+- Budget: what the entered available budget represents and any funding conditions.
+- Comparables: about three selected descriptions with their actual amount type;
+  include outcomes only when the supplied material documents them.
+
+If observations are unavailable for the hackathon, explicit synthetic scenario
+notes are acceptable; keep that label in the analysis. Do not turn fictional data
+into observed notes, require live integrations, or invent numbers to fill gaps.
+This checklist describes useful inputs, not additional backend validation rules.
+
+## Prompt decision rules
+
+Each prompt gives one decision question, relevant evidence, role boundaries and
+concrete verdict criteria. Findings connect a supplied fact to a municipal decision;
+missing-data items name the next confirmation that could change it. Public benefit
+can matter without ticket revenue. Unknown demand differs from demonstrated lack
+of demand; unknown permits differ from a documented prohibition. A known budget
+gap remains a negative funding result even when other evidence is incomplete.
+
+The four prompts retain the existing `AnalystResult` schema, Slovak text, tool-free
+calls and bounded-repeat behavior. Source-backed findings cite supplied IDs inline;
+proposal/budget findings name their input fields rather than borrowing unrelated
+citations. Assumed/synthetic conclusions must be labeled as scenario assessments.
+
 ## Claude client handoff (#2)
 
 Pass the real async Claude wrapper using the required `call_llm` keyword argument.
@@ -25,8 +109,9 @@ retrieval or code execution. Disable SDK automatic retries (`max_retries=0`) so
 #13 can enforce the agreed one-retry allowance. This module imports no provider SDK
 and does not depend on the unrelated synchronous request parser.
 
-The real client and `/assess` runner remain #2/#13 work; this change does not add
-a second SDK client or claim an end-to-end live assessment is available yet.
+The real client is `backend/llm_client.py` from #2. The `/assess` runner remains
+#13 work; this change does not add a second SDK client or claim an end-to-end live
+assessment is available yet.
 
 ## Runner handoff (#13)
 
