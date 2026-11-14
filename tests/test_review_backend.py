@@ -24,7 +24,7 @@ from shared.review_prompts import JUDGE_PROMPT, RECOMMENDATION_PROMPT
 def review_provider(monkeypatch):
     for name in (
         "LLM_PROVIDER", "LLM_FAKE", "LLM_TIMEOUT", "ANTHROPIC_API_KEY",
-        "INVESTADVISOR_MODEL", "ANTHROPIC_BASE_URL", "ANTHROPIC_AUTH_TOKEN",
+        "INVESTADVISOR_MODEL", "ANTHROPIC_BASE_URL", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_WORKSPACE_ID",
     ):
         monkeypatch.delenv(name, raising=False)
     monkeypatch.setenv("ANTHROPIC_API_KEY", "unused-test-key")

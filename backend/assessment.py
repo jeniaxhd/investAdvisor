@@ -1,4 +1,4 @@
-"""Single-round assessment orchestration; real review adapters await Issue #11."""
+"""Parallel assessment with one technical retry and at most two full repeats."""
 
 import asyncio
 from collections.abc import Awaitable, Callable
@@ -11,6 +11,7 @@ from pydantic import ValidationError
 
 from backend.llm_client import LLMConfigurationError
 from investadvisor.analysts import ANALYSTS, CallLLM
+from investadvisor.review import unavailable_judge_review
 from shared.contracts import (
     AnalystResult, BudgetFigures, JudgeReview, PreparedContext, Proposal,
     Recommendation, Report, validate_source_ids,
@@ -18,8 +19,7 @@ from shared.contracts import (
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# Runner-local injection points for offline verification, not guessed #11 interfaces.
-# Production adapters must be written against #11's actual functions when available.
+# Small stage adapters keep provider injection shared by all six calls.
 JudgeCall = Callable[[dict[str, Any]], Awaitable[JudgeReview]]
 RecommendationCall = Callable[[dict[str, Any]], Awaitable[Recommendation]]
 ReviewStages = tuple[JudgeCall, RecommendationCall]
@@ -79,7 +79,7 @@ def load_saved_report(proposal: Proposal) -> Report:
 
 def _unavailable_analyst(role: str) -> AnalystResult:
     return AnalystResult(
-        role=role, availability="unavailable", error="Analytik nevrátil platnú odpoveď v rámci jedného pokusu.",
+        role=role, availability="unavailable", error="Analytik nevrátil platnú odpoveď ani po jednom opakovaní.",
         summary="Analýza nie je dostupná.", verdict="unknown", key_points=[],
         assumptions=[], missing_data=["Platná odpoveď analytika."], source_ids=[],
     )
@@ -87,17 +87,25 @@ def _unavailable_analyst(role: str) -> AnalystResult:
 
 async def run_analysts(
     proposal: Proposal, context: PreparedContext, figures: BudgetFigures, *, call_llm: CallLLM,
+    judge_feedback: JudgeReview | None = None,
 ) -> list[AnalystResult]:
     async def invoke(role, analyst):
-        result = AnalystResult.model_validate(await analyst(
-            proposal, context, figures, call_llm=call_llm, judge_feedback=None,
-        ))
-        if result.role != role or result.availability != "ok":
-            raise ValueError("Invalid analyst role or availability")
-        validate_source_ids(result, context)
-        return result
+        for attempt in range(2):
+            try:
+                result = AnalystResult.model_validate(await analyst(
+                    proposal, context, figures, call_llm=call_llm, judge_feedback=judge_feedback,
+                ))
+                if result.role != role or result.availability != "ok":
+                    raise ValueError("Invalid analyst role or availability")
+                validate_source_ids(result, context)
+                return result
+            except LLMConfigurationError:
+                raise
+            except Exception:
+                if attempt == 1:
+                    raise
 
-    # Wait for every sibling, including failures. No retry, hidden task or rerun.
+    # A retry belongs only to its failed role; successful siblings are retained.
     outcomes = await asyncio.gather(*(
         invoke(role, analyst) for role, analyst in ANALYSTS.items()
     ), return_exceptions=True)
@@ -115,9 +123,8 @@ async def run_assessment(
     proposal: Proposal, context: PreparedContext, *, call_llm: CallLLM,
     review_stages: ReviewStages,
 ) -> Report:
-    """Run once; injected review stages are currently available only in tests."""
+    """Keep original inputs fixed; MODIFY/REJECT repeat all analysts and Judge."""
     figures = calculate_budget(proposal)
-    results = await run_analysts(proposal, context, figures, call_llm=call_llm)
 
     def payload():
         # Fresh plain dictionaries protect original inputs from a stage's mutations.
@@ -129,16 +136,21 @@ async def run_assessment(
         }
 
     judge_call, recommendation_call = review_stages
-    try:
-        judge = JudgeReview.model_validate(await judge_call(payload()))
-    except asyncio.CancelledError:
-        raise
-    except Exception:
-        judge = JudgeReview(
-            availability="unavailable", error="Kontrola Judge zlyhala alebo nevrátila platnú odpoveď.",
-            status="INSUFFICIENT_EVIDENCE", project_outcome="INSUFFICIENT_EVIDENCE", issues=[],
-            summary="Kontrola Judge nie je dostupná.", limitations=["Výsledky neboli skontrolované Judge."],
+    judge = None
+    for round_number in range(1, 4):
+        results = await run_analysts(
+            proposal, context, figures, call_llm=call_llm, judge_feedback=judge,
         )
+        try:
+            judge = JudgeReview.model_validate(await judge_call(payload()))
+        except asyncio.CancelledError:
+            raise
+        except LLMConfigurationError:
+            raise AssessmentError("Konfigurácia LLM nie je platná. Skontrolujte nastavenia backendu.", 503) from None
+        except Exception:
+            judge = unavailable_judge_review()
+        if judge.availability == "unavailable" or judge.project_outcome not in {"MODIFY", "REJECT"}:
+            break
 
     if judge.availability == "unavailable":
         recommendation = Recommendation(
@@ -154,13 +166,15 @@ async def run_assessment(
             }))
         except asyncio.CancelledError:
             raise
+        except LLMConfigurationError:
+            raise AssessmentError("Konfigurácia LLM nie je platná. Skontrolujte nastavenia backendu.", 503) from None
         except Exception:
             raise AssessmentError("Záverečné odporúčanie zlyhalo alebo má neplatný formát.") from None
 
     try:
         return Report(
             proposal=proposal, context=context, results=results, judge_review=judge,
-            recommendation=recommendation, budget_figures=figures, mode="live", analysis_rounds=1,
+            recommendation=recommendation, budget_figures=figures, mode="live", analysis_rounds=round_number,
         )
     except ValidationError:
         raise AssessmentError("Výsledný report nezodpovedá spoločnému formátu.") from None

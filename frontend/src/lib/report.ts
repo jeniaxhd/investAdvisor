@@ -19,12 +19,12 @@ const outcomes = [
   "INSUFFICIENT_EVIDENCE",
 ] as const;
 const configuredTimeout = Number(
-  import.meta.env?.VITE_ASSESS_TIMEOUT_MS ?? 180000,
+  import.meta.env?.VITE_ASSESS_TIMEOUT_MS ?? 360000,
 );
 export const ASSESS_TIMEOUT_MS =
   Number.isFinite(configuredTimeout) && configuredTimeout >= 1000
     ? configuredTimeout
-    : 180000;
+    : 360000;
 const note = (value: unknown) =>
   object(value) &&
   typeof value.text === "string" &&
@@ -316,8 +316,17 @@ export async function requestAssessment(
     );
   }
   if (!response.ok) {
+    let detail: unknown;
+    try {
+      const errorBody: unknown = await response.json();
+      if (object(errorBody)) detail = errorBody.detail;
+    } catch {
+      // A proxy may return plain text; keep the status-based message below.
+    }
     throw new Error(
-      `Služba posúdenia vrátila HTTP ${response.status}. Skúste to znova alebo použite uložené demo.`,
+      typeof detail === "string" && detail.trim()
+        ? `${detail} (HTTP ${response.status}) Skúste to znova alebo použite uložené demo.`
+        : `Služba posúdenia vrátila HTTP ${response.status}. Skúste to znova alebo použite uložené demo.`,
     );
   }
   let data: unknown;
