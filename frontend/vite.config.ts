@@ -4,6 +4,7 @@ import react from "@vitejs/plugin-react";
 export default defineConfig({
   plugins: [react()],
   server: {
-    proxy: { "/assess": "http://127.0.0.1:8000" },
+    proxy: { "/recommend": "http://127.0.0.1:8000",
+      "/assess": "http://127.0.0.1:8000" },
   },
 });

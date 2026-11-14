@@ -16,6 +16,7 @@ from shared.contracts import (
     Proposal,
     Recommendation,
 )
+from shared.scoring import summarize_scores, outcome_for
 from shared.review_prompts import JUDGE_PROMPT, RECOMMENDATION_PROMPT
 
 from .analysts import CallLLM
@@ -76,7 +77,13 @@ async def review_analyses(
         raise JudgeResponseError(
             "Nedostupnosť Judge musí vyhodnotiť backend, nie model."
         )
-    return review
+    if len(review.scores) != 20:
+        raise JudgeResponseError("Judge musí ohodnotiť všetkých 20 kritérií.")
+    known_sources = {source.id for source in context.sources}
+    if any(set(score.source_ids) - known_sources for score in review.scores):
+        raise JudgeResponseError("Judge uviedol neznámy zdroj hodnotenia.")
+    summary = summarize_scores(review, budget_figures, results)
+    return review.model_copy(update={"project_outcome": outcome_for(summary)})
 
 
 def unavailable_judge_review() -> JudgeReview:
@@ -119,6 +126,9 @@ async def make_recommendation(
                 "Výsledky neboli skontrolované; nejde o schválenie ani zamietnutie investície.",
             ],
         )
+    summary = summarize_scores(judge_review, budget_figures, results)
+    expected_outcome = outcome_for(summary)
+    payload["scoring"] = summary.model_dump(mode="json")
     payload["judge_review"] = judge_review.model_dump(mode="json")
     response = await call_llm(RECOMMENDATION_PROMPT, payload)
     try:
@@ -133,13 +143,8 @@ async def make_recommendation(
         raise RecommendationResponseError(
             "Odporúčanie musí uviesť 2 až 4 dôvody, najviac 3 ďalšie kroky a obmedzenia."
         )
-    support_allowed = (
-        judge_review.project_outcome == "SUPPORT"
-        and judge_review.status != "INSUFFICIENT_EVIDENCE"
-        and not any(issue.severity == "error" for issue in judge_review.issues)
-    )
-    if recommendation.outcome == "SUPPORT" and not support_allowed:
+    if recommendation.outcome != expected_outcome:
         raise RecommendationResponseError(
-            "Odporúčanie SUPPORT odporuje výsledku alebo nevyriešeným výhradám Judge."
+            "Odporúčanie odporuje vypočítanému skóre alebo kritickým prekážkam Judge."
         )
     return recommendation

@@ -1,0 +1,625 @@
+{
+  "proposal": {
+    "description": "Syntetický scenár pripravenej 8-lôžkovej chaty v Novej Sedlici: predpokladáme doložený pozemok, súhlasy, dopyt, siete, správcu a úplný odhad 240 000 EUR. Tieto predpoklady nie sú overené skutočnosti.",
+    "location": "Nová Sedlica, okres Snina, Poloniny",
+    "estimated_cost": 240000,
+    "available_budget": 300000,
+    "currency": "EUR",
+    "goals": [
+      "Malé ubytovanie pre turistov a rodiny",
+      "Miestne služby a šetrné osvetlenie",
+      "Preveriť potrebu ďalších 8 lôžok"
+    ]
+  },
+  "context": {
+    "region_summary": {
+      "text": "Pripravený príklad: malá turistická chata v obci Nová Sedlica, okres Snina, Prešovský kraj. Obec je východiskom trás na Kremenec a Riabu skalu. Ide o obecný kontext, nie vybraný stavebný pozemok. Overené 14.11.2026; nedatované webové opisy nemusia zobrazovať aktuálnu prevádzku.",
+      "kind": "observed",
+      "source_ids": [
+        "np-info-sedlica"
+      ]
+    },
+    "demand_notes": [
+      {
+        "text": "Existujúce zariadenia majú doložené výsledky za rok 2024 (pozri statistics): Kyčera 4 hostia / 6 prenocovaní; Grófske chyžky 106 / 221; informačné stredisko 119 / 255. Údaje sa týkajú len týchto troch zariadení; nie celého trhu ani neuspokojeného dopytu.",
+        "kind": "observed",
+        "source_ids": [
+          "np-annual-2024"
+        ]
+      },
+      {
+        "text": "Miestny obecný prehľad uvádza Penzión Kremenec (pavilóny 14 a 21 miest) a Hostinec Beskyd (9 miest). Existujúca ponuka je konkurenciou aj možným partnerom. Obecný opis nie je úplný aktuálny register; nesčítavajte ho s inými exportmi.",
+        "kind": "observed",
+        "source_ids": [
+          "obec-sedlica"
+        ]
+      },
+      {
+        "text": "Chýba aktuálna obsadenosť komerčných chát podľa mesiacov, odmietnuté rezervácie, ceny a záujem o ďalších 8 lôžok. Prenocovania nie sú obsadené izbonoci. Bez počtu dostupných lôžkodní nemožno vypočítať obsadenosť.",
+        "kind": "assumed",
+        "source_ids": []
+      }
+    ],
+    "location_environment_notes": [
+      {
+        "text": "Informačné stredisko stojí v obci; poskytuje parkovanie a východisko trás na Kremenec a Riabu skalu. Jeho siete a prístup sa nesmú pripisovať navrhovanej parcele.",
+        "kind": "observed",
+        "source_ids": [
+          "np-info-sedlica"
+        ]
+      },
+      {
+        "text": "Kyčera má 4 lôžka, je približne 7,5 km od obce a 150 m od zelenej trasy. Bez elektrickej prípojky, voda zo studničky, prístup so sprievodom pracovníka parku. Odlúčenosť môže zvyšovať nároky na obsluhu; nejde o obmedzenie každej parcely v obci.",
+        "kind": "observed",
+        "source_ids": [
+          "np-kycera"
+        ]
+      },
+      {
+        "text": "Grófske chyžky majú 16 stálych lôžok; vodu zo studne, žumpu, agregát a kúrenie drevom. Vjazd vyžaduje povolenie správcu. Sú príkladom prevádzkových nárokov odľahlej chaty, nie vzorom automaticky povoleného riešenia.",
+        "kind": "observed",
+        "source_ids": [
+          "np-leopoldina"
+        ]
+      },
+      {
+        "text": "Pre nový objekt chýba parcela, vlastníctvo, územnoplánovací súlad, stanoviská ochrany prírody, voda, odpadové vody, energia a právne zabezpečený prístup. Dôkaz o zákaze ani povolení konkrétnej stavby nie je dodaný. Zámer preferuje už zastavanú časť obce; nejde o overenie jej hraníc.",
+        "kind": "assumed",
+        "source_ids": []
+      }
+    ],
+    "cost_notes": [
+      {
+        "text": "Modelový zámer: jedna približne 80 m² chata, 8 lôžok, samoobslužná kuchynka, kryté miesto na bicykle a tlmené tienené vonkajšie osvetlenie. Veľkosť a vybavenie sú návrh, nie existujúci objekt. Všetky aktuálne sumy berte z proposal a budget_figures.",
+        "kind": "synthetic",
+        "source_ids": [
+          "cottage-scenario"
+        ]
+      },
+      {
+        "text": "Historická ubytovacia tržba 2024: Kyčera 365,40 EUR, Grófske chyžky 4 502,50 EUR, informačné stredisko 3 383,70 EUR. Je to tržba, nie zisk; verejný správca a rozdielne podmienky obmedzujú prenos na súkromnú chatu. Prevádzkové náklady nie sú dodané.",
+        "kind": "observed",
+        "source_ids": [
+          "np-annual-2024"
+        ]
+      },
+      {
+        "text": "Chýba položkový stavebný rozpočet, kúpa pozemku, prípojky, vybavenie, dane, rezerva, údržba a správca. Náklady na výstavbu ani ROI sa nesmú odvodzovať z tržieb či počtu lôžok porovnateľných zariadení.",
+        "kind": "assumed",
+        "source_ids": []
+      }
+    ],
+    "funding_notes": [
+      {
+        "text": "Dostupný rozpočet v predvyplnenom zámere 240 000 EUR je modelový vstup; nejde o potvrdený úver, grant či obecné uznesenie. Použite vždy aktuálne proposal.available_budget. Odhad stavebných nákladov nie je dodaný; budget_gap preto môže zostať null.",
+        "kind": "synthetic",
+        "source_ids": [
+          "cottage-scenario"
+        ]
+      },
+      {
+        "text": "Pre túto chatu nie je doložená schválená dotácia ani oprávnenosť v otvorenej výzve. Rozpočtová dostupnosť a ekonomická životaschopnosť sú rôzne otázky.",
+        "kind": "assumed",
+        "source_ids": []
+      },
+      {
+        "text": "Len pre tento uložený syntetický scenár predpokladáme potvrdené zdroje 300 000 EUR, úplný odhad 240 000 EUR, súhlasy a siete, nezávisle doložený dopyt, prevádzkovateľa, ročné krytie údržby a rezervu. Tieto podklady nie sú reálne overené a nepatria do živého kontextu.",
+        "kind": "synthetic",
+        "source_ids": [
+          "cottage-scenario"
+        ]
+      }
+    ],
+    "similar_projects": [
+      {
+        "text": "Malá 4-lôžková horská chata. Podobný typ pobytu, odlišný prístup a technické vybavenie. Existujúca prevádzka; rok výstavby a investičná suma nie sú doložené.",
+        "kind": "observed",
+        "source_ids": [
+          "np-kycera"
+        ],
+        "title": "Horská chata Kyčera",
+        "location": "Nová Sedlica, Poloniny",
+        "amount": null,
+        "amount_type": "unknown",
+        "currency": null
+      },
+      {
+        "text": "Existujúca 16-lôžková chata; väčšia kapacita a odľahlá prevádzka. Porovnajte prístup a správu objektu. Rok výstavby a investičná suma nie sú doložené.",
+        "kind": "observed",
+        "source_ids": [
+          "np-leopoldina"
+        ],
+        "title": "Grófske chyžky / Leopoldina poľovnícka chata",
+        "location": "k. ú. Zboj pri Novej Sedlici",
+        "amount": null,
+        "amount_type": "unknown",
+        "currency": null
+      },
+      {
+        "text": "Existujúce ubytovanie v obci: 15 stálych lôžok a 8 prísteliek; v lete jedna 2-lôžková izba slúži infocentru. Väčší verejný objekt so zmiešanou funkciou; investičná suma a rok výstavby neznáme.",
+        "kind": "observed",
+        "source_ids": [
+          "np-info-sedlica"
+        ],
+        "title": "Informačné stredisko Nová Sedlica",
+        "location": "Nová Sedlica",
+        "amount": null,
+        "amount_type": "unknown",
+        "currency": null
+      }
+    ],
+    "sources": [
+      {
+        "id": "np-annual-2024",
+        "title": "NP Poloniny: výročná správa 2024, s. 40 (vyhotovená február 2025; webový súbor 2026)",
+        "url": "https://www.nppoloniny.sk/wp-content/uploads/2026/04/Vyrocna-sprava-NP-Poloniny-2024-1.pdf"
+      },
+      {
+        "id": "np-kycera",
+        "title": "NP Poloniny: Horská chata Kyčera, nedatovaný opis; overené 14.11.2026",
+        "url": "https://www.nppoloniny.sk/horska-chata-kycera/"
+      },
+      {
+        "id": "np-leopoldina",
+        "title": "NP Poloniny: Leopoldina poľovnícka chata, nedatovaný opis; overené 14.11.2026",
+        "url": "https://www.nppoloniny.sk/leopoldina-polovnicka-chata/"
+      },
+      {
+        "id": "np-info-sedlica",
+        "title": "NP Poloniny: Informačné stredisko Nová Sedlica, nedatovaný opis; overené 14.11.2026",
+        "url": "https://www.nppoloniny.sk/informacne-stredisko-nova-sedlica/"
+      },
+      {
+        "id": "obec-sedlica",
+        "title": "Obec Nová Sedlica: Súčasnosť, nedatovaný obecný opis; overené 14.11.2026",
+        "url": "https://www.obecnovasedlica.sk/sucasnost"
+      },
+      {
+        "id": "cottage-scenario",
+        "title": "Modelový zámer 8-lôžkovej chaty; rozsah a rozpočet sú ilustračné, parcela nevybraná",
+        "url": null
+      }
+    ],
+    "statistics": [
+      {
+        "text": "Historické vykázané údaje jedného zariadenia; bez dôkazu zisku alebo celkovej obsadenosti.",
+        "kind": "observed",
+        "source_ids": [
+          "np-annual-2024"
+        ],
+        "label": "Ubytovaní hostia",
+        "value": 4,
+        "unit": "osôb",
+        "period": "2024",
+        "scope": "Kyčera"
+      },
+      {
+        "text": "Historické vykázané údaje jedného zariadenia; bez dôkazu zisku alebo celkovej obsadenosti.",
+        "kind": "observed",
+        "source_ids": [
+          "np-annual-2024"
+        ],
+        "label": "Prenocovania",
+        "value": 6,
+        "unit": "prenocovaní",
+        "period": "2024",
+        "scope": "Kyčera"
+      },
+      {
+        "text": "Historické vykázané údaje jedného zariadenia; bez dôkazu zisku alebo celkovej obsadenosti.",
+        "kind": "observed",
+        "source_ids": [
+          "np-annual-2024"
+        ],
+        "label": "Tržby za ubytovanie",
+        "value": 365.4,
+        "unit": "EUR",
+        "period": "2024",
+        "scope": "Kyčera"
+      },
+      {
+        "text": "Historické vykázané údaje jedného zariadenia; bez dôkazu zisku alebo celkovej obsadenosti.",
+        "kind": "observed",
+        "source_ids": [
+          "np-annual-2024"
+        ],
+        "label": "Ubytovaní hostia",
+        "value": 106,
+        "unit": "osôb",
+        "period": "2024",
+        "scope": "Grófske chyžky"
+      },
+      {
+        "text": "Historické vykázané údaje jedného zariadenia; bez dôkazu zisku alebo celkovej obsadenosti.",
+        "kind": "observed",
+        "source_ids": [
+          "np-annual-2024"
+        ],
+        "label": "Prenocovania",
+        "value": 221,
+        "unit": "prenocovaní",
+        "period": "2024",
+        "scope": "Grófske chyžky"
+      },
+      {
+        "text": "Historické vykázané údaje jedného zariadenia; bez dôkazu zisku alebo celkovej obsadenosti.",
+        "kind": "observed",
+        "source_ids": [
+          "np-annual-2024"
+        ],
+        "label": "Tržby za ubytovanie",
+        "value": 4502.5,
+        "unit": "EUR",
+        "period": "2024",
+        "scope": "Grófske chyžky"
+      },
+      {
+        "text": "Historické vykázané údaje jedného zariadenia; bez dôkazu zisku alebo celkovej obsadenosti.",
+        "kind": "observed",
+        "source_ids": [
+          "np-annual-2024"
+        ],
+        "label": "Ubytovaní hostia",
+        "value": 119,
+        "unit": "osôb",
+        "period": "2024",
+        "scope": "Informačné stredisko Nová Sedlica"
+      },
+      {
+        "text": "Historické vykázané údaje jedného zariadenia; bez dôkazu zisku alebo celkovej obsadenosti.",
+        "kind": "observed",
+        "source_ids": [
+          "np-annual-2024"
+        ],
+        "label": "Prenocovania",
+        "value": 255,
+        "unit": "prenocovaní",
+        "period": "2024",
+        "scope": "Informačné stredisko Nová Sedlica"
+      },
+      {
+        "text": "Historické vykázané údaje jedného zariadenia; bez dôkazu zisku alebo celkovej obsadenosti.",
+        "kind": "observed",
+        "source_ids": [
+          "np-annual-2024"
+        ],
+        "label": "Tržby za ubytovanie",
+        "value": 3383.7,
+        "unit": "EUR",
+        "period": "2024",
+        "scope": "Informačné stredisko Nová Sedlica"
+      },
+      {
+        "text": "Stále lôžka podľa nedatovaného opisu; aktuálnu dostupnosť treba potvrdiť.",
+        "kind": "observed",
+        "source_ids": [
+          "np-kycera"
+        ],
+        "label": "Stála lôžková kapacita",
+        "value": 4,
+        "unit": "lôžok",
+        "period": "Nedatovaný opis; overené 14.11.2026",
+        "scope": "Kyčera"
+      },
+      {
+        "text": "Stále lôžka podľa nedatovaného opisu; aktuálnu dostupnosť treba potvrdiť.",
+        "kind": "observed",
+        "source_ids": [
+          "np-leopoldina"
+        ],
+        "label": "Stála lôžková kapacita",
+        "value": 16,
+        "unit": "lôžok",
+        "period": "Nedatovaný opis; overené 14.11.2026",
+        "scope": "Grófske chyžky"
+      },
+      {
+        "text": "Stále lôžka podľa nedatovaného opisu; aktuálnu dostupnosť treba potvrdiť.",
+        "kind": "observed",
+        "source_ids": [
+          "np-info-sedlica"
+        ],
+        "label": "Stála lôžková kapacita",
+        "value": 15,
+        "unit": "lôžok",
+        "period": "Nedatovaný opis; overené 14.11.2026",
+        "scope": "Informačné stredisko Nová Sedlica"
+      }
+    ]
+  },
+  "results": [
+    {
+      "role": "demand",
+      "availability": "ok",
+      "error": null,
+      "verdict": "positive",
+      "summary": "V tomto výlučne syntetickom scenári predpokladáme vyriešené podmienky danej oblasti.",
+      "key_points": [
+        "Podpora zámeru platí iba za predpokladov tohto uloženého scenára."
+      ],
+      "assumptions": [
+        "Uložená syntetická analýza modelového zámeru; nejde o živú odpoveď."
+      ],
+      "missing_data": [],
+      "source_ids": []
+    },
+    {
+      "role": "location",
+      "availability": "ok",
+      "error": null,
+      "verdict": "positive",
+      "summary": "V tomto výlučne syntetickom scenári predpokladáme vyriešené podmienky danej oblasti.",
+      "key_points": [
+        "Podpora zámeru platí iba za predpokladov tohto uloženého scenára."
+      ],
+      "assumptions": [
+        "Uložená syntetická analýza modelového zámeru; nejde o živú odpoveď."
+      ],
+      "missing_data": [],
+      "source_ids": []
+    },
+    {
+      "role": "economics",
+      "availability": "ok",
+      "error": null,
+      "verdict": "positive",
+      "summary": "V tomto výlučne syntetickom scenári predpokladáme vyriešené podmienky danej oblasti.",
+      "key_points": [
+        "Podpora zámeru platí iba za predpokladov tohto uloženého scenára."
+      ],
+      "assumptions": [
+        "Uložená syntetická analýza modelového zámeru; nejde o živú odpoveď."
+      ],
+      "missing_data": [],
+      "source_ids": []
+    },
+    {
+      "role": "budget",
+      "availability": "ok",
+      "error": null,
+      "verdict": "positive",
+      "summary": "V tomto výlučne syntetickom scenári predpokladáme vyriešené podmienky danej oblasti.",
+      "key_points": [
+        "Podpora zámeru platí iba za predpokladov tohto uloženého scenára."
+      ],
+      "assumptions": [
+        "Uložená syntetická analýza modelového zámeru; nejde o živú odpoveď."
+      ],
+      "missing_data": [],
+      "source_ids": []
+    }
+  ],
+  "judge_review": {
+    "availability": "ok",
+    "error": null,
+    "status": "PASS",
+    "project_outcome": "SUPPORT",
+    "summary": "Uložený hypotetický scenár dosiahol bodový prah. Podpora platí iba pri uvedených syntetických predpokladoch.",
+    "issues": [],
+    "limitations": [
+      "Hodnotenie je syntetický uložený príklad s reálnymi historickými podkladmi.",
+      "Nízke skóre hodnotí pripravenosť, nie zákaz ani dôkaz nezmyselnosti nápadu."
+    ],
+    "blockers": [],
+    "scores": [
+      {
+        "criterion": "unmet_need",
+        "score": 8,
+        "reasoning": "Výlučne syntetický scenár predpokladá doloženie tejto podmienky; nejde o overenú pripravenosť skutočnej stavby.",
+        "evidence_kind": "synthetic",
+        "source_ids": [
+          "cottage-scenario"
+        ]
+      },
+      {
+        "criterion": "target_fit",
+        "score": 8,
+        "reasoning": "Výlučne syntetický scenár predpokladá doloženie tejto podmienky; nejde o overenú pripravenosť skutočnej stavby.",
+        "evidence_kind": "synthetic",
+        "source_ids": [
+          "cottage-scenario"
+        ]
+      },
+      {
+        "criterion": "seasonality",
+        "score": 8,
+        "reasoning": "Výlučne syntetický scenár predpokladá doloženie tejto podmienky; nejde o overenú pripravenosť skutočnej stavby.",
+        "evidence_kind": "synthetic",
+        "source_ids": [
+          "cottage-scenario"
+        ]
+      },
+      {
+        "criterion": "differentiation",
+        "score": 8,
+        "reasoning": "Výlučne syntetický scenár predpokladá doloženie tejto podmienky; nejde o overenú pripravenosť skutočnej stavby.",
+        "evidence_kind": "synthetic",
+        "source_ids": [
+          "cottage-scenario"
+        ]
+      },
+      {
+        "criterion": "access",
+        "score": 8,
+        "reasoning": "Výlučne syntetický scenár predpokladá doloženie tejto podmienky; nejde o overenú pripravenosť skutočnej stavby.",
+        "evidence_kind": "synthetic",
+        "source_ids": [
+          "cottage-scenario"
+        ]
+      },
+      {
+        "criterion": "utilities",
+        "score": 8,
+        "reasoning": "Výlučne syntetický scenár predpokladá doloženie tejto podmienky; nejde o overenú pripravenosť skutočnej stavby.",
+        "evidence_kind": "synthetic",
+        "source_ids": [
+          "cottage-scenario"
+        ]
+      },
+      {
+        "criterion": "environmental_fit",
+        "score": 8,
+        "reasoning": "Výlučne syntetický scenár predpokladá doloženie tejto podmienky; nejde o overenú pripravenosť skutočnej stavby.",
+        "evidence_kind": "synthetic",
+        "source_ids": [
+          "cottage-scenario"
+        ]
+      },
+      {
+        "criterion": "site_feasibility",
+        "score": 8,
+        "reasoning": "Výlučne syntetický scenár predpokladá doloženie tejto podmienky; nejde o overenú pripravenosť skutočnej stavby.",
+        "evidence_kind": "synthetic",
+        "source_ids": [
+          "cottage-scenario"
+        ]
+      },
+      {
+        "criterion": "investment_value",
+        "score": 8,
+        "reasoning": "Výlučne syntetický scenár predpokladá doloženie tejto podmienky; nejde o overenú pripravenosť skutočnej stavby.",
+        "evidence_kind": "synthetic",
+        "source_ids": [
+          "cottage-scenario"
+        ]
+      },
+      {
+        "criterion": "operating_sustainability",
+        "score": 8,
+        "reasoning": "Výlučne syntetický scenár predpokladá doloženie tejto podmienky; nejde o overenú pripravenosť skutočnej stavby.",
+        "evidence_kind": "synthetic",
+        "source_ids": [
+          "cottage-scenario"
+        ]
+      },
+      {
+        "criterion": "benefit_case",
+        "score": 8,
+        "reasoning": "Výlučne syntetický scenár predpokladá doloženie tejto podmienky; nejde o overenú pripravenosť skutočnej stavby.",
+        "evidence_kind": "synthetic",
+        "source_ids": [
+          "cottage-scenario"
+        ]
+      },
+      {
+        "criterion": "downside_resilience",
+        "score": 8,
+        "reasoning": "Výlučne syntetický scenár predpokladá doloženie tejto podmienky; nejde o overenú pripravenosť skutočnej stavby.",
+        "evidence_kind": "synthetic",
+        "source_ids": [
+          "cottage-scenario"
+        ]
+      },
+      {
+        "criterion": "capital_coverage",
+        "score": 8,
+        "reasoning": "Výlučne syntetický scenár predpokladá doloženie tejto podmienky; nejde o overenú pripravenosť skutočnej stavby.",
+        "evidence_kind": "synthetic",
+        "source_ids": [
+          "cottage-scenario"
+        ]
+      },
+      {
+        "criterion": "estimate_completeness",
+        "score": 8,
+        "reasoning": "Výlučne syntetický scenár predpokladá doloženie tejto podmienky; nejde o overenú pripravenosť skutočnej stavby.",
+        "evidence_kind": "synthetic",
+        "source_ids": [
+          "cottage-scenario"
+        ]
+      },
+      {
+        "criterion": "funding_certainty",
+        "score": 8,
+        "reasoning": "Výlučne syntetický scenár predpokladá doloženie tejto podmienky; nejde o overenú pripravenosť skutočnej stavby.",
+        "evidence_kind": "synthetic",
+        "source_ids": [
+          "cottage-scenario"
+        ]
+      },
+      {
+        "criterion": "contingency",
+        "score": 8,
+        "reasoning": "Výlučne syntetický scenár predpokladá doloženie tejto podmienky; nejde o overenú pripravenosť skutočnej stavby.",
+        "evidence_kind": "synthetic",
+        "source_ids": [
+          "cottage-scenario"
+        ]
+      },
+      {
+        "criterion": "evidence_strength",
+        "score": 8,
+        "reasoning": "Výlučne syntetický scenár predpokladá doloženie tejto podmienky; nejde o overenú pripravenosť skutočnej stavby.",
+        "evidence_kind": "synthetic",
+        "source_ids": [
+          "cottage-scenario"
+        ]
+      },
+      {
+        "criterion": "cross_consistency",
+        "score": 8,
+        "reasoning": "Výlučne syntetický scenár predpokladá doloženie tejto podmienky; nejde o overenú pripravenosť skutočnej stavby.",
+        "evidence_kind": "synthetic",
+        "source_ids": [
+          "cottage-scenario"
+        ]
+      },
+      {
+        "criterion": "delivery_readiness",
+        "score": 8,
+        "reasoning": "Výlučne syntetický scenár predpokladá doloženie tejto podmienky; nejde o overenú pripravenosť skutočnej stavby.",
+        "evidence_kind": "synthetic",
+        "source_ids": [
+          "cottage-scenario"
+        ]
+      },
+      {
+        "criterion": "public_value",
+        "score": 8,
+        "reasoning": "Výlučne syntetický scenár predpokladá doloženie tejto podmienky; nejde o overenú pripravenosť skutočnej stavby.",
+        "evidence_kind": "synthetic",
+        "source_ids": [
+          "cottage-scenario"
+        ]
+      }
+    ]
+  },
+  "recommendation": {
+    "outcome": "SUPPORT",
+    "rationale": [
+      "Priemer 8,00/10 spĺňa hranicu 7,00/10; v tomto syntetickom scenári nie je kritická prekážka.",
+      "Odporúčame ďalšiu prípravu iba za uvedených predpokladov. Nejde o skutočné povolenie ani záruku návratnosti."
+    ],
+    "changes_or_next_steps": [
+      "Pred reálnym rozhodnutím doložiť všetky predpoklady scenára."
+    ],
+    "limitations": [
+      "Reálne fakty sú historické; zámer, posudky a skóre sú uložená syntetická ukážka."
+    ]
+  },
+  "budget_figures": {
+    "estimated_cost": 240000,
+    "available_budget": 300000,
+    "budget_gap": 0,
+    "currency": "EUR"
+  },
+  "mode": "saved_demo",
+  "analysis_rounds": 1,
+  "scoring": {
+    "average": 8.0,
+    "threshold": 7.0,
+    "group_averages": {
+      "demand": 8.0,
+      "location": 8.0,
+      "economics": 8.0,
+      "budget": 8.0,
+      "judge": 8.0
+    },
+    "criterion_count": 20,
+    "decision": "ACCEPTED",
+    "reasons": [
+      "Priemer 8.00/10 z 20 rovnako vážených kritérií; hranica je 7.00/10.",
+      "Bodová hranica bola splnená bez kritickej prekážky: odporúča sa ďalšia príprava zámeru."
+    ]
+  }
+}

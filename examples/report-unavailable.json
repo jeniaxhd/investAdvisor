@@ -89,7 +89,8 @@
         "title": "Syntetické vstupy pripravené výlučne pre demo; nejde o externý zdroj.",
         "url": null
       }
-    ]
+    ],
+    "statistics": []
   },
   "results": [
     {
@@ -172,7 +173,9 @@
     "summary": "Kontrola Judge sa nedokončila.",
     "limitations": [
       "Analýzy neboli skontrolované."
-    ]
+    ],
+    "blockers": [],
+    "scores": []
   },
   "recommendation": {
     "outcome": "INSUFFICIENT_EVIDENCE",
@@ -194,5 +197,15 @@
     "currency": "EUR"
   },
   "mode": "saved_demo",
-  "analysis_rounds": 1
+  "analysis_rounds": 1,
+  "scoring": {
+    "average": null,
+    "threshold": 7.0,
+    "group_averages": {},
+    "criterion_count": 0,
+    "decision": "INSUFFICIENT_EVIDENCE",
+    "reasons": [
+      "Chýba dostupné a úplné bodové hodnotenie Judge; rozhodnutie nemožno dokončiť."
+    ]
+  }
 }

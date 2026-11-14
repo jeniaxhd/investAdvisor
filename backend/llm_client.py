@@ -76,7 +76,7 @@ async def call_llm(system_prompt: str, payload: str | dict) -> str:
         ) as client:
             response = await client.messages.create(
                 model=model,
-                max_tokens=2000,
+                max_tokens=12000,
                 system=system_prompt,
                 messages=[{"role": "user", "content": content}],
             )

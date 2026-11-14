@@ -90,7 +90,7 @@ def test_startup_and_health_without_credentials(monkeypatch):
                 assert response.status_code == 200
                 assert response.json() == {"status": "ok"}
                 assert (await client.post("/assess", json={})).status_code == 422
-                assert set((await client.get("/openapi.json")).json()["paths"]) == {"/health", "/assess"}
+                assert set((await client.get("/openapi.json")).json()["paths"]) == {"/health", "/assess", "/recommend"}
 
     asyncio.run(check())
 
@@ -186,7 +186,7 @@ def test_plain_request_serialization_default_timeout_and_no_tools(provider, payl
     assert set(body) == {"model", "system", "messages", "max_tokens"}
     assert body["model"] == "test-model"
     assert body["system"] == "Use supplied context only"
-    assert body["max_tokens"] == 2000
+    assert body["max_tokens"] == 12000
     expected = json.dumps(payload, ensure_ascii=False) if isinstance(payload, dict) else payload
     assert body["messages"] == [
         {"role": "user", "content": expected},

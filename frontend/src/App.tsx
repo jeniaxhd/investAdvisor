@@ -1,19 +1,20 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
-import { getSavedReport, scenarios } from "./lib/fixtures.ts";
-import type { ScenarioId } from "./lib/fixtures.ts";
+import { getSavedComparison, scenarios } from "./lib/opportunity-fixtures.ts";
+import type { ScenarioId } from "./lib/opportunity-fixtures.ts";
+import { matchesSavedRequest, requestOpportunities } from "./lib/opportunities.ts";
 import {
   ASSESS_TIMEOUT_MS,
-  matchesSavedProposal,
   money,
-  requestAssessment,
   safeSourceUrl,
 } from "./lib/report.ts";
 import { roles } from "./lib/types.ts";
+import { rubric, groupLabels, decisionLabels } from "./lib/scoring.ts";
 import type {
   AnalystResult,
   Mode,
-  Proposal,
+  OpportunityRequest,
+  OpportunityReport,
   Report,
   Role,
   ContextNote,
@@ -132,9 +133,9 @@ const verdicts = {
   unknown: "Neznáme",
 };
 const outcomes = {
-  SUPPORT: "Podporiť realizáciu návrhu",
+  SUPPORT: "Odporúčané na ďalšiu prípravu",
   MODIFY: "Pred rozhodnutím návrh upravte",
-  REJECT: "V tejto podobe nepokračujte",
+  REJECT: "Zámer sa v tejto podobe neodporúča",
   INSUFFICIENT_EVIDENCE: "Na rozhodnutie chýbajú podklady",
 };
 
@@ -207,7 +208,8 @@ function AnalystCard({
   );
 }
 
-function ReportView({ report }: { report: Report }) {
+function ReportView({ report, showContext = true }: { report: Report; showContext?: boolean }) {
+  const reportId = useId();
   const {
     budget_figures: budget,
     judge_review: judge,
@@ -258,9 +260,9 @@ function ReportView({ report }: { report: Report }) {
           <strong>{money(budget.budget_gap, budget.currency)}</strong>
         </div>
       </div>
+      <Scorecard report={report} />
       <p className="round-count">
-        Dokončené kolá analýzy: <strong>{report.analysis_rounds} / 3</strong> ·
-        zobrazený je konečný výsledok
+        Jedno kolo analýzy · pri nízkom skóre sa hodnotenie ukončí
       </p>
       <p className="figures-note">
         Dodané vstupy · rozdiel zo vstupného reportu · neznáme sumy zostávajú
@@ -277,7 +279,7 @@ function ReportView({ report }: { report: Report }) {
       </div>
       <section
         className={`judge-panel ${judge.status === "PASS" ? "passed" : ""}`}
-        aria-labelledby="judge-title"
+        aria-labelledby={`${reportId}-judge`}
       >
         <div className="judge-heading">
           <span className="judge-symbol">
@@ -285,7 +287,7 @@ function ReportView({ report }: { report: Report }) {
           </span>
           <div>
             <span className="eyebrow">NEZÁVISLÁ KONTROLA</span>
-            <h3 id="judge-title">Kontrola Judge</h3>
+            <h3 id={`${reportId}-judge`}>Kontrola Judge</h3>
           </div>
           <span
             className={`badge ${judge.status === "PASS" ? "positive" : "mixed"}`}
@@ -300,6 +302,7 @@ function ReportView({ report }: { report: Report }) {
           </span>
         </div>
         <p>{judge.summary}</p>
+        {judge.blockers.length > 0 && <><h4>Kritické prekážky</h4><TextList items={judge.blockers} /></>}
         {judge.error && <p className="availability-error">{judge.error}</p>}
         <p>
           <strong>Posúdenie projektu:</strong>{" "}
@@ -329,7 +332,7 @@ function ReportView({ report }: { report: Report }) {
       </section>
       <section
         className={`recommendation ${recommendation.outcome.toLowerCase()}`}
-        aria-labelledby="recommendation-title"
+        aria-labelledby={`${reportId}-recommendation`}
       >
         <div className="recommendation-top">
           <span className="eyebrow">ZÁVEREČNÉ ODPORÚČANIE</span>
@@ -337,7 +340,7 @@ function ReportView({ report }: { report: Report }) {
             {outcomeLabels[recommendation.outcome]}
           </span>
         </div>
-        <h2 id="recommendation-title">{outcomes[recommendation.outcome]}</h2>
+        <h2 id={`${reportId}-recommendation`}>{outcomes[recommendation.outcome]}</h2>
         <TextList items={recommendation.rationale} />
         {recommendation.changes_or_next_steps.length > 0 && (
           <>
@@ -359,9 +362,64 @@ function ReportView({ report }: { report: Report }) {
           </div>
         )}
       </section>
-      <ContextView context={report.context} />
+      {showContext && <ContextView context={report.context} />}
     </div>
   );
+}
+
+function ComparisonView({ report }: { report: OpportunityReport }) {
+  const selected = report.candidates.find(c => c.id === report.recommended_candidate_id);
+  return <div className="report-content">
+    <div className="report-title"><div><span className="eyebrow">ODPORÚČANIE PRE MIESTO</span>
+      <h2>{selected ? selected.title : report.decision === "INSUFFICIENT_EVIDENCE" ? "Na odporúčanie chýbajú podklady" : "Zatiaľ bez odporúčanej investície"}</h2></div>
+      <span className={`mode-badge ${report.mode}`}>{report.mode === "saved_demo" ? "Uložené demo" : "Živý výsledok"}</span></div>
+    {report.mode === "saved_demo" && <div className="notice"><p>Vopred pripravené porovnanie. Analýzy a skóre sú syntetické; historické podklady sú označené samostatne.</p></div>}
+    <p><strong>{report.request.location}</strong> · dostupný rozpočet {money(report.request.available_budget,report.request.currency)}</p>
+    <TextList items={report.rationale} />
+    <p>Posudzujeme tri pripravené demo možnosti. Systém odporúča variant s najvyšším priemerom zo spôsobilých možností; každá musí splniť hranicu 7,00/10 a nemať kritickú prekážku.</p>
+    <div className="candidate-list">{report.candidates.map(candidate => {
+      const {report: detail} = candidate;const score=detail.scoring!;
+      const chosen = candidate.id === report.recommended_candidate_id;
+      return <article className={`candidate-option ${chosen ? "chosen" : ""}`} key={candidate.id}>
+        <div className="scorecard-header"><div><span className="eyebrow">{chosen ? "ODPORÚČANÁ MOŽNOSŤ" : "POSUDZOVANÁ MOŽNOSŤ"}</span>
+          <h3>{candidate.title}</h3></div><strong className="total-score">{score.average?.toFixed(2) ?? "—"}<small> / 10</small></strong></div>
+        <p><strong>{decisionLabels[score.decision]}</strong></p>
+        <p>Modelový odhad: {money(detail.proposal.estimated_cost, detail.proposal.currency)} · medzera {money(detail.budget_figures.budget_gap,detail.proposal.currency)}</p>
+        <p className="figures-note">{candidate.cost_basis}</p>
+        <TextList items={detail.recommendation.rationale} />
+        <details><summary>20 kritérií, analýzy a ďalšie kroky <span>+</span></summary><ReportView report={detail} showContext={false} /></details>
+      </article>;
+    })}</div>
+    <TextList items={report.limitations} />
+    <ContextView context={report.candidates[0].report.context} />
+  </div>;
+}
+
+function Scorecard({ report }: { report: Report }) {
+  const titleId = useId();
+  const scoring = report.scoring;
+  if (!scoring) return null;
+  return <section className={`scorecard ${scoring.decision.toLowerCase()}`} aria-labelledby={titleId}>
+    <span className="eyebrow">BODOVÉ HODNOTENIE JUDGE</span>
+    <div className="scorecard-header"><h2 id={titleId}>{decisionLabels[scoring.decision]}</h2>
+      <strong className="total-score">{scoring.average?.toFixed(2) ?? "—"}<small> / 10</small></strong></div>
+    <p>Hranica ≥ 7,00 · 20 rovnako vážených kritérií · vyššie skóre znamená lepšiu pripravenosť.</p>
+    <TextList items={scoring.reasons} />
+    <div className="group-scores">{Object.entries(scoring.group_averages).map(([group, average]) =>
+      <div key={group}><span>{groupLabels[group]}</span><strong>{average.toFixed(2)}<small> / 10</small></strong>
+        <meter min={1} max={10} value={average} aria-label={`${groupLabels[group]} ${average} z 10`} /></div>)}</div>
+    <details><summary>Všetkých {scoring.criterion_count} kritérií a dôvody <span>+</span></summary>
+      <div className="score-table-wrap"><table className="score-table"><thead><tr><th>Oblasť / kritérium</th><th>Skóre</th><th>Zdôvodnenie a podklady</th></tr></thead>
+        <tbody>{rubric.map(criterion => {
+          const score = report.judge_review.scores.find(s => s.criterion === criterion.id);
+          if (!score) return null;
+          return <tr key={criterion.id}><td><small>{groupLabels[criterion.group]}</small><strong>{criterion.label}</strong></td>
+            <td className={score.score >= 7 ? "score-good" : "score-low"}>{score.score}/10</td>
+            <td>{score.reasoning}<small>{score.evidence_kind === "unknown" ? "Neznáme podklady" : sourceLabels[score.evidence_kind]}{score.source_ids.length ? ` · ${score.source_ids.join(", ")}` : ""}</small></td></tr>;
+        })}</tbody></table></div>
+    </details>
+    <p className="figures-note">Skóre je úsudok o pripravenosti. Neznáme údaje znižujú pripravenosť; nie sú dôkazom zákazu. Prijatie nepredstavuje povolenie stavby.</p>
+  </section>;
 }
 
 function ContextView({ context }: { context: PreparedContext }) {
@@ -391,6 +449,13 @@ function ContextView({ context }: { context: PreparedContext }) {
         ani úspešnosť investície.
       </p>
       {contextNote(context.region_summary, 0)}
+      {!!context.statistics?.length && <section className="statistics" aria-label="Historické štatistiky">
+        <h4>Historické výsledky a kapacity</h4><p>Každá hodnota patrí uvedenému obdobiu a zariadeniu. Tržba nie je zisk; prenocovania nie sú obsadenosť.</p>
+        <div className="score-table-wrap"><table className="score-table"><thead><tr><th>Zariadenie / ukazovateľ</th><th>Hodnota</th><th>Obdobie a kontext</th></tr></thead><tbody>
+          {context.statistics.map((stat, index) => <tr key={index}><td><small>{stat.scope}</small><strong>{stat.label}</strong></td>
+            <td>{stat.value.toLocaleString("sk-SK")} {stat.unit}</td><td>{stat.period}<small>{stat.text}</small><small>{stat.source_ids.join(", ")}</small></td></tr>)}
+        </tbody></table></div>
+      </section>}
       <details className="context-details">
         <summary>
           Kontext a porovnateľné projekty <span>+</span>
@@ -405,7 +470,8 @@ function ContextView({ context }: { context: PreparedContext }) {
             )}
           </div>
         ))}
-        <h4>Porovnateľné projekty</h4>
+      </details>
+        <h4>Podobné existujúce projekty a skúsenosti</h4>
         {context.similar_projects.length ? (
           context.similar_projects.map((project, index) => (
             <div className="comparable" key={index}>
@@ -430,7 +496,6 @@ function ContextView({ context }: { context: PreparedContext }) {
         ) : (
           <p>Porovnateľné projekty neboli dodané.</p>
         )}
-      </details>
       {context.sources.length ? (
         context.sources.map((source) => {
           const url = safeSourceUrl(source.url);
@@ -494,7 +559,7 @@ function EmptyReport({ loading, mode }: { loading: boolean; mode: Mode }) {
         {loading
           ? mode === "saved_demo"
             ? "Načítava sa pripravený report. Žiadny model sa práve nevolá."
-            : "Štyri analýzy, kontrola Judge a záverečné odporúčanie. Posúdenie môžete kedykoľvek zrušiť."
+            : "Porovnávame tri možnosti: parkovisko, chatu a hygienické zázemie. Štyri analýzy, Judge a záverečné odporúčanie."
           : "Preskúmajte príležitosť, pomenujte neznáme a zistite, čo treba urobiť ďalej."}
       </p>
       <div className="perspective-list">
@@ -521,11 +586,11 @@ function EmptyReport({ loading, mode }: { loading: boolean; mode: Mode }) {
 
 export default function App() {
   const [mode, setMode] = useState<Mode>("saved_demo");
-  const [scenario, setScenario] = useState<ScenarioId>("baseline");
-  const [proposal, setProposal] = useState<Proposal>(
-    () => getSavedReport("baseline").proposal,
+  const [scenario, setScenario] = useState<ScenarioId>("real_context");
+  const [proposal, setProposal] = useState<OpportunityRequest>(
+    () => getSavedComparison("real_context").request,
   );
-  const [report, setReport] = useState<Report | null>(null);
+  const [report, setReport] = useState<OpportunityReport | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const active = useRef<AbortController | null>(null);
@@ -534,16 +599,19 @@ export default function App() {
 
   function resetScenario(id: ScenarioId) {
     setScenario(id);
-    setProposal(getSavedReport(id).proposal);
+    setProposal(getSavedComparison(id).request);
     setReport(null);
     setError("");
   }
   function changeMode(next: Mode) {
     setMode(next);
+    if (next === "live" && scenario === "hypothetical") {
+      setScenario("real_context"); setProposal(getSavedComparison("real_context").request);
+    }
     setReport(null);
     setError("");
   }
-  function edit<K extends keyof Proposal>(key: K, value: Proposal[K]) {
+  function edit<K extends keyof OpportunityRequest>(key: K, value: OpportunityRequest[K]) {
     setProposal((previous) => ({ ...previous, [key]: value }));
     setReport(null);
     setError("");
@@ -561,8 +629,8 @@ export default function App() {
       controller.abort();
     }, ASSESS_TIMEOUT_MS);
     try {
-      const next = await requestAssessment(
-        mode === "live" ? { ...proposal, estimated_cost: null } : proposal,
+      const next = await requestOpportunities(
+        proposal,
         mode,
         scenario,
         controller.signal,
@@ -589,7 +657,7 @@ export default function App() {
     }
   }
   const editedSaved =
-    mode === "saved_demo" && !matchesSavedProposal(proposal, scenario);
+    mode === "saved_demo" && !matchesSavedRequest(proposal, scenario);
   return (
     <>
       <header className="site-header">
@@ -636,8 +704,8 @@ export default function App() {
           <aside className="proposal-panel" aria-labelledby="proposal-title">
             <div className="panel-heading">
               <span className="eyebrow">01 / VÁŠ ZÁMER</span>
-              <h2 id="proposal-title">Investičný návrh</h2>
-              <p>Malý nápad. Niekoľko dôležitých detailov.</p>
+              <h2 id="proposal-title">Nájsť vhodnú investíciu</h2>
+              <p>Zadajte miesto, cieľ a rozpočet. Možnosti navrhne systém.</p>
             </div>
             <form onSubmit={analyze}>
               <fieldset disabled={loading} className="form-fields">
@@ -664,9 +732,10 @@ export default function App() {
                 </div>
                 <p className="mode-help">
                   {mode === "saved_demo"
-                    ? "Syntetický príklad. Bez živého volania modelov."
+                    ? "Vopred pripravené analýzy a skóre. Podklady môžu obsahovať reálne historické údaje."
                     : "Odošle váš návrh službe na posúdenie."}
                 </p>
+                {mode === "live" && <button type="button" className="text-button" onClick={() => resetScenario("real_context")}>Načítať príklad: Nová Sedlica</button>}
                 {mode === "saved_demo" && (
                   <label>
                     Uložený príklad
@@ -685,7 +754,7 @@ export default function App() {
                   </label>
                 )}
                 <label>
-                  Čo by ste chceli vybudovať?
+                  Čo chcete v tomto mieste zlepšiť?
                   <textarea
                     required
                     rows={5}
@@ -752,7 +821,7 @@ export default function App() {
                     </>
                   ) : (
                     <>
-                      {error ? "Skúsiť znova" : "Posúdiť návrh"}
+                      {error ? "Skúsiť znova" : "Nájsť odporúčanie"}
                       <Icon name="arrow" size={19} />
                     </>
                   )}
@@ -809,11 +878,11 @@ export default function App() {
                   ? "Otvárame uložený report"
                   : "Prebieha posúdenie"
                 : report
-                  ? `Report je pripravený. ${outcomes[report.recommendation.outcome]}. ${report.mode === "saved_demo" ? "Uložené demo." : "Živý výsledok."}`
+                  ? `Report je pripravený. ${report.decision === "RECOMMENDED" ? "Odporúčanie je pripravené" : "Zatiaľ bez odporúčanej investície"}. ${report.mode === "saved_demo" ? "Uložené demo." : "Živý výsledok."}`
                   : ""}
             </div>
             {report ? (
-              <ReportView report={report} />
+              <ComparisonView report={report} />
             ) : (
               <EmptyReport loading={loading} mode={mode} />
             )}
