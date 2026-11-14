@@ -16,7 +16,7 @@ from backend import llm_client
 def isolated_environment(monkeypatch):
     for name in (
         "LLM_PROVIDER", "LLM_FAKE", "LLM_TIMEOUT", "ANTHROPIC_API_KEY", "INVESTADVISOR_MODEL",
-        "ANTHROPIC_BASE_URL", "ANTHROPIC_AUTH_TOKEN",
+        "ANTHROPIC_BASE_URL", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_WORKSPACE_ID",
     ):
         monkeypatch.delenv(name, raising=False)
 
@@ -326,3 +326,21 @@ def test_parse_rejects_non_objects(text):
 def test_parse_rejects_non_text():
     with pytest.raises(ValueError, match="must be JSON text"):
         llm_client.parse_llm_json(None)
+
+
+@pytest.mark.parametrize('workspace', ['', 'wrkspc_test_workspace'])
+def test_optional_workspace_header(provider, monkeypatch, workspace):
+    monkeypatch.setenv('ANTHROPIC_WORKSPACE_ID', workspace)
+    asyncio.run(llm_client.call_llm('System', {'synthetic': True}))
+    assert provider['requests'][0].headers.get('anthropic-workspace-id', '') == workspace
+    assert set(json.loads(provider['requests'][0].content)) == {'model', 'system', 'messages', 'max_tokens'}
+
+
+def test_missing_workspace_is_configuration_error(provider):
+    provider['status'] = 400
+    provider['body'] = {'error': {'type': 'invalid_request_error', 'message':
+        'This API key is not scoped to a workspace; include anthropic-workspace-id. private-body'}}
+    with pytest.raises(llm_client.LLMConfigurationError, match='ANTHROPIC_WORKSPACE_ID') as error:
+        asyncio.run(llm_client.call_llm('System', {}))
+    assert 'private-body' not in str(error.value)
+    assert len(provider['requests']) == 1

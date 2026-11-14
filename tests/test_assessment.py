@@ -1,4 +1,4 @@
-"""Offline runner tests. Judge/recommendation adapters below exist ONLY in tests."""
+"""Offline runner checks; production adapters are covered by test_integration.py."""
 
 import asyncio
 from copy import deepcopy
@@ -22,7 +22,7 @@ EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
 def isolated(monkeypatch):
     for name in ("ASSESS_CONTEXT_PATH", "ASSESS_SAVED_REPORT_PATH"):
         monkeypatch.delenv(name, raising=False)
-    # Mock LLM replies cite the synthetic fixture, independently of live data.
+    # Mock replies cite the synthetic fixture, independently of the live pack.
     monkeypatch.setenv("ASSESS_CONTEXT_PATH", str(EXAMPLES / "context.json"))
 
     def forbid_network(*args, **kwargs):
@@ -46,7 +46,8 @@ def sample():
 
 @pytest.fixture
 def stages(sample):
-    """Real #6 analysts call this fake LLM; #11 has no production adapters yet."""
+    """Stage injection isolates runner behavior from review-output constraints."""
+    sample["judge_review"]["project_outcome"] = "INSUFFICIENT_EVIDENCE"
     calls = []
     completed = set()
     started = set()
@@ -134,10 +135,12 @@ def test_full_mocked_flow_concurrent_then_judge_then_recommendation(sample, stag
 
 
 @pytest.mark.parametrize("outcome", ["MODIFY", "REJECT", "SUPPORT", "INSUFFICIENT_EVIDENCE"])
-def test_project_outcome_never_triggers_repeats(sample, stages, outcome):
+def test_project_outcome_controls_bounded_repeats(sample, stages, outcome):
     stages["sample"]["judge_review"]["project_outcome"] = outcome
     assert request(sample["proposal"]).status_code == 200
-    assert len(stages["calls"]) == 6
+    rounds = 3 if outcome in {"MODIFY", "REJECT"} else 1
+    assert len(stages["calls"]) == rounds * 5 + 1
+    assert request(sample["proposal"]).json()["analysis_rounds"] == rounds
 
 
 @pytest.mark.parametrize("cost,budget,gap", [
@@ -173,8 +176,8 @@ def test_one_analyst_failure_preserves_siblings(sample, stages, failure):
     assert "private-secret" not in response.text
     for result in report.results[1:]:
         assert result.model_dump(mode="json") == next(r for r in sample["results"] if r["role"] == result.role)
-    assert len(stages["calls"]) == 6
-    assert stages["calls"][4][1]["results"][0]["availability"] == "unavailable"
+    assert len(stages["calls"]) == 7
+    assert stages["calls"][5][1]["results"][0]["availability"] == "unavailable"
 
 
 @pytest.mark.parametrize("change", ["role", "sources", "unavailable"])
@@ -190,7 +193,7 @@ def test_invalid_analyst_fields_and_unknown_source_ids(sample, stages, change):
     response = request(sample["proposal"])
     assert response.status_code == 200
     assert response.json()["results"][0]["availability"] == "unavailable"
-    assert len(stages["calls"]) == 6
+    assert len(stages["calls"]) == 7
 
 
 @pytest.mark.parametrize("failure", [TimeoutError("private-secret"), ValueError("private-secret")])
@@ -273,14 +276,14 @@ def test_unrepresentable_gap_is_clear_error_before_model_calls(sample, stages):
     assert stages["calls"] == []
 
 
-def test_live_reports_missing_real_issue_11_before_any_model_call(sample, monkeypatch):
+def test_live_configuration_error_uses_real_adapters(sample, monkeypatch):
     async def forbid_llm(*args, **kwargs):
-        raise AssertionError("Do not spend API calls when integration is missing")
+        raise LLMConfigurationError("missing API key")
 
     app.dependency_overrides[get_llm_client] = lambda: forbid_llm
     response = request(sample["proposal"])
     assert response.status_code == 503
-    assert "#11" in response.json()["detail"]
+    assert "Konfigurácia" in response.json()["detail"]
 
 
 @pytest.mark.parametrize("body", ["{", "null", "[]", "{}", '{"description": "x"}'])
@@ -387,7 +390,6 @@ def test_cancellation_propagates_without_turning_into_unavailability(sample):
             )
 
     asyncio.run(run())
-
 
 
 def test_default_live_context_validates_and_saved_fixture_stays_synthetic(monkeypatch):

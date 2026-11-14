@@ -249,3 +249,13 @@ test("only ordinary web source links become clickable", () => {
     assert.equal(safeSourceUrl(value), undefined);
   }
 });
+
+test("live errors display the backend explanation and keep fallback explicit", async (t) => {
+  t.mock.method(globalThis, "fetch", async () => new Response(
+    JSON.stringify({ detail: "Konfigurácia LLM nie je platná." }),
+    { status: 503, headers: { "Content-Type": "application/json" } },
+  ));
+  await assert.rejects(requestAssessment(
+    getSavedReport("baseline").proposal, "live", "baseline", new AbortController().signal,
+  ), /Konfigurácia LLM.*HTTP 503/);
+});

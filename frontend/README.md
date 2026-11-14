@@ -1,6 +1,6 @@
 # InvestAdvisor frontend — issue #8
 
-Local React/TypeScript demo with a Slovak interface. The FastAPI application and live models are separate tasks (#2/#6/#11/#13). The UI uses the shared contract in [docs/contracts.md](../docs/contracts.md).
+Local React/TypeScript demo with a Slovak interface. The FastAPI assessment endpoint is integrated; real model execution requires backend credentials. The UI uses the shared contract in [docs/contracts.md](../docs/contracts.md).
 
 ## Run
 
@@ -44,6 +44,6 @@ All saved reports are **synthetic, prewritten examples**, not captured model res
 - Source records come from `context.sources` (`id`, `title`, nullable `url`). Classification belongs to context notes, not source records. Only HTTP(S) links are clickable. Unknown/duplicate source references and mismatched proposal/budget inputs are rejected.
 - Unknown amounts use JSON `null`, not zero. The backend supplies the cost, budget and computed gap; the frontend never invents replacement figures.
 - The **returned** `mode` is always shown, including a server's explicit `saved_demo` fallback. The report's original proposal is available under **Posudzovaný návrh**.
-- The browser waits for one final response, with a configurable 180-second default timeout, cancellation and manual retry. No polling, jobs, SSE, authentication or client-side automatic retries.
+- The browser waits for one final response, with a configurable 360-second default timeout, cancellation and manual retry. No polling, jobs, SSE, authentication or client-side automatic retries.
 
 In development, Vite proxies `/assess` to `http://127.0.0.1:8000`. For another origin, copy `.env.example` to `.env.local`, set `VITE_API_BASE_URL`, restart Vite, and enable the frontend origin in backend CORS. Set `VITE_ASSESS_TIMEOUT_MS` to match the backend's configured bounded assessment duration. A production static deployment needs a same-origin `/assess` route or that base URL; the Vite development proxy is not part of the build.

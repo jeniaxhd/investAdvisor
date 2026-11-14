@@ -1,6 +1,6 @@
 # InvestAdvisor — small hackathon demo
 
-Updated: 14 November 2026. This is the agreed **demo-only plan**. A local frontend for #8 is available in `frontend/`; the live backend/model workflow remains separate work.
+Updated: 14 November 2026. This is the agreed **demo-only plan**. The local UI and assessment API are integrated. Saved demo works without credentials; a real Claude rehearsal awaits workspace configuration.
 
 A municipality enters a tourism-investment idea and sees four short analyses and one recommendation. Demonstrate one prepared Prešov/Poloniny trailhead-parking example first.
 
@@ -79,8 +79,7 @@ Implemented contracts, prompts and JSON fixtures: [docs/contracts.md](docs/contr
 The four single-attempt async analyst functions from #6 are in
 `investadvisor/analysts.py`; see [docs/analysts.md](docs/analysts.md) for the Claude
 client and runner handoff. They require #2's async `call_llm` wrapper; the provider
-client is available in `backend/llm_client.py`; the retry/assessment runner remains
-separate work. Judge and recommendation functions from #11 are in
+client is available in `backend/llm_client.py`; the bounded assessment runner is in `backend/assessment.py`. Judge and recommendation functions from #11 are in
 `investadvisor/review.py`; see [docs/review.md](docs/review.md) for the two-call
 handoff, approval gate and explicit unavailable-review behavior. Generated
 user-facing text is Slovak. Fake model responses are used only by offline tests.
@@ -102,35 +101,12 @@ No large evidence registry, confidence percentage or phase/result-version system
 
 Show the prefilled proposal, four concurrent responses, one Judge review and one recommendation. A contradictory/unsupported fixture must produce a visible Judge flag addressed by the recommendation. If Judge is unavailable, label it unavailable and return INSUFFICIENT_EVIDENCE; never imply review passed. Change the budget and show the resulting gap. Demonstrate one missing-data/error case, the two-repeat limit and the clearly labeled saved fallback. Inspect actual model requests to confirm there are no tools/functions; verify the simple gap against hand-calculated inputs. A small fixture check and one end-to-end live rehearsal are enough.
 
-## Local backend (Issue #2)
+## Run locally
 
-The Python backend exposes `GET /health` and `POST /assess`. The independent
-single-round runner and explicit saved-report mode are implemented for #13;
-production live review integration awaits #11. See
-[the assessment API documentation](docs/assessment.md) for requests, saved mode,
-configuration, error handling and the unresolved retry-policy discrepancy.
-Current live requests return 503 before any LLM call until real #11 components
-are available; saved mode works without credentials.
+Requires Python 3.11+ and Node.js 22.18+ (Node 24 recommended). Run from the
+repository root. No credentials are needed for the saved-demo presentation.
 
-Use **Python 3.11+**. Runtime dependencies are FastAPI, Uvicorn, the Anthropic Python
-SDK and python-dotenv (`requirements.txt`); tests add pytest, httpx and the SDK's
-httpx2 transport (`requirements-dev.txt`). The runtime requirements also include the existing
-`requirements-contracts.txt` so shared contracts keep their Pydantic v2 constraint.
-**Anthropic is the only supported provider**, matching the parser merged in #22.
-Both components use `ANTHROPIC_API_KEY` and `INVESTADVISOR_MODEL`. Set one model
-available to your account; the async wrapper requires an explicit model and does
-not fall back to another provider.
-
-Run all commands from the repository root. On Windows PowerShell:
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-Copy-Item backend/.env.example backend/.env
-.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
-```
-
-On macOS/Linux:
+**macOS/Linux — backend:**
 
 ```sh
 python3 -m venv .venv
@@ -139,94 +115,16 @@ cp backend/.env.example backend/.env
 .venv/bin/python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
 
-For runtime dependencies alone, install `requirements.txt` instead. In another
-terminal, check `http://127.0.0.1:8000/health` (or run
-`curl.exe http://127.0.0.1:8000/health` in PowerShell). It returns
-`{"status":"ok"}` even if no `.env`, API key or model is configured. Health is a
-local application check and does not contact the provider.
-
-Edit `backend/.env` before using the LLM client:
-
-```dotenv
-LLM_PROVIDER=anthropic
-ANTHROPIC_API_KEY=your_api_key_here
-INVESTADVISOR_MODEL=your_model_here
-LLM_TIMEOUT=30
-LLM_FAKE=0
-```
-
-Replace the key/model placeholders for live calls. Keep credentials on the backend;
-never put them in frontend configuration. `.env` files are ignored by Git.
-`backend/llm_client.py` loads `backend/.env`, then the root `.env` used by the
-parser. Existing process variables take precedence, followed by `backend/.env`;
-root `.env` supplies any missing values. If reusing the parser's root `.env`, set
-`INVESTADVISOR_MODEL` explicitly there. Restart the process after editing either
-file. Configuration is validated when `call_llm()` runs, independently of health.
-`LLM_TIMEOUT` is read dynamically as seconds and must be finite and greater than
-zero; `LLM_FAKE` must be `0` or `1`.
-
-For development without credentials, set **`LLM_FAKE=1`** in `backend/.env` (or set
-`$env:LLM_FAKE='1'` in PowerShell / `export LLM_FAKE=1` in a shell). Fake mode skips
-key/model validation, constructs no API client and returns the same valid JSON
-text every time, including `"synthetic": true`. This is a **synthetic development
-response**, not an analysis, saved report or live model result.
-
-Minimal usage, shared by Issues #6, #11 and #13:
-
-```python
-import asyncio
-from backend.llm_client import LLMError, call_llm, parse_llm_json
-
-async def example():
-    try:
-        response_text = await call_llm(
-            "Use only the supplied context. Return a JSON object.",
-            {"location": "Prešov", "notes": "Synthetic example; facts unknown."},
-        )
-        print(parse_llm_json(response_text))
-    except (LLMError, ValueError) as error:
-        print(f"LLM unavailable or invalid JSON: {error}")
-
-asyncio.run(example())
-```
-
-`payload` accepts text or a dictionary (serialized with
-`json.dumps(..., ensure_ascii=False)`). `call_llm()` always returns model text;
-plain text needs no parsing. The optional `parse_llm_json()` helper accepts a JSON
-object, including surrounding Markdown `json` code fences, and rejects malformed
-JSON or non-object results. It does not repair JSON or validate a domain schema.
-
-Live mode makes one ordinary Anthropic Messages request with `model`, `system`,
-one user message and a 2,000-token output cap (matching the parser). The SDK
-receives one timeout setting and `max_retries=0`;
-there are no automatic retries, tools, function definitions, search or agent
-features. Configuration errors, provider HTTP/connectivity errors, timeouts and
-empty replies raise readable `LLMError` messages without including credentials or
-provider error bodies. JSON parsing errors raise `ValueError`. Retry manually if
-appropriate. Configuration failures use the `LLMConfigurationError` subclass of
-`LLMError`; callers must correct configuration rather than retry those failures.
-The wrapper itself never retries. The #13 implementation currently follows the
-issue's single-round/manual-retry requirement; its discrepancy with the team's
-bounded-repeat plan is recorded in [docs/assessment.md](docs/assessment.md).
-See the [official Python SDK documentation](https://platform.claude.com/docs/en/api/sdks/python).
-
-Run the tests from the repository root:
+**Windows PowerShell — backend:**
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest -q
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+Copy-Item backend/.env.example backend/.env
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
 
-On macOS/Linux use `.venv/bin/python -m pytest -q`. Tests exercise startup/health,
-fake mode, configuration and JSON parsing, plus the real SDK against a mocked
-HTTP transport to verify messages, Unicode serialization, timeouts, disabled
-retries and absence of tool/function parameters. An integration check passes a
-shared analyst prompt and the synthetic context fixture through this same wrapper,
-then validates the mocked JSON response against the shared contract. Real HTTP
-transports are blocked during backend tests; no paid API requests are made.
-
-## Run the local frontend
-
-Requires Node.js 22.18+ (Node 24 recommended).
+**Second terminal — frontend (all platforms):**
 
 ```sh
 cd frontend
@@ -234,10 +132,63 @@ npm ci
 npm run dev
 ```
 
-The Slovak UI opens in **Uložené demo** mode with five fixed synthetic examples: the shared baseline, lower budget, unavailable analyst/Judge, missing budget, and an unsupported claim flagged by Judge. No model credentials or backend are needed for those examples. **Naživo** is wired to `POST /assess` for the later backend integration. See [frontend/README.md](frontend/README.md) for the walkthrough, checks and API handoff.
+Open `http://127.0.0.1:5173`. Vite proxies `/assess` to port 8000; no separate
+CORS setup is needed. `GET http://127.0.0.1:8000/health` returns `{"status":"ok"}`
+without contacting Claude. The UI alone also works with the backend stopped.
 
-Backend install/run commands are above. The assessment API is described in
-[docs/assessment.md](docs/assessment.md); live Judge/Recommendation integration
-remains blocked on #11, followed by the #16 rehearsal.
+For **Naživo**, set `ANTHROPIC_API_KEY` and `INVESTADVISOR_MODEL` to your supplied
+key and an available model in `backend/.env`, leave `LLM_FAKE=0`, then restart the
+backend. For a key not scoped to a workspace, also set `ANTHROPIC_WORKSPACE_ID`
+from Claude Console → Settings → Workspaces. Keep keys server-side. The wrapper loads `backend/.env`, then root
+`.env`; process variables take precedence. `LLM_TIMEOUT=30` sets the SDK timeout
+per call, with SDK retries disabled. Only Anthropic is supported.
 
-Current editable diagram: [parallel-workflow.drawio](docs/diagrams/parallel-workflow.drawio). The originally supplied [final_not_really.drawio](docs/diagrams/final_not_really.drawio) is historical and contains features removed from this demo.
+`LLM_FAKE=1` is a generic client-development response, **not a working assessment**.
+Use **Uložené demo** for the no-key walkthrough. Live errors remain errors and
+never silently select a saved report. Backend explanations are displayed in the UI.
+The browser waits up to six minutes by default; adjust `VITE_ASSESS_TIMEOUT_MS`
+when increasing the provider timeout.
+
+## Rehearse without a key
+
+1. Leave **Uložené demo** selected, choose the baseline and click **Posúdiť návrh**.
+   Show four cards, Judge review, recommendation and supplied €120,000 cost /
+   €90,000 budget / €30,000 gap. All saved results are prewritten synthetic examples.
+2. Choose **Rovnaký návrh · nižší rozpočet**. Its fixed €30,000 budget gives a
+   €90,000 gap. Editing a saved proposal requires restoring its matching inputs.
+3. Choose **Nepodložené tvrdenie · výhrada Judge**. Show Demand's deliberately
+   unsupported 25% growth claim, Judge's error and the recommendation addressing it.
+4. Show **Nedostupný Judge · chybový príklad**, then **Chýbajúci rozpočet · neznáme
+   údaje**. Missing evidence stays unknown; an unavailable Judge cannot imply approval.
+5. Expand context and comparables: synthetic/assumed/observed labels and grant vs
+   full-project costs remain visible. Saved reports use synthetic context; live mode uses the prepared Poloniny snapshot.
+   Local demand, parcel permissions and investment outcomes remain unknown.
+6. Try **Naživo** without a configured key: show the readable error and explicitly
+   return to **Uložené demo**. A saved result is never presented as a fresh model run.
+
+For a provider-independent integration rehearsal:
+
+```sh
+.venv/bin/python -m pytest -q
+cd frontend
+npm test
+npm run build
+```
+
+On Windows, replace the Python path with `.\.venv\Scripts\python.exe`.
+`tests/test_integration.py` runs the actual `/assess` endpoint, analysts, Judge,
+recommendation and Anthropic SDK. Only provider HTTP is replaced with deterministic
+fixtures. It checks overlapping analyst calls, six-request ordering, a second
+budget, missing budget, an unsupported-claim fixture, one technical retry, partial
+unavailability, fixed inputs/feedback and the three-round limit. Every SDK request
+is inspected for ordinary messages with no tools/functions/search configuration.
+These tests verify integration, **not Claude's reasoning quality**.
+
+Once workspace configuration is complete, follow [docs/rehearsal.md](docs/rehearsal.md) for the short
+real-model check. That rehearsal remains outstanding; no paid call has been made.
+See [docs/assessment.md](docs/assessment.md) for endpoint/configuration details and
+[frontend/README.md](frontend/README.md) for the detailed UI walkthrough.
+
+Current editable diagram: [parallel-workflow.drawio](docs/diagrams/parallel-workflow.drawio).
+The originally supplied [final_not_really.drawio](docs/diagrams/final_not_really.drawio)
+is historical and contains features removed from this demo.
