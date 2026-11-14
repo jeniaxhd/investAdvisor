@@ -41,7 +41,9 @@ This is ordinary application code, never an LLM tool. Do not calculate a new ROI
 
 ## Prepared demo data
 
-Use one small local JSON pack: region summary, demand notes, location/environment notes, cost/funding notes, about three manually selected similar tourism projects and a few source IDs/links. #20 prepares it. Similar projects are injected directly at startup and into Judge and the final recommendation; no embeddings, vector index or model-driven lookup.
+The live backend defaults to [data/poloniny-context.json](data/poloniny-context.json): relevant uploaded GeoJSON records for the Stakčín/Poloniny corridor, dated official PSK facts, three real manual comparables and explicit unknowns. See [data/README.md](data/README.md) for selection, provenance and exclusions. Proposed costs/budget remain illustrative form inputs. Existing `examples/context.json` and saved reports remain synthetic fixtures. If an existing backend `.env` still sets `ASSESS_CONTEXT_PATH=examples/context.json`, change it to `data/poloniny-context.json`.
+
+The same prepared context is injected into all four analysts, Judge and recommendation; no embeddings, vector index or model-driven lookup. Models receive concise notes, not raw geometry or the full dataset inventory.
 
 Reuse already available material where helpful. Preserve observed/assumed/synthetic labels and distinguish full project cost from grant amounts. If a needed observation is unavailable, show unknown or use an explicitly synthetic scenario. Historical project descriptions are not evidence of successful outcomes. No Strava integration is required.
 

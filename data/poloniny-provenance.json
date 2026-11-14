@@ -1,0 +1,271 @@
+{
+  "prepared_on": "2026-11-14",
+  "uploaded_files": [
+    {
+      "file_name": "CR_str_skoly.geojson",
+      "library_file_id": "libfile_b4037ec2d978819181d09692bedbb9dd",
+      "file_id": "file_00000000171882108e623f988c9f90cc",
+      "size_bytes": 10293,
+      "input_feature_count": 31,
+      "status": "excluded",
+      "reason": "Tourism education/workforce data do not establish trailhead parking need, capacity or cost."
+    },
+    {
+      "file_name": "CR_sport_osm(1).geojson",
+      "library_file_id": "libfile_6d67965dc4ec8191bd3f5d740aa17fac",
+      "file_id": "file_00000000ffcc8210b5e1e63c6ed3592c",
+      "size_bytes": 367047,
+      "input_feature_count": 1784,
+      "status": "excluded",
+      "reason": "General sports facilities do not address this parking proposal."
+    },
+    {
+      "file_name": "CR_sekund_osm(1).geojson",
+      "library_file_id": "libfile_c83839d952a08191ba5784f2ccdadbc4",
+      "file_id": "file_00000000f2f88210b23b0533766ee6b7",
+      "size_bytes": 792601,
+      "input_feature_count": 2401,
+      "status": "selected",
+      "reason": "Only the exact selected records in poloniny-evidence.json feed the notes; all other records are omitted."
+    },
+    {
+      "file_name": "CR_regionalizacia(1).geojson",
+      "library_file_id": "libfile_f4bf9eec6c648191939ff37b057b4124",
+      "file_id": "file_00000000bcc8820aa17391e3b1f93452",
+      "size_bytes": 2753480,
+      "input_feature_count": 665,
+      "status": "selected",
+      "reason": "Only the exact selected records in poloniny-evidence.json feed the notes; all other records are omitted."
+    },
+    {
+      "file_name": "CR_oocr_zdrojove_trhy(1).geojson",
+      "library_file_id": "libfile_4fb9d7c9bf048191b6fd4d3741eff701",
+      "file_id": "file_00000000f9a8820aab10641c7a6c708a",
+      "size_bytes": 1682229,
+      "input_feature_count": 29,
+      "status": "excluded",
+      "reason": "Country/organisation marketing associations have no local demand counts or documented weighting."
+    },
+    {
+      "file_name": "CR_poi_kocr(1).geojson",
+      "library_file_id": "libfile_3680fc75e1f88191a0c77adfb79c9606",
+      "file_id": "file_000000006d14820aa078d9d9e90108a7",
+      "size_bytes": 810105,
+      "input_feature_count": 930,
+      "status": "selected",
+      "reason": "Only the exact selected records in poloniny-evidence.json feed the notes; all other records are omitted."
+    },
+    {
+      "file_name": "CR_nkp(1).geojson",
+      "library_file_id": "libfile_ede38ed5d1c08191a3bedec6e6f8b902",
+      "file_id": "file_000000003ca0820abba53b3bd9a70a5c",
+      "size_bytes": 745375,
+      "input_feature_count": 1446,
+      "status": "selected",
+      "reason": "Only the exact selected records in poloniny-evidence.json feed the notes; all other records are omitted."
+    },
+    {
+      "file_name": "CR_primarna_osm(1).geojson",
+      "library_file_id": "libfile_55b187aa42908191b9194926a6db9710",
+      "file_id": "file_00000000e360820aaedfd48508a02315",
+      "size_bytes": 284648,
+      "input_feature_count": 1185,
+      "status": "selected",
+      "reason": "Only the exact selected records in poloniny-evidence.json feed the notes; all other records are omitted."
+    },
+    {
+      "file_name": "CR_prenocovanie_okresy(1).geojson",
+      "library_file_id": "libfile_3848d1ff6b448191b3d3509f1c9e2c20",
+      "file_id": "file_00000000d39c82109ccbb6ff7ee56726",
+      "size_bytes": 499082,
+      "input_feature_count": 13,
+      "status": "excluded",
+      "reason": "Snina is present (5,979 visitors; 18,452 overnights), but no reference year is supplied. Excluded from active model evidence; district overnights are not parking need and zero-valued districts are not verified zero tourism."
+    },
+    {
+      "file_name": "CR_muzea_galerie.geojson",
+      "library_file_id": "libfile_8b159d2e5e1881918097f7a9567591e9",
+      "file_id": "file_000000006a24820a8e233d51ed9ee733",
+      "size_bytes": 39622,
+      "input_feature_count": 73,
+      "status": "excluded",
+      "reason": "No feature intersects the Snina district polygon in this export. This is not evidence that the district has no museums; KOCR includes local museums."
+    },
+    {
+      "file_name": "CR_lyziarske_strediska(1).geojson",
+      "library_file_id": "libfile_a5a444f2fdb88191a564a03e9c96fe98",
+      "file_id": "file_00000000f1108210914f0a0887c5e4fe",
+      "size_bytes": 11904,
+      "input_feature_count": 33,
+      "status": "excluded",
+      "reason": "Ski infrastructure is outside the selected parking/cycling/hiking scenario."
+    },
+    {
+      "file_name": "CR_lokalny_producenti(1).geojson",
+      "library_file_id": "libfile_38b31a1c6e648191844f5a8c492eaae2",
+      "file_id": "file_000000004b20820abc884d46497e4da2",
+      "size_bytes": 58620,
+      "input_feature_count": 135,
+      "status": "excluded",
+      "reason": "Craft/producer listings do not quantify parking demand or public revenue; personal contact fields are not needed."
+    },
+    {
+      "file_name": "CR_letiska_psk(1).geojson",
+      "library_file_id": "libfile_8ac7938b15948191acf10bb455d62307",
+      "file_id": "file_00000000a940821099acbfa519a032f9",
+      "size_bytes": 564,
+      "input_feature_count": 2,
+      "status": "excluded",
+      "reason": "Airport endpoints do not establish access or parking demand at an unspecified Poloniny parcel."
+    },
+    {
+      "file_name": "CR_kempy(1).geojson",
+      "library_file_id": "libfile_b3857d263c088191a2c0ce1699941b9e",
+      "file_id": "file_000000008298820ab2c96ed373eebde8",
+      "size_bytes": 25215,
+      "input_feature_count": 18,
+      "status": "selected",
+      "reason": "Only the exact selected records in poloniny-evidence.json feed the notes; all other records are omitted."
+    },
+    {
+      "file_name": "CR_cyklotrasy(1).geojson",
+      "library_file_id": "libfile_da717ee54874819180c943094ea439fb",
+      "file_id": "file_000000003b40820a8216d9d53ba6303e",
+      "size_bytes": 1397089,
+      "input_feature_count": 143,
+      "status": "selected",
+      "reason": "Only the exact selected records in poloniny-evidence.json feed the notes; all other records are omitted."
+    },
+    {
+      "file_name": "CR_dan_za_ubyt(1).geojson",
+      "library_file_id": "libfile_c53bb0c361ac8191a26077c442f8b6a2",
+      "file_id": "file_000000006e14820abe76b0139a97e567",
+      "size_bytes": 169314,
+      "input_feature_count": 665,
+      "status": "excluded",
+      "reason": "Municipal accommodation-tax export lacks period/unit metadata in its properties. GeoServer catalog title suggests 2023, not verified current funding, rate or parking income; amounts excluded."
+    },
+    {
+      "file_name": "CR_cas_dostup_letiska.geojson",
+      "library_file_id": "libfile_24ec7581e6a881919a10aef0639316ec",
+      "file_id": "file_000000006e74820abe565d61b4f3edf7",
+      "size_bytes": 93601,
+      "input_feature_count": 4,
+      "status": "excluded",
+      "reason": "Airport travel-time polygons are not last-mile road access or routing for this parcel."
+    },
+    {
+      "file_name": "CR_cielove_letiska(1).geojson",
+      "library_file_id": "libfile_469e81dd2e7081918cd23ef50a76a4fb",
+      "file_id": "file_00000000dd74820aabc3d549571f4560",
+      "size_bytes": 4083,
+      "input_feature_count": 12,
+      "status": "excluded",
+      "reason": "Remote airport destinations/flight links are not relevant; no live schedules inferred."
+    },
+    {
+      "file_name": "CR_divadla.geojson",
+      "library_file_id": "libfile_b57f2d8de3a8819180fe1eee8594855d",
+      "file_id": "file_0000000047f0821099af932f2173c1fe",
+      "size_bytes": 3643,
+      "input_feature_count": 17,
+      "status": "excluded",
+      "reason": "Theatre listings do not address this proposal."
+    },
+    {
+      "file_name": "zoznam_projektov_ek(1).xlsx",
+      "library_file_id": "libfile_b2f46f62ce90819193c23f909457c4dc",
+      "file_id": "file_0000000019a48210be5475e82a2ee25e",
+      "size_bytes": 3771041,
+      "input_feature_count": null,
+      "status": "not_readable",
+      "reason": "Workbook has no readable text in the available file reader and local execution is unavailable. No workbook rows or amounts were used or claimed as inspected."
+    },
+    {
+      "file_name": "CR_zdrojove_trhy_PSK(1).geojson",
+      "library_file_id": "libfile_02e3111e117081918418fd8cc939209b",
+      "file_id": "file_00000000969c820ab399b7331854513d",
+      "size_bytes": 1657858,
+      "input_feature_count": 23,
+      "status": "excluded",
+      "reason": "Country clusters have no legend, counts or model weights; do not infer visitor numbers or seasonality."
+    },
+    {
+      "file_name": "CR_zdrojove_trhy_SKtravel(1).geojson",
+      "library_file_id": "libfile_1fcc48160d788191b68652a3267389f3",
+      "file_id": "file_0000000022f48210b8f1fa2506cd58b9",
+      "size_bytes": 1657863,
+      "input_feature_count": 23,
+      "status": "excluded",
+      "reason": "Country clusters have no legend, counts or model weights; do not infer visitor numbers or seasonality."
+    },
+    {
+      "file_name": "CR_vyhliadkove_veze(1).geojson",
+      "library_file_id": "libfile_771191017bf48191a77b8c55266d3a02",
+      "file_id": "file_000000006bf8820aaac0ce49b1a4d539",
+      "size_bytes": 202,
+      "input_feature_count": 0,
+      "status": "excluded",
+      "reason": "Empty FeatureCollection (zero exported records). Do not infer absence of towers: KOCR lists Starina and Holica."
+    },
+    {
+      "file_name": "CR_vodna_rekreacia(1).geojson",
+      "library_file_id": "libfile_269985fa89fc8191b575b753ee8cc963",
+      "file_id": "file_0000000056e8820abcd389475d98f96a",
+      "size_bytes": 4828,
+      "input_feature_count": 30,
+      "status": "excluded",
+      "reason": "Snina-area bathing facilities do not establish demand at the illustrative Poloniny trailhead."
+    },
+    {
+      "file_name": "CR_veltrhy.geojson",
+      "library_file_id": "libfile_25264ef835ac8191b883d221d28215b3",
+      "file_id": "file_00000000c5148210ac65a62a1e3def31",
+      "size_bytes": 7481,
+      "input_feature_count": 36,
+      "status": "excluded",
+      "reason": "Historic trade-fair participation does not measure local demand."
+    },
+    {
+      "file_name": "CR_turisticke_trasy(1).geojson",
+      "library_file_id": "libfile_c32037b018308191a04f07da76e075da",
+      "file_id": "file_00000000f72c8210b04bb590c2c9d5b3",
+      "size_bytes": 4420386,
+      "input_feature_count": 493,
+      "status": "selected",
+      "reason": "Only the exact selected records in poloniny-evidence.json feed the notes; all other records are omitted."
+    }
+  ],
+  "web_sources": [
+    {
+      "id": "psk-counter-2024",
+      "title": "PSK, 22.08.2024: historické prejazdy na Starina–Ruské a rekonštrukcia trasy",
+      "url": "https://psk.sk/cyklisticky-boom-v-poloninach-vdaka-novym-cyklotrasam-iniciativam-a-sluzbam/",
+      "accessed_on": "2026-11-14"
+    },
+    {
+      "id": "psk-trail-2025",
+      "title": "PSK, 01.07.2025: odovzdané úseky Poloniny Trail v Stakčíne a Ulič–Uličské Krivé",
+      "url": "https://psk.sk/v-poloninach-pribudlo-dalsich-115-km-cyklotras/",
+      "accessed_on": "2026-11-14"
+    },
+    {
+      "id": "psk-parking-2025",
+      "title": "PSK, 30.05.2025: záchytné parkovisko Eurocamp a kyvadlová doprava v Tatranskej Lomnici",
+      "url": "https://psk.sk/zachytne-parkovisko-a-kyvadlova-doprava-v-tatrach-opat-v-prevadzke-2/",
+      "accessed_on": "2026-11-14"
+    },
+    {
+      "id": "np-designated-2026",
+      "title": "Okresný úrad Prešov, 02.02.2026: zoznam vyhradených miest č. 3/2026, účinnosť od 03.02.2026",
+      "url": "https://www.nppoloniny.sk/wp-content/uploads/2026/02/Zoznam_vyhradenych_miest_v_NP-Poloniny_PL3_od-3.2.2026-1637-kB.pdf",
+      "accessed_on": "2026-11-14"
+    }
+  ],
+  "limits": [
+    "Uploaded workbook could not be read in the available environment; official PSK pages supply the three manual comparables instead.",
+    "No site-specific occupancy, parking capacity, parcel clearance, cost bill or committed funding has been supplied.",
+    "Tatra parking is an operational-design comparable only; Tatra demand is never treated as Poloniny demand.",
+    "The Starina and Stakčín cycling examples are sections of the same Poloniny Trail programme, not independent outcomes."
+  ]
+}

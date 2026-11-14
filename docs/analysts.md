@@ -40,7 +40,16 @@ Current form money and backend figures take precedence over stale narrative note
 | Economics | Do benefits justify investment and ongoing operation? | Cost scope, maintenance/operator, demand, supplied income or public benefits |
 | Budget | Can the entered proposal fit the available funding? | Cost/budget/gap, funding commitment and conditions |
 
-### What is actually in the current example?
+### Prepared live context
+
+The default live input is now `data/poloniny-context.json`, documented in
+[data/README.md](../data/README.md). It uses relevant uploaded Poloniny records,
+dated PSK facts and real comparables. Uploaded-layer periods, parcel feasibility,
+parking occupancy and operating costs remain unknown; proposal money is synthetic.
+No raw GeoJSON, contacts, extra retrieval or model tools are introduced. An existing
+`ASSESS_CONTEXT_PATH=examples/context.json` override must be changed to select it.
+
+### What is actually in the synthetic saved example?
 
 `examples/proposal.json` describes a hypothetical Poloniny trailhead parking
 project costing **EUR 120,000** with **EUR 90,000** available. The backend gap is

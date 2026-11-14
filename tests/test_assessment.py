@@ -22,6 +22,8 @@ EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
 def isolated(monkeypatch):
     for name in ("ASSESS_CONTEXT_PATH", "ASSESS_SAVED_REPORT_PATH"):
         monkeypatch.delenv(name, raising=False)
+    # Mock LLM replies cite the synthetic fixture, independently of live data.
+    monkeypatch.setenv("ASSESS_CONTEXT_PATH", str(EXAMPLES / "context.json"))
 
     def forbid_network(*args, **kwargs):
         raise AssertionError("Real HTTP is forbidden in assessment tests")
@@ -385,3 +387,18 @@ def test_cancellation_propagates_without_turning_into_unavailability(sample):
             )
 
     asyncio.run(run())
+
+
+
+def test_default_live_context_validates_and_saved_fixture_stays_synthetic(monkeypatch):
+    monkeypatch.delenv("ASSESS_CONTEXT_PATH", raising=False)
+    context = assessment.load_context()
+    assert context.region_summary.kind == "observed"
+    assert {"geo-poi-kocr", "psk-counter-2024"} <= {
+        source.id for source in context.sources
+    }
+    assert len(context.similar_projects) == 3
+    assert all(project.kind == "observed" for project in context.similar_projects)
+    saved = json.loads((EXAMPLES / "report.json").read_text(encoding="utf-8"))
+    assert saved["mode"] == "saved_demo"
+    assert saved["context"]["region_summary"]["kind"] == "synthetic"
