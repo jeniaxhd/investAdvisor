@@ -1,4 +1,8 @@
 import { useEffect, useRef, useState } from "react";
+import { Button } from "./components/Button.tsx";
+import cottageImage from "./assets/cottage.webp";
+import parkingImage from "./assets/parking.webp";
+import towerImage from "./assets/tower.webp";
 import type { FormEvent, ReactNode } from "react";
 import { getSavedReport, scenarios } from "./lib/fixtures.ts";
 import type { ScenarioId } from "./lib/fixtures.ts";
@@ -267,13 +271,10 @@ function ReportView({ report }: { report: Report }) {
         neznáme
       </p>
       <div className="analyst-grid">
-        {roles.map((role, index) => (
-          <AnalystCard
-            key={role}
-            index={index}
-            result={report.results.find((result) => result.role === role)!}
-          />
-        ))}
+        {roles.map((role, index) => {
+          const result = report.results.find((item) => item.role === role);
+          return result ? <AnalystCard key={role} index={index} result={result} /> : null;
+        })}
       </div>
       <section
         className={`judge-panel ${judge.status === "PASS" ? "passed" : ""}`}
@@ -422,7 +423,7 @@ function ContextView({ context }: { context: PreparedContext }) {
                 </strong>{" "}
                 {project.amount === null
                   ? "Neznáme"
-                  : money(project.amount, project.currency!)}
+                  : money(project.amount, project.currency ?? "EUR")}
               </p>
               {contextNote(project, index)}
             </div>
@@ -531,6 +532,13 @@ export default function App() {
   const active = useRef<AbortController | null>(null);
   const resultRef = useRef<HTMLElement>(null);
   useEffect(() => () => active.current?.abort(), []);
+  useEffect(() => {
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = "https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;450;500;550;600;650;700;750&display=swap";
+    document.head.appendChild(link);
+    return () => link.remove();
+  }, []);
 
   function resetScenario(id: ScenarioId) {
     setScenario(id);
@@ -595,11 +603,10 @@ export default function App() {
       <header className="site-header">
         <a className="brand" href="#">
           <span className="brand-mark">
-            <Icon name="leaf" size={23} />
+            <span aria-hidden="true">ia</span>
           </span>
           <span>
-            invest<span className="brand-light">advisor</span>
-            <span className="brand-dot">.</span>
+            Invest <span className="brand-light">Advisor</span>
           </span>
         </a>
         <div className="header-right">
@@ -614,9 +621,7 @@ export default function App() {
               <span /> MIESTNY POTENCIÁL. INFORMOVANÉ ROZHODNUTIA.
             </div>
             <h1>
-              Dobré miesta si zaslúžia
-              <br />
-              <em>premyslené investície.</em>
+              Invest Advisor<span className="brand-dot">.</span>
             </h1>
             <p>
               Prvý pohľad na váš ďalší projekt v cestovnom ruchu.
@@ -637,13 +642,13 @@ export default function App() {
             <div className="panel-heading">
               <span className="eyebrow">01 / VÁŠ ZÁMER</span>
               <h2 id="proposal-title">Investičný návrh</h2>
-              <p>Malý nápad. Niekoľko dôležitých detailov.</p>
+
             </div>
             <form onSubmit={analyze}>
               <fieldset disabled={loading} className="form-fields">
                 <legend className="sr-only">Návrh a režim posúdenia</legend>
                 <div className="mode-control" aria-label="Režim posúdenia">
-                  <button
+                  <Button
                     type="button"
                     aria-pressed={mode === "saved_demo"}
                     onClick={() => changeMode("saved_demo")}
@@ -651,8 +656,8 @@ export default function App() {
                   >
                     <Icon name="file" size={15} />
                     Uložené demo
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     type="button"
                     aria-pressed={mode === "live"}
                     onClick={() => changeMode("live")}
@@ -660,7 +665,7 @@ export default function App() {
                   >
                     <span className="live-dot" />
                     Naživo
-                  </button>
+                  </Button>
                 </div>
                 <p className="mode-help">
                   {mode === "saved_demo"
@@ -684,6 +689,11 @@ export default function App() {
                     </select>
                   </label>
                 )}
+                <div className="topic-choices" aria-label="Témy projektu">
+                  <div className="topic-item"><img src={cottageImage} alt="" width={56} height={56} /><span>Chaty</span></div>
+                  <div className="topic-item"><img src={parkingImage} alt="" width={56} height={56} /><span>Parkoviská</span></div>
+                  <div className="topic-item"><img src={towerImage} alt="" width={56} height={56} /><span>Vyhliadkové veže</span></div>
+                </div>
                 <label>
                   Čo by ste chceli vybudovať?
                   <textarea
@@ -750,16 +760,16 @@ export default function App() {
                   <div className="edited-note">
                     Upravili ste vstupy uloženého príkladu. Pre nové posúdenie
                     použite režim Naživo alebo{" "}
-                    <button
+                    <Button
                       type="button"
                       onClick={() => resetScenario(scenario)}
                     >
                       obnovte uložené vstupy
-                    </button>
+                    </Button>
                     .
                   </div>
                 )}
-                <button type="submit" className="analyze-button">
+                <Button type="submit" className="analyze-button">
                   {loading ? (
                     <>
                       <span className="button-spinner" />
@@ -773,16 +783,16 @@ export default function App() {
                       <Icon name="arrow" size={19} />
                     </>
                   )}
-                </button>
+                </Button>
               </fieldset>
               {loading && (
-                <button
+                <Button
                   className="text-button cancel-button"
                   type="button"
                   onClick={() => active.current?.abort()}
                 >
                   Zrušiť
-                </button>
+                </Button>
               )}
               {error && (
                 <div className="error-message" role="alert">
@@ -790,7 +800,7 @@ export default function App() {
                   <div>
                     <strong>Posúdenie sa nepodarilo.</strong>
                     <p>{error}</p>
-                    <button
+                    <Button
                       className="text-button"
                       type="button"
                       onClick={() => {
@@ -799,7 +809,7 @@ export default function App() {
                       }}
                     >
                       Obnoviť uložené demo
-                    </button>
+                    </Button>
                   </div>
                 </div>
               )}
@@ -839,7 +849,7 @@ export default function App() {
       </main>
       <footer className="site-footer">
         <span>
-          investadvisor<span className="brand-dot">.</span>
+          Invest Advisor
         </span>
         <p>
           Pripravené podklady. Viditeľné predpoklady. Premyslené rozhodnutia.
