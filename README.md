@@ -143,7 +143,7 @@ No runnable setup commands or locked library versions exist in this documentatio
 
 ## Implementation map
 
-All linked implementation issues were open when this context was prepared. Current issue bodies supply component scope and handoffs. Legacy native blocking links may still show previous real-integration dependencies; use the four-branch plan and parallel work sections below to start development. #16 verifies all real wiring.
+All linked implementation issues were open when this context was prepared. Current issue bodies, accountable owners and native GitHub blocking links are synchronized with the parallel delivery plan. #2/#3 have no prerequisite issue; all component tasks #4–#15/#20 depend only on #3. #16 depends on every MVP component and verifies real integration.
 
 | Area | Issues |
 |---|---|
