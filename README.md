@@ -150,7 +150,7 @@ For **Naživo**, set `ANTHROPIC_API_KEY` and `INVESTADVISOR_MODEL` to your suppl
 key and an available model in `backend/.env`, leave `LLM_FAKE=0`, then restart the
 backend. For a key not scoped to a workspace, also set `ANTHROPIC_WORKSPACE_ID`
 from Claude Console → Settings → Workspaces. Keep keys server-side. The wrapper loads `backend/.env`, then root
-`.env`; process variables take precedence. `LLM_TIMEOUT=180` is recommended for the batched 60-score Judge output; it sets the SDK timeout
+`.env`; process variables take precedence. `LLM_TIMEOUT=300` is recommended for the batched 60-score Judge output; it sets the SDK timeout
 per call, with SDK retries disabled. Only Anthropic is supported.
 
 `LLM_FAKE=1` is a generic client-development response, **not a working assessment**.
