@@ -102,9 +102,13 @@ Show the prefilled proposal, four concurrent responses, one Judge review and one
 
 ## Local backend (Issue #2)
 
-The Python backend currently exposes only `GET /health`. The analyst functions
-and Judge/recommendation functions are available as async library calls; Issue #13
-owns the assessment endpoint, parallel scheduling and bounded-repeat integration.
+The Python backend exposes `GET /health` and `POST /assess`. The independent
+single-round runner and explicit saved-report mode are implemented for #13;
+production live review integration awaits #11. See
+[the assessment API documentation](docs/assessment.md) for requests, saved mode,
+configuration, error handling and the unresolved retry-policy discrepancy.
+Current live requests return 503 before any LLM call until real #11 components
+are available; saved mode works without credentials.
 
 Use **Python 3.11+**. Runtime dependencies are FastAPI, Uvicorn, the Anthropic Python
 SDK and python-dotenv (`requirements.txt`); tests add pytest, httpx and the SDK's
@@ -199,8 +203,10 @@ empty replies raise readable `LLMError` messages without including credentials o
 provider error bodies. JSON parsing errors raise `ValueError`. Retry manually if
 appropriate. Configuration failures use the `LLMConfigurationError` subclass of
 `LLMError`; callers must correct configuration rather than retry those failures.
-The bounded technical retries described in the shared contracts belong to #13;
-the wrapper itself never retries. See the [official Python SDK documentation](https://platform.claude.com/docs/en/api/sdks/python).
+The wrapper itself never retries. The #13 implementation currently follows the
+issue's single-round/manual-retry requirement; its discrepancy with the team's
+bounded-repeat plan is recorded in [docs/assessment.md](docs/assessment.md).
+See the [official Python SDK documentation](https://platform.claude.com/docs/en/api/sdks/python).
 
 Run the tests from the repository root:
 
@@ -228,8 +234,8 @@ npm run dev
 
 The Slovak UI opens in **Uložené demo** mode with five fixed synthetic examples: the shared baseline, lower budget, unavailable analyst/Judge, missing budget, and an unsupported claim flagged by Judge. No model credentials or backend are needed for those examples. **Naživo** is wired to `POST /assess` for the later backend integration. See [frontend/README.md](frontend/README.md) for the walkthrough, checks and API handoff.
 
-Backend install/run commands are above. The live assessment endpoint and workflow
-integration remain #13/#16 follow-up work.
+Backend install/run commands are above. The assessment API is described in
+[docs/assessment.md](docs/assessment.md); live Judge/Recommendation integration
+remains blocked on #11, followed by the #16 rehearsal.
 
 Current editable diagram: [parallel-workflow.drawio](docs/diagrams/parallel-workflow.drawio). The originally supplied [final_not_really.drawio](docs/diagrams/final_not_really.drawio) is historical and contains features removed from this demo.
-
