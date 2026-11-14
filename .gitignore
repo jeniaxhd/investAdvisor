@@ -1,0 +1,12 @@
+.idea/
+node_modules/
+.vite/
+dist/
+.env
+.env.*
+!.env.example
+*.local
+*.tsbuildinfo
+artifacts/
+__pycache__/
+.venv*/
