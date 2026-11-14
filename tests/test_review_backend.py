@@ -92,6 +92,7 @@ def test_judge_and_recommendation_use_real_wrapper_as_two_plain_messages(review_
         payload = json.loads(body["messages"][0]["content"])
         assert payload == (expected if index == 0 else {
             **expected, "judge_review": report.judge_review.model_dump(mode="json"),
+            "scoring": report.scoring.model_dump(mode="json"),
         })
         assert review_provider["options"][index]["max_retries"] == 0
         assert set(review_provider["requests"][index].extensions["timeout"].values()) == {30.0}

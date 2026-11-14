@@ -2,14 +2,16 @@
 
 Read README.md and your current issue before work. The latest scope is a small hackathon demo.
 
-- Four plain, tool-free analyst LLM calls: Demand, Location, Economics and Budget. One tool-free Judge call reviews the four results, then one tool-free call produces the recommendation: six model requests per normal run.
-- Never register tools/functions, browsing, retrieval, GIS, calculators or code execution with any model. Ordinary backend JSON loading/validation and the supplied-input budget-gap calculation are allowed.
+- User inputs are place, goals/problem and available budget, never a facility choice. Backend prepares the fixed parking/cottage/toilets demo candidates. Four plain, tool-free analyst calls each assess all three candidates. One tool-free Judge scores all candidates, then one tool-free call explains the comparison: six model requests per normal run.
+- Never register tools/functions, browsing, retrieval, GIS, calculators or code execution with any model. Ordinary backend JSON loading/validation and the supplied-input budget-gap and fixed-score arithmetic are allowed.
 - Feed prepared local context and manually selected comparables directly into messages. No vector search or ingestion platform.
 - Use ordinary async Python/asyncio.gather, FastAPI, one provider wrapper and a simple React/TypeScript page. No agent/workflow framework or background jobs.
-- Judge checks quality and separately returns project_outcome. MODIFY or REJECT reruns all four analysts with Judge feedback, then Judge, at most twice (three rounds). Preserve original inputs and allow negative results to remain negative. SUPPORT/INSUFFICIENT_EVIDENCE or unavailable Judge stops the loop. Retry only a technically failed analyst once before marking unavailable. #13 implements this in ordinary async Python; no version graph, training or optimization.
+- Judge checks quality and assigns all 20 fixed criteria (four per analyst plus four Judge criteria), integer scores 1–10 with reasons and sources. Backend computes the equally weighted average; >=7/10 supports further preparation only without critical blockers, known funding gap, unavailable analysis or material evidence gaps. Below threshold ends as not recommended. No score-driven full repeats; retry only a technically failed analyst once. See docs/scoring.md.
 - Keep assumptions/synthetic data, unknowns and source IDs clear. Saved reports must be labeled Saved demo. An unavailable Judge is explicitly labeled and yields INSUFFICIENT_EVIDENCE.
 - Four START tasks: #2 @strongsasha, #3 @bodikqq, #8 @hullss, #20 @jeniaxhd. Follow-ups: #13, #6, #11 (Judge + recommendation) and #16 respectively. #12 remains merged into #11.
 - Only the eight implementation issues listed in README are active demo scope. Merged/closed issue bodies and historical diagrams are not requirements.
 - Keep README and the current diagram consistent with agreed demo changes. Implement one working example before adding extras.
 
 - Shared contracts and four prompts live in shared/; read docs/contracts.md and examples/ before implementing follow-ups. User-facing text is Slovak. Fixtures are synthetic Saved demo reports, not real observations or live model runs.
+
+- The UI uses POST /recommend and OpportunityReport. POST /assess remains a legacy single-project integration endpoint. Never offer parking/cottage/toilets as user inputs; show them as assessed output options with reasons. Candidate costs are explicitly synthetic demo estimates.

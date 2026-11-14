@@ -2,6 +2,7 @@ import { getSavedReport } from "./fixtures.ts";
 import type { ScenarioId } from "./fixtures.ts";
 import { roles } from "./types.ts";
 import type { Mode, Proposal, Report } from "./types.ts";
+import { rubric, summarizeScores } from "./scoring.ts";
 
 const object = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
@@ -19,12 +20,12 @@ const outcomes = [
   "INSUFFICIENT_EVIDENCE",
 ] as const;
 const configuredTimeout = Number(
-  import.meta.env?.VITE_ASSESS_TIMEOUT_MS ?? 360000,
+  import.meta.env?.VITE_ASSESS_TIMEOUT_MS ?? 600000,
 );
 export const ASSESS_TIMEOUT_MS =
   Number.isFinite(configuredTimeout) && configuredTimeout >= 1000
     ? configuredTimeout
-    : 360000;
+    : 600000;
 const note = (value: unknown) =>
   object(value) &&
   typeof value.text === "string" &&
@@ -114,6 +115,11 @@ export function parseReport(value: unknown): Report {
     )
       throw invalid();
   }
+  if (context.statistics !== undefined && (!Array.isArray(context.statistics) ||
+      !context.statistics.every(s => object(s) && note(s) && typeof s.value === "number" &&
+        Number.isFinite(s.value) && ["label", "unit", "period", "scope"].every(k => typeof s[k] === "string") &&
+        (s.source_ids as string[]).every(id => sourceIds.has(id)) &&
+        (s.kind !== "observed" || (s.source_ids as string[]).length > 0)))) throw invalid();
   const seen = new Set<string>();
   const results = [];
   for (const result of value.results) {
@@ -226,6 +232,31 @@ export function parseReport(value: unknown): Report {
     rounds > 3
   )
     throw invalid();
+  if (!Array.isArray(judge.scores) || !strings(judge.blockers)) throw invalid();
+  const scored = new Set<string>();
+  for (const score of judge.scores) {
+    if (!object(score) || typeof score.criterion !== "string" || scored.has(score.criterion) ||
+        !rubric.some(c => c.id === score.criterion) || typeof score.score !== "number" ||
+        !Number.isInteger(score.score) || score.score < 1 || score.score > 10 ||
+        typeof score.reasoning !== "string" || !score.reasoning.trim() ||
+        !oneOf(score.evidence_kind, ["observed", "assumed", "synthetic", "unknown"]) ||
+        !strings(score.source_ids) || score.source_ids.some(id => !sourceIds.has(id)) ||
+        (score.evidence_kind === "observed" && !score.source_ids.length)) throw invalid();
+    scored.add(score.criterion);
+  }
+  if (judgeAvailability === "ok" ? scored.size !== 20 : scored.size !== 0 || judge.blockers.length > 0) throw invalid();
+  const scoring = value.scoring;
+  if (!object(scoring) || scoring.threshold !== 7 || !strings(scoring.reasons) || !scoring.reasons.length ||
+      !object(scoring.group_averages)) throw invalid();
+  const expected = summarizeScores({ ...value, results, judge_review: {
+    ...judge, availability: judgeAvailability, error: judgeError,
+  } } as Report);
+  if (scoring.average !== expected.average || scoring.criterion_count !== expected.criterion_count ||
+      scoring.decision !== expected.decision ||
+      Object.keys(scoring.group_averages).length !== Object.keys(expected.group_averages).length ||
+      Object.entries(expected.group_averages).some(([key, n]) => (scoring.group_averages as Record<string, unknown>)[key] !== n)) throw invalid();
+  const expectedOutcome = {ACCEPTED:"SUPPORT", NOT_RECOMMENDED:"REJECT", INSUFFICIENT_EVIDENCE:"INSUFFICIENT_EVIDENCE"}[expected.decision];
+  if (recommendation.outcome !== expectedOutcome || judge.project_outcome !== expectedOutcome) throw invalid();
   return {
     ...value,
     results,
