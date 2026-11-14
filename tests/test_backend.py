@@ -89,8 +89,8 @@ def test_startup_and_health_without_credentials(monkeypatch):
                 response = await client.get("/health")
                 assert response.status_code == 200
                 assert response.json() == {"status": "ok"}
-                assert (await client.post("/assess", json={})).status_code == 404
-                assert set((await client.get("/openapi.json")).json()["paths"]) == {"/health"}
+                assert (await client.post("/assess", json={})).status_code == 422
+                assert set((await client.get("/openapi.json")).json()["paths"]) == {"/health", "/assess"}
 
     asyncio.run(check())
 
