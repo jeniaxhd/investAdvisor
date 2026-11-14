@@ -88,6 +88,109 @@ No large evidence registry, confidence percentage or phase/result-version system
 
 Show the prefilled proposal, four concurrent responses, one Judge review and one recommendation. A contradictory/unsupported fixture must produce a visible Judge flag addressed by the recommendation. If Judge is unavailable, label it unavailable and return INSUFFICIENT_EVIDENCE; never imply review passed. Change the budget and show the resulting gap. Demonstrate one missing-data/error case and the clearly labeled saved fallback. Inspect actual model requests to confirm there are no tools/functions; verify the simple gap against hand-calculated inputs. A small fixture check and one end-to-end live rehearsal are enough.
 
-Actual install/run commands and provider configuration belong in #2/#13/#16 once the application exists; do not invent commands here.
+## Local backend (Issue #2)
+
+The Python backend currently exposes only `GET /health`. The assessment endpoint,
+parallel analysts, Judge and recommendation described above remain follow-up work;
+Issue #13 owns API/workflow integration.
+
+Use **Python 3.11+**. Runtime dependencies are FastAPI, Uvicorn, the OpenAI Python
+SDK and python-dotenv (`requirements.txt`); tests add pytest and httpx
+(`requirements-dev.txt`). No provider configuration existed when #2 started, so
+**OpenAI is the temporary default and the only supported provider**. Set one model
+available to your account; there is no hard-coded model or provider fallback.
+
+Run all commands from the repository root. On Windows PowerShell:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+Copy-Item backend/.env.example backend/.env
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+On macOS/Linux:
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
+cp backend/.env.example backend/.env
+.venv/bin/python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+For runtime dependencies alone, install `requirements.txt` instead. In another
+terminal, check `http://127.0.0.1:8000/health` (or run
+`curl.exe http://127.0.0.1:8000/health` in PowerShell). It returns
+`{"status":"ok"}` even if no `.env`, API key or model is configured. Health is a
+local application check and does not contact the provider.
+
+Edit `backend/.env` before using the LLM client:
+
+```dotenv
+LLM_PROVIDER=openai
+OPENAI_API_KEY=your_api_key_here
+OPENAI_MODEL=your_model_here
+LLM_TIMEOUT=30
+LLM_FAKE=0
+```
+
+Replace the key/model placeholders for live calls. Keep credentials on the backend;
+never put them in frontend configuration. `.env` files are ignored by Git.
+`backend/llm_client.py` loads `backend/.env` explicitly, with existing process
+environment variables taking precedence. Restart the process after editing that
+file. Configuration is validated when `call_llm()` runs, independently of health.
+`LLM_TIMEOUT` is read dynamically as seconds and must be finite and greater than
+zero; `LLM_FAKE` must be `0` or `1`.
+
+For development without credentials, set **`LLM_FAKE=1`** in `backend/.env` (or set
+`$env:LLM_FAKE='1'` in PowerShell / `export LLM_FAKE=1` in a shell). Fake mode skips
+key/model validation, constructs no API client and returns the same valid JSON
+text every time, including `"synthetic": true`. This is a **synthetic development
+response**, not an analysis, saved report or live model result.
+
+Minimal usage, shared by Issues #6, #11 and #13:
+
+```python
+import asyncio
+from backend.llm_client import LLMError, call_llm, parse_llm_json
+
+async def example():
+    try:
+        response_text = await call_llm(
+            "Use only the supplied context. Return a JSON object.",
+            {"location": "Prešov", "notes": "Synthetic example; facts unknown."},
+        )
+        print(parse_llm_json(response_text))
+    except (LLMError, ValueError) as error:
+        print(f"LLM unavailable or invalid JSON: {error}")
+
+asyncio.run(example())
+```
+
+`payload` accepts text or a dictionary (serialized with
+`json.dumps(..., ensure_ascii=False)`). `call_llm()` always returns model text;
+plain text needs no parsing. The optional `parse_llm_json()` helper accepts a JSON
+object, including surrounding Markdown `json` code fences, and rejects malformed
+JSON or non-object results. It does not repair JSON or validate a domain schema.
+
+Live mode makes one ordinary Chat Completions request with only `model` and
+system/user `messages`. The SDK receives one timeout setting and `max_retries=0`;
+there are no automatic retries, tools, function definitions, search or agent
+features. Configuration errors, provider HTTP/connectivity errors, timeouts and
+empty replies raise readable `LLMError` messages without including credentials or
+provider error bodies. JSON parsing errors raise `ValueError`. Retry manually if
+appropriate. See the [official SDK timeout/retry documentation](https://github.com/openai/openai-python#retries).
+
+Run the tests from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+On macOS/Linux use `.venv/bin/python -m pytest -q`. Tests exercise startup/health,
+fake mode, configuration and JSON parsing, plus the real SDK against a mocked
+HTTP transport to verify messages, Unicode serialization, timeouts, disabled
+retries and absence of tool/function parameters. Real network connections are
+blocked during tests; no paid API requests are made.
 
 Current editable diagram: [parallel-workflow.drawio](docs/diagrams/parallel-workflow.drawio). The originally supplied [final_not_really.drawio](docs/diagrams/final_not_really.drawio) is historical and contains features removed from this demo.
