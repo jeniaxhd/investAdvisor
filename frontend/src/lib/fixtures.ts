@@ -1,6 +1,7 @@
 import baselineJson from "../../../examples/report.json" with { type: "json" };
 import unavailableJson from "../../../examples/report-unavailable.json" with { type: "json" };
 import missingDataJson from "../../../examples/report-missing-data.json" with { type: "json" };
+import judgeWarningJson from "../../../examples/report-judge-warning.json" with { type: "json" };
 import type { Report } from "./types.ts";
 
 // Use #3's actual wire examples directly, so schema changes break our checks.
@@ -43,6 +44,10 @@ export const scenarios = {
   missing_data: {
     label: "Chýbajúci rozpočet · neznáme údaje",
     report: missingData,
+  },
+  judge_warning: {
+    label: "Nepodložené tvrdenie · výhrada Judge",
+    report: judgeWarningJson as Report,
   },
 } as const;
 export type ScenarioId = keyof typeof scenarios;

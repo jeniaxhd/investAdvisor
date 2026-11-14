@@ -77,8 +77,11 @@ Implemented contracts, prompts and JSON fixtures: [docs/contracts.md](docs/contr
 The four single-attempt async analyst functions from #6 are in
 `investadvisor/analysts.py`; see [docs/analysts.md](docs/analysts.md) for the Claude
 client and runner handoff. They require #2's async `call_llm` wrapper; the provider
-client and retry/assessment runner remain separate work. Generated user-facing
-text is Slovak. Fake analyst responses are used only by offline tests.
+client is available in `backend/llm_client.py`; the retry/assessment runner remains
+separate work. Judge and recommendation functions from #11 are in
+`investadvisor/review.py`; see [docs/review.md](docs/review.md) for the two-call
+handoff, approval gate and explicit unavailable-review behavior. Generated
+user-facing text is Slovak. Fake model responses are used only by offline tests.
 
 Proposal: description, location, estimated_cost, available_budget, currency, optional goals.
 
@@ -229,11 +232,10 @@ npm ci
 npm run dev
 ```
 
-The Slovak UI opens in **Uložené demo** mode with four fixed synthetic examples: the shared baseline, lower budget, unavailable analyst/Judge, and missing budget. No model credentials or backend are needed for those examples. **Naživo** is wired to `POST /assess` for the later backend integration. See [frontend/README.md](frontend/README.md) for the walkthrough, checks and API handoff.
+The Slovak UI opens in **Uložené demo** mode with five fixed synthetic examples: the shared baseline, lower budget, unavailable analyst/Judge, missing budget, and an unsupported claim flagged by Judge. No model credentials or backend are needed for those examples. **Naživo** is wired to `POST /assess` for the later backend integration. See [frontend/README.md](frontend/README.md) for the walkthrough, checks and API handoff.
 
 Backend install/run commands are above. The assessment API is described in
 [docs/assessment.md](docs/assessment.md); live Judge/Recommendation integration
 remains blocked on #11, followed by the #16 rehearsal.
 
 Current editable diagram: [parallel-workflow.drawio](docs/diagrams/parallel-workflow.drawio). The originally supplied [final_not_really.drawio](docs/diagrams/final_not_really.drawio) is historical and contains features removed from this demo.
-
