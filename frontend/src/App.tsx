@@ -562,7 +562,7 @@ export default function App() {
     }, ASSESS_TIMEOUT_MS);
     try {
       const next = await requestAssessment(
-        proposal,
+        mode === "live" ? { ...proposal, estimated_cost: null } : proposal,
         mode,
         scenario,
         controller.signal,
@@ -706,24 +706,7 @@ export default function App() {
                     />
                   </div>
                 </label>
-                <div className="amount-fields">
-                  <label>
-                    Odhad nákladov
-                    <input
-                      inputMode="decimal"
-                      type="number"
-                      min="0"
-                      step="0.01"
-                      placeholder="Neznáme"
-                      value={proposal.estimated_cost ?? ""}
-                      onChange={(e) =>
-                        edit(
-                          "estimated_cost",
-                          e.target.value === "" ? null : e.target.valueAsNumber,
-                        )
-                      }
-                    />
-                  </label>
+                <div className="budget-field">
                   <label>
                     Dostupný rozpočet
                     <input
@@ -744,7 +727,7 @@ export default function App() {
                 </div>
                 <div className="currency-note">
                   <span>Mena: EUR (€)</span>
-                  <span>Neznáme sumy nechajte prázdne</span>
+                  <span>Neznámy rozpočet nechajte prázdny</span>
                 </div>
                 {editedSaved && (
                   <div className="edited-note">
