@@ -324,12 +324,7 @@ select {
   padding-left: 33px;
   text-overflow: ellipsis;
 }
-.amount-fields {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 12px;
-}
-.amount-fields input {
+.budget-field input {
   font-size: 16px;
   letter-spacing: -0.4px;
 }

@@ -37,6 +37,7 @@ All saved reports are **synthetic, prewritten examples**, not captured model res
 `src/lib/report.ts` contains the single request/validation boundary; `src/lib/types.ts` mirrors the fields rendered from `shared/contracts.py`. Tests read the actual upstream JSON examples to prevent contract drift. No API keys belong in the frontend.
 
 - One `POST /assess`, JSON body = `Proposal` (`description`, `location`, nullable `estimated_cost`/`available_budget`, `currency`, optional `goals`).
+- The form collects the available budget without a separate estimated-cost field. Live submissions send `estimated_cost: null`; saved examples retain their fixed supplied costs and financial figures.
 - `Accept-Language: sk-SK` requests Slovak report content. Backend/model prompts must honour it; the frontend does not translate model text.
 - Response = shared `Report`: `proposal`, `context`, `results`, `judge_review`, `recommendation`, `budget_figures`, `mode`, `analysis_rounds`.
 - Roles are lowercase `demand/location/economics/budget`. `availability: ok/unavailable` and nullable `error` are respected for both analysts and Judge.
