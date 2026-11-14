@@ -95,5 +95,5 @@ configuration, errors, missing inputs and explicit saved-mode behavior.
 
 The previous single-round implementation followed stale #13 wording. Integration
 now follows the agreed README/AGENTS plan: one technical retry and up to two full
-MODIFY/REJECT repeats. No real Claude call or semantic quality rehearsal is claimed.
-Follow [rehearsal.md](rehearsal.md) once workspace configuration is complete.
+MODIFY/REJECT repeats. A real baseline has now passed through the running UI and native backend client;
+see [rehearsal.md](rehearsal.md) for the check and its limits.

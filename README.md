@@ -1,6 +1,6 @@
 # InvestAdvisor — small hackathon demo
 
-Updated: 14 November 2026. This is the agreed **demo-only plan**. The local UI and assessment API are integrated. Saved demo works without credentials; a real Claude rehearsal awaits workspace configuration.
+Updated: 14 November 2026. This is the agreed **demo-only plan**. The local UI and assessment API are integrated. Saved demo works without credentials; a real Claude baseline rehearsal has passed through the running UI and API.
 
 A municipality enters a tourism-investment idea and sees four short analyses and one recommendation. Demonstrate one prepared Prešov/Poloniny trailhead-parking example first.
 
@@ -184,8 +184,10 @@ unavailability, fixed inputs/feedback and the three-round limit. Every SDK reque
 is inspected for ordinary messages with no tools/functions/search configuration.
 These tests verify integration, **not Claude's reasoning quality**.
 
-Once workspace configuration is complete, follow [docs/rehearsal.md](docs/rehearsal.md) for the short
-real-model check. That rehearsal remains outstanding; no paid call has been made.
+The live baseline was verified on 14 November 2026 with `claude-sonnet-4-6`: four
+analysts, Judge and recommendation completed three rounds, retained the €30,000 gap
+and returned REJECT. See [docs/rehearsal.md](docs/rehearsal.md) for the check record
+and additional manual scenarios.
 See [docs/assessment.md](docs/assessment.md) for endpoint/configuration details and
 [frontend/README.md](frontend/README.md) for the detailed UI walkthrough.
 
