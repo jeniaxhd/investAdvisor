@@ -97,6 +97,122 @@ No large evidence registry, confidence percentage or phase/result-version system
 
 Show the prefilled proposal, four concurrent responses, one Judge review and one recommendation. A contradictory/unsupported fixture must produce a visible Judge flag addressed by the recommendation. If Judge is unavailable, label it unavailable and return INSUFFICIENT_EVIDENCE; never imply review passed. Change the budget and show the resulting gap. Demonstrate one missing-data/error case, the two-repeat limit and the clearly labeled saved fallback. Inspect actual model requests to confirm there are no tools/functions; verify the simple gap against hand-calculated inputs. A small fixture check and one end-to-end live rehearsal are enough.
 
+## Local backend (Issue #2)
+
+The Python backend currently exposes only `GET /health`. The assessment endpoint,
+parallel analysts, Judge and recommendation described above remain follow-up work;
+Issue #13 owns API/workflow integration.
+
+Use **Python 3.11+**. Runtime dependencies are FastAPI, Uvicorn, the Anthropic Python
+SDK and python-dotenv (`requirements.txt`); tests add pytest, httpx and the SDK's
+httpx2 transport (`requirements-dev.txt`). The runtime requirements also include the existing
+`requirements-contracts.txt` so shared contracts keep their Pydantic v2 constraint.
+**Anthropic is the only supported provider**, matching the parser merged in #22.
+Both components use `ANTHROPIC_API_KEY` and `INVESTADVISOR_MODEL`. Set one model
+available to your account; the async wrapper requires an explicit model and does
+not fall back to another provider.
+
+Run all commands from the repository root. On Windows PowerShell:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+Copy-Item backend/.env.example backend/.env
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+On macOS/Linux:
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
+cp backend/.env.example backend/.env
+.venv/bin/python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+For runtime dependencies alone, install `requirements.txt` instead. In another
+terminal, check `http://127.0.0.1:8000/health` (or run
+`curl.exe http://127.0.0.1:8000/health` in PowerShell). It returns
+`{"status":"ok"}` even if no `.env`, API key or model is configured. Health is a
+local application check and does not contact the provider.
+
+Edit `backend/.env` before using the LLM client:
+
+```dotenv
+LLM_PROVIDER=anthropic
+ANTHROPIC_API_KEY=your_api_key_here
+INVESTADVISOR_MODEL=your_model_here
+LLM_TIMEOUT=30
+LLM_FAKE=0
+```
+
+Replace the key/model placeholders for live calls. Keep credentials on the backend;
+never put them in frontend configuration. `.env` files are ignored by Git.
+`backend/llm_client.py` loads `backend/.env`, then the root `.env` used by the
+parser. Existing process variables take precedence, followed by `backend/.env`;
+root `.env` supplies any missing values. If reusing the parser's root `.env`, set
+`INVESTADVISOR_MODEL` explicitly there. Restart the process after editing either
+file. Configuration is validated when `call_llm()` runs, independently of health.
+`LLM_TIMEOUT` is read dynamically as seconds and must be finite and greater than
+zero; `LLM_FAKE` must be `0` or `1`.
+
+For development without credentials, set **`LLM_FAKE=1`** in `backend/.env` (or set
+`$env:LLM_FAKE='1'` in PowerShell / `export LLM_FAKE=1` in a shell). Fake mode skips
+key/model validation, constructs no API client and returns the same valid JSON
+text every time, including `"synthetic": true`. This is a **synthetic development
+response**, not an analysis, saved report or live model result.
+
+Minimal usage, shared by Issues #6, #11 and #13:
+
+```python
+import asyncio
+from backend.llm_client import LLMError, call_llm, parse_llm_json
+
+async def example():
+    try:
+        response_text = await call_llm(
+            "Use only the supplied context. Return a JSON object.",
+            {"location": "Prešov", "notes": "Synthetic example; facts unknown."},
+        )
+        print(parse_llm_json(response_text))
+    except (LLMError, ValueError) as error:
+        print(f"LLM unavailable or invalid JSON: {error}")
+
+asyncio.run(example())
+```
+
+`payload` accepts text or a dictionary (serialized with
+`json.dumps(..., ensure_ascii=False)`). `call_llm()` always returns model text;
+plain text needs no parsing. The optional `parse_llm_json()` helper accepts a JSON
+object, including surrounding Markdown `json` code fences, and rejects malformed
+JSON or non-object results. It does not repair JSON or validate a domain schema.
+
+Live mode makes one ordinary Anthropic Messages request with `model`, `system`,
+one user message and a 2,000-token output cap (matching the parser). The SDK
+receives one timeout setting and `max_retries=0`;
+there are no automatic retries, tools, function definitions, search or agent
+features. Configuration errors, provider HTTP/connectivity errors, timeouts and
+empty replies raise readable `LLMError` messages without including credentials or
+provider error bodies. JSON parsing errors raise `ValueError`. Retry manually if
+appropriate. Configuration failures use the `LLMConfigurationError` subclass of
+`LLMError`; callers must correct configuration rather than retry those failures.
+The bounded technical retries described in the shared contracts belong to #13;
+the wrapper itself never retries. See the [official Python SDK documentation](https://platform.claude.com/docs/en/api/sdks/python).
+
+Run the tests from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+On macOS/Linux use `.venv/bin/python -m pytest -q`. Tests exercise startup/health,
+fake mode, configuration and JSON parsing, plus the real SDK against a mocked
+HTTP transport to verify messages, Unicode serialization, timeouts, disabled
+retries and absence of tool/function parameters. An integration check passes a
+shared analyst prompt and the synthetic context fixture through this same wrapper,
+then validates the mocked JSON response against the shared contract. Real HTTP
+transports are blocked during backend tests; no paid API requests are made.
+
 ## Run the local frontend
 
 Requires Node.js 22.18+ (Node 24 recommended).
@@ -109,7 +225,8 @@ npm run dev
 
 The Slovak UI opens in **Uložené demo** mode with four fixed synthetic examples: the shared baseline, lower budget, unavailable analyst/Judge, and missing budget. No model credentials or backend are needed for those examples. **Naživo** is wired to `POST /assess` for the later backend integration. See [frontend/README.md](frontend/README.md) for the walkthrough, checks and API handoff.
 
-Backend install/run commands and provider configuration belong in #2/#13/#16 once that application exists.
+Backend install/run commands are above. The live assessment endpoint and workflow
+integration remain #13/#16 follow-up work.
 
 Current editable diagram: [parallel-workflow.drawio](docs/diagrams/parallel-workflow.drawio). The originally supplied [final_not_really.drawio](docs/diagrams/final_not_really.drawio) is historical and contains features removed from this demo.
 

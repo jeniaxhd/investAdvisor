@@ -10,3 +10,5 @@ dist/
 artifacts/
 __pycache__/
 .venv*/
+*.py[cod]
+.pytest_cache/
