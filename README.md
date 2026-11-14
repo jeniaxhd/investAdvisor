@@ -28,9 +28,9 @@ A negative assessment is a valid result. Do not keep revising a proposal until i
 
 ## Workflow and diagram
 
-The original supplied diagram is preserved unchanged: [final_not_really.drawio](docs/diagrams/final_not_really.drawio). Open it in diagrams.net to inspect or edit the original layout.
+The current editable diagram is [parallel-workflow.drawio](docs/diagrams/parallel-workflow.drawio). The original supplied [final_not_really.drawio](docs/diagrams/final_not_really.drawio) is retained as a historical reference.
 
-The diagram below renders the implementation order specified by the current roadmap and workflow issue, including startup retrieval and the Judge's independent search.
+**Start all five specialists together** after validation and a small comparable-project lookup. Economics starts with independent cost research; Budget starts with funding/timeline research. Only final conclusions wait for their required inputs.
 
 ```mermaid
 flowchart TD
@@ -40,29 +40,38 @@ flowchart TD
     Retrieve --> Demand["Demand analysis"]
     Retrieve --> Geo["Geospatial analysis"]
     Retrieve --> Legal["Environmental and legal analysis"]
-    Demand --> Economics["Economic analysis"]
-    Geo --> Economics
-    Legal --> Economics
-    Economics --> Budget["Budget feasibility"]
-    Budget --> Recommend["Recommendation using all five analyses"]
-    Recommend --> Review["Code checks and LLM Judge"]
-    Retrieve -. "Pinned comparables" .-> Review
-    Review -. "Independent lookup" .-> Search["Comparable-project search"]
-    Search -. "Evidence" .-> Review
+    Retrieve --> Costs["Economics: costs and assumptions"]
+    Retrieve --> Funding["Budget: funding and deadlines"]
+    Demand --> EconFinal["Finalize economics with all upstream results"]
+    Geo --> EconFinal
+    Legal --> EconFinal
+    Costs --> EconFinal
+    EconFinal --> BudgetFinal["Calculate final budget fit"]
+    Funding --> BudgetFinal
+    BudgetFinal --> Snapshot["Freeze five final specialist results"]
+    Snapshot --> Recommend["Recommendation"]
+    Snapshot --> AuditPrep["Code checks and independent Judge lookup"]
+    Recommend --> Review["Final Judge review"]
+    AuditPrep --> Review
     Review --> Decision{"Correctable issues and rounds left?"}
-    Decision -->|"Yes"| Revise["Revise affected steps and dependents"]
-    Revise --> Demand
-    Revise --> Geo
-    Revise --> Legal
-    Revise --> Economics
-    Revise --> Budget
+    Decision -->|"Yes"| Revise["Rerun affected phases and consumers"]
+    Revise --> Dispatch["Dispatch only selected phases"]
+    Dispatch -.-> Demand
+    Dispatch -.-> Geo
+    Dispatch -.-> Legal
+    Dispatch -.-> Costs
+    Dispatch -.-> Funding
     Decision -->|"No"| Report["Report with remaining limitations"]
     Report --> Human["Human decision"]
 ```
 
-Revision arrows identify possible targets, not a request to rerun every module. The orchestrator selects only affected steps and their downstream dependents, then regenerates recommendation and review.
+Economics and Budget are each one logical specialist with preparation and finalization phases, not additional agents. Their preparation outputs are provisional. Economics finalization consumes demand, location, legal and cost-preparation outcomes; Budget finalization uses that exact finalized economic ledger plus the prepared funding/timeline facts. Missing evidence yields a typed partial/insufficient-evidence outcome, not indefinite waiting.
 
-**Known differences in the original drawing:** it shows four analysis boxes, with environmental constraints grouped into Geospatial; issues #8 and #13 currently specify a separate environmental/legal specialist, making five specialists plus Recommendation and Judge. It also contains both `retries < 4` and `Maximum 2 revision rounds`. For implementation, follow the explicit dependency order and **maximum two quality-revision rounds** in #1/#13; treat transport retries separately. The original drawing is retained as supplied rather than silently rewritten.
+Keep the synchronization small: reuse researched costs/funding, calculate financial metrics in Python, and add a short LLM reconciliation only if explanation needs it. Do not rerun full research prompts after the join. Once all five final specialist results are frozen, Recommendation and quality-check preparation can overlap; the final Judge still reads the actual recommendation and current check results.
+
+For the demo, a few asynchronous tasks and typed local state are enough. Do not introduce a distributed scheduler, speculative recommendation or complex event-driven platform.
+
+The original drawing grouped environmental constraints into Geospatial and contained conflicting retry labels. The current plan retains five specialists plus Recommendation and Judge, with **maximum two quality-revision rounds**; transport retries remain separate. Revision arrows indicate possible targets, not a request to rerun every specialist. A revision affecting only final economics/budget can resume there without repeating the first wave.
 
 ## Agent roles and dependencies
 
@@ -71,14 +80,14 @@ Revision arrows identify possible targets, not a request to rerun every module. 
 | Demand | Demand signals, seasonality, target visitors and existing supply | Proposal, relevant local observations/statistics, relevant comparables |
 | Geospatial | Access, routes, nearby facilities, infrastructure gaps and spatial context | Proposal geometry, cached GIS/OSM data, relevant local activity observations |
 | Environmental/legal | Protected areas, applicable constraints and matters needing verification | Proposal geometry, official layers/documents and cited evidence |
-| Economics | CAPEX, operating costs, potential benefits and deterministic sensitivity | All three initial analyses and relevant historical cost comparables |
-| Budget feasibility | Funding coverage, contingency, timeline and affordable scope | Actual economic result and original budget/deadlines |
+| Economics | Research CAPEX/OPEX in parallel; then finalize benefits and sensitivity | Preparation: proposal/comparables. Finalization: cost preparation plus Demand, Geospatial and Environmental/legal outcomes |
+| Budget feasibility | Research funding/timeline in parallel; then calculate final affordability | Preparation: original budget/deadlines/funding. Finalization: prepared funding plus exact finalized economic ledger |
 | Recommendation | Reconcile findings and explain a defensible outcome | All five specialist results with their original evidence and blockers |
 | Reviewer / Judge | Check evidence, consistency, unsupported claims and specific corrections | Recommendation, all results, code-check findings, pinned comparables and independent retrieval |
 
 There is no extra mandatory manager LLM. Shared proposal context and explicit workflow code coordinate the assessment. All seven planned roles receive common internet search and page-reading tools with evidence capture; web access supplements the local evidence.
 
-Run Demand, Geospatial and Environmental/legal concurrently after validation/retrieval. Run Economics next, Budget after Economics, and Recommendation after all five analyses. Do not run every specialist independently and let a final LLM invent the missing dependencies.
+Run Demand, Geospatial, Environmental/legal, Economics preparation and Budget preparation concurrently after validation/retrieval. Finalize Economics at the join, then calculate Budget fit from the exact final ledger. Recommendation and Judge preparation overlap on the frozen five-result snapshot; final Judge review waits for Recommendation. Preparation is useful work, not a final verdict.
 
 ## Similar-project vector search is part of the MVP
 
@@ -122,14 +131,14 @@ Use shared typed state rather than passing only prose summaries. Preserve:
 - The original proposal, goals, constraints and source snapshots.
 - An evidence registry with stable IDs, source URL/file/row, publisher, retrieval time, observation period and geographic coverage.
 - Metrics with values, units, currency where relevant, period, geography, evidence IDs and observed/calculated/assumed classification.
-- Every agent result: findings, metrics/calculations, sources, assumptions, uncertainty, missing data, blockers and completion status.
+- Every agent result: findings, metrics/calculations, sources, assumptions, uncertainty, missing data, blockers and completion status. Economics/Budget preparation and final outputs have distinct phase/version identifiers; provisional results cannot satisfy a final-result dependency.
 - The comparable-project bundle/index version, step input versions, revision counter and history.
 
 Python tools perform numerical and GIS calculations; LLMs explain findings. Keep financial cash flows separate from societal benefits. MVP uncertainty handling is transparent assumptions plus deterministic sensitivity analysis.
 
 The quality gate combines code checks (arithmetic, units, budget, evidence references and constraints) with LLM review (consistency, evidence quality and unsupported claims). Findings identify the responsible module and concrete correction.
 
-Rerun affected steps and downstream consumers only. For example, a changed demand result invalidates Economics, Budget, Recommendation and Review; unrelated GIS/legal outputs can be reused. Limit quality correction to **two rounds**, independently of network retries. Preserve unresolved findings in the final report. An unavailable tool, insufficient evidence and a rejected investment are distinct states.
+Rerun affected phases and downstream consumers only. A changed demand result invalidates final Economics, final Budget, Recommendation and Review/check preparation; independent cost/funding research and unrelated GIS/legal outputs remain reusable if their own inputs are unchanged. A funding-only correction invalidates Budget preparation/finalization and its consumers, not Economics. A materialized snapshot and its checks/review must use matching result versions. Limit quality correction to **two rounds**, independently of network retries. Preserve unresolved findings in the final report. An unavailable tool, insufficient evidence and a rejected investment are distinct states.
 
 ## Planned stack and scope
 
@@ -159,7 +168,21 @@ All linked implementation issues were open when this context was prepared. Curre
 | Comparable-project retrieval | [#20](https://github.com/jeniaxhd/investAdvisor/issues/20) |
 | Stretch / post-MVP | [#17](https://github.com/jeniaxhd/investAdvisor/issues/17), [#18](https://github.com/jeniaxhd/investAdvisor/issues/18), [#19](https://github.com/jeniaxhd/investAdvisor/issues/19) |
 
-Start with #2/#3; develop evidence ingestion, internet tools and the workflow/UI shell against fixtures; add retrieval and the three initial analyses; integrate Economics, Budget, Recommendation and Review. Demonstrate one complete report with traceable evidence and visible uncertainty.
+### Parallel development
+
+Agree the minimum JSON/Pydantic examples first (#3); implementation tracks can then start together using typed fixtures:
+
+| Track | Independent work | Integration handoff |
+|---|---|---|
+| Data and retrieval | #4 corpus, #20 index/search | Canonical source-linked records and comparable bundle |
+| Shared tooling and orchestration | #5 tools, #13 phase scheduler | Tool contracts, fake-agent runs and phase events |
+| Specialists | #6/#7/#8 plus #9 costs and #10 funding | Preparation and final-result schemas with example outputs |
+| Decision and quality | #11 recommendation, #12 checks/Judge | Frozen five-result fixtures and actionable review findings |
+| API and interface | #14 API, #15 frontend; prepare #16 scenarios | Shared OpenAPI/event/report examples, fixture adapter |
+
+An issue's completion blocker does not prevent starting against those contracts. Existing accountable developers remain unchanged; agree interfaces and coordinate shared-file edits. Avoid waiting for the entire specialist chain before starting the API, UI or reviewer. Finish #16 by integrating one complete, traceable assessment.
+
+Progress events should distinguish preparation, waiting for required inputs, finalization and completion. Several specialist cards may be active simultaneously; do not show a fabricated percentage or a provisional economic/budget result as final.
 
 Use #16 to verify the positive/modify/reject paths, missing evidence, unavailable external tools and exhausted revision rounds. Keep this context and the diagram references current as implementation decisions change.
 
