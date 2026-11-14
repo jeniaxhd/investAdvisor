@@ -1,13 +1,13 @@
 # Instructions for contributors and AI agents
 
-Read [README.md](README.md) before planning or implementing work. It contains the agreed demo workflow, data limits, issue map and accountable owners.
+Read README.md and your current issue before work. The latest scope is a small hackathon demo.
 
-- Build one small, runnable hackathon example first.
-- Read the assigned issue and latest updates. Start with four tasks, one per developer: #2 @strongsasha, #3 @bodikqq, #20 @jeniaxhd and #8 @hullss. Follow the owner queues in README/#1 afterward; use small fixtures/adapters when an interface is agreed but a producer is unfinished. #16 requires final shared schemas and all real components.
-- Run four branches concurrently after validation/retrieval: Demand, Geospatial, Economics and Budget.
-- Environmental/legal screening (#8) is a module inside Geospatial (#7), not a fifth top-level agent.
-- Recommendation (#11) reconciles assumptions, calls the economic calculator (#9), then calculates budget fit (#10) from that exact ledger. Branch estimates are not final reconciled numbers.
-- Preserve shared proposal constraints, evidence IDs, assumptions, result versions and at most two quality-revision rounds.
-- Rerun affected modules and actual consumers; always regenerate affected reconciliation and review.
-- Distinguish observed, calculated, assumed, synthetic and unknown values.
-- Keep README and docs/diagrams/parallel-workflow.drawio consistent with agreed changes.
+- Four plain, tool-free analyst LLM calls: Demand, Location, Economics and Budget. One further tool-free call produces the recommendation.
+- Never register tools/functions, browsing, retrieval, GIS, calculators or code execution with any model. Ordinary backend JSON loading/validation and the supplied-input budget-gap calculation are allowed.
+- Feed prepared local context and manually selected comparables directly into messages. No vector search or ingestion platform.
+- Use ordinary async Python/asyncio.gather, FastAPI, one provider wrapper and a simple React/TypeScript page. No agent/workflow framework or background jobs.
+- No separate Judge, automatic quality-revision loop, version graph, training or optimization.
+- Keep assumptions/synthetic data, unknowns and source IDs clear. Saved reports must be labeled Saved demo.
+- Four START tasks: #2 @strongsasha, #3 @bodikqq, #8 @hullss, #20 @jeniaxhd. Follow-ups: #13, #6, #11 and #16 respectively.
+- Only the eight implementation issues listed in README are active demo scope. Merged/closed issue bodies and historical diagrams are not requirements.
+- Keep README and the current diagram consistent with agreed demo changes. Implement one working example before adding extras.

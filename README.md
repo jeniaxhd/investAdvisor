@@ -1,183 +1,88 @@
-# InvestAdvisor — project context for contributors and AI agents
+# InvestAdvisor — small hackathon demo
 
-Updated: 14 November 2026. Repository: [jeniaxhd/investAdvisor](https://github.com/jeniaxhd/investAdvisor).
+Updated: 14 November 2026. This is the agreed **demo-only plan**, not a claim that the application is implemented.
 
-## Read this first
+A municipality enters a tourism-investment idea and sees four short analyses and one recommendation. Demonstrate one prepared Prešov/Poloniny trailhead-parking example first.
 
-InvestAdvisor is a hackathon prototype that helps a municipality or regional planner assess a proposed tourism investment. It combines local evidence, geographic analysis, comparable historical projects and explicit financial calculations into a justified recommendation that a person can review.
+## Five plain model calls
 
-**Build one complete, understandable demo first.** The initial example is a trailhead-parking proposal in the Prešov / Poloniny region; project type and territory should remain configurable. Prefer small local datasets, cached maps and fixtures over additional services. This is an investment-assessment assistant; a full digital twin, trained forecasting model and portfolio optimizer are outside the MVP.
-
-This document describes the intended product and implementation plan. At the time of this documentation commit, the repository contained planning issues but no application files. Planned components below must not be described as implemented. The [roadmap (#1)](https://github.com/jeniaxhd/investAdvisor/issues/1) and linked issues contain detailed acceptance criteria.
-
-## User, input and useful output
-
-The primary user is a municipality / PSK regional planner deciding whether to support, modify or reject a tourism-infrastructure proposal. The system should explain what supports the decision, what remains uncertain and which changes or data checks would help.
-
-A proposal supplies project description/type, location or footprint, estimated scope/capacity, estimated cost, available budget and currency, deadlines, goals, and mandatory constraints or exclusions. Preserve these original inputs as shared context for every relevant agent. Unknown values are allowed and must remain visible; request clarification when a genuinely essential input is missing.
-
-The report contains:
-
-- A recommendation: **SUPPORT / MODIFY / REJECT**, or **INSUFFICIENT EVIDENCE** where a defensible conclusion is unavailable.
-- Demand, location, environmental/legal, economic and budget findings.
-- Explicit calculations, comparable projects, supporting sources, assumptions and missing data.
-- Proposed scope/location/budget adjustments and unresolved review findings.
-- A clear handoff to a human, who makes the actual investment decision.
-
-A negative assessment is a valid result. Do not keep revising a proposal until it becomes positive.
-
-## Workflow and diagram
-
-The current editable diagram is [parallel-workflow.drawio](docs/diagrams/parallel-workflow.drawio), based on the supplied [final_not_really.drawio](docs/diagrams/final_not_really.drawio).
-
-**Four analysis branches run together:** Demand, Geospatial (including environmental/legal screening), Economics and Budget. Recommendation joins their results, reconciles assumptions and calls Python to recalculate economics and then budget fit from the same ledger. There are no separate preparation/finalization agents or workflow stages.
+**All four analysts are tool-free LLM calls.** The final recommendation is also a tool-free call. No model receives tool/function definitions, web search, retrieval, GIS, calculators or code execution.
 
 ```mermaid
 flowchart TD
-    Proposal["Proposal and shared constraints"] --> Prepare["Validate inputs and evidence"]
-    Sources["Local data, maps and historical projects"] --> Prepare
-    Prepare --> Retrieve["Retrieve 3–5 comparable projects"]
-    Retrieve --> Dispatch["Analysis dispatcher"]
-    Dispatch --> Demand["Demand"]
-    Dispatch --> Geo["Geospatial, environmental and legal"]
-    Dispatch --> Economics["Economics"]
-    Dispatch --> Budget["Budget and funding"]
-    Demand --> Recommend["Recommendation: reconcile and recalculate"]
-    Geo --> Recommend
+    Form["Prefilled proposal form"] --> Prepare["Backend loads local JSON context"]
+    Data["Prepared facts and 3 manual comparables"] --> Prepare
+    Prepare --> Demand["Demand LLM"]
+    Prepare --> Location["Location LLM"]
+    Prepare --> Economics["Economics LLM"]
+    Prepare --> Budget["Budget LLM"]
+    Demand --> Recommend["One recommendation LLM"]
+    Location --> Recommend
     Economics --> Recommend
     Budget --> Recommend
-    Recommend --> Review["Code checks and LLM Judge"]
-    Retrieve -.-> Review
-    Search["Independent comparable search"] -.-> Review
-    Review --> Decision{"Correctable issues and rounds < 2?"}
-    Decision -->|Yes| Revise["Revise affected modules and dependents"]
-    Revise --> Dispatch
-    Decision -->|No| Report["Report with unresolved limitations"]
-    Report --> Human["Human decision"]
+    Recommend --> Report["Four cards and final report"]
 ```
 
-Every branch uses the original proposal, shared evidence and relevant startup comparables. Economics returns a sourced cost ledger and explicit scenario assumptions. Budget returns committed/potential funding, dates and affordability against the supplied estimate, labeled as an initial assessment. These are complete branch outputs; their numbers are not the authoritative final cross-domain conclusion.
+The backend loads the same prepared context into ordinary messages and runs the four analysts with `asyncio.gather`. Recommendation waits for the four outcomes. A normal live run makes **five model requests**.
 
-Recommendation owns the small reconciliation step (#11): select supported demand/cost/constraint assumptions, record conflicts, call the reusable economic calculator (#9), then call the budget calculator (#10) on that exact recalculated ledger. For example, if Economics assumes 10,000 visitors but Demand supports 3,000, recalculate supported revenue/benefits at 3,000; do not merely merge the prose. The final report retains all four branch findings plus the reconciled calculations and input versions. No unsupported demand means no invented return.
+- **Demand:** explain the supplied visitation/seasonality/need notes; report gaps.
+- **Location:** explain the supplied access, facilities and environmental/legal notes.
+- **Economics:** discuss supplied costs and implications; label rough assumptions.
+- **Budget:** explain supplied cost, budget and funding conditions.
+- **Recommendation:** SUPPORT / MODIFY / REJECT / INSUFFICIENT_EVIDENCE, reasons, suggested changes and limitations.
 
-Environmental/legal work (#8) is a separately developable tool/module inside Geospatial (#7), not a fifth top-level LLM. Its evidence, blockers and unknowns remain explicit in the combined result and report.
+Exact affordability figures come from a tiny backend calculation over supplied inputs:
+`budget_gap = max(0, estimated_cost - available_budget)`.
+This is ordinary application code, never an LLM tool. Do not calculate a new ROI/forecast or present an invented model number as an observed fact. Missing inputs remain unknown.
 
-The Judge receives the actual recommendation, reconciled ledger, budget fit, original branch evidence and pinned comparables, with independent retrieval access. Code checks run on the same reconciled version. Keep **maximum two quality-revision rounds**; transport retries are separate. Rerun flagged modules and actual consumers, then Recommendation/recalculation and review. A demand change need not repeat independent cost or funding research, but it must invalidate demand-dependent calculations. A negative investment finding is a valid report.
+## Prepared demo data
 
-Use a few asynchronous calls and typed local state. No distributed scheduler or additional phase machinery is needed.
+Use one small local JSON pack: region summary, demand notes, location/environment notes, cost/funding notes, about three manually selected similar tourism projects and a few source IDs/links. #20 prepares it. Similar projects are injected directly at startup and into the final recommendation; no embeddings, vector index or model-driven lookup.
 
-## Agent roles and dependencies
+Reuse already available material where helpful. Preserve observed/assumed/synthetic labels and distinguish full project cost from grant amounts. If a needed observation is unavailable, show unknown or use an explicitly synthetic scenario. Historical project descriptions are not evidence of successful outcomes. No Strava integration is required.
 
-| Role | Responsibility | Inputs |
+## Minimal stack and interface
+
+- Python + FastAPI + a provider SDK; one async `call_llm(system_prompt, payload)` wrapper.
+- A few small Pydantic models/typed dictionaries, four prompts and local JSON files.
+- React/TypeScript page: prefilled form, Analyze button, spinner, four cards and recommendation.
+- `GET /health` and **one `POST /assess`**. Browser waits for the final response.
+- One configured model/provider, readable timeout/error and manual retry.
+- A local saved report for a visibly labeled **Saved demo** mode if connectivity fails. Never present it as a new live run.
+
+No Agent Framework, MCP, LangChain requirement, GIS engine, ingestion platform, live browsing, vector database, separate Judge, automatic quality-revision loop, ledger/version graph, background jobs, SSE, auth, deployment or mandatory PDF export. Monte Carlo, training and portfolio optimization are outside this demo.
+
+## Four people, eight tasks
+
+| Owner | START — work together | Follow-up |
 |---|---|---|
-| Demand | Visitation, seasonality, supply and supported demand assumptions | Proposal, relevant observations and comparables |
-| Geospatial | Access, facilities, infrastructure gaps and environmental/legal screening | Proposal geometry, GIS/OSM, #8 screening tools and official evidence |
-| Economics | Sourced CAPEX/OPEX ledger, scenario assumptions and reusable economic calculator | Proposal and relevant cost comparables; does not wait for other branches |
-| Budget | Funding commitments, eligibility uncertainties, deadlines and reusable affordability calculator | Original budget/estimate and funding evidence; does not wait for Economics |
-| Recommendation | Reconcile all four findings, call economics then budget calculators, assemble report | Four branch results, original constraints and pinned comparables |
-| Reviewer / Judge | Check calculations, evidence, consistency and specific corrections | Actual recommendation and reconciled calculations, original results and independent retrieval |
+| @strongsasha | [#2 Backend and plain LLM client](https://github.com/jeniaxhd/investAdvisor/issues/2) | [#13 Parallel runner and POST endpoint](https://github.com/jeniaxhd/investAdvisor/issues/13) |
+| @bodikqq | [#3 Tiny shapes and role prompts](https://github.com/jeniaxhd/investAdvisor/issues/3) | [#6 Four tool-free analysts](https://github.com/jeniaxhd/investAdvisor/issues/6) |
+| @hullss | [#8 One-page UI](https://github.com/jeniaxhd/investAdvisor/issues/8) | [#11 Plain recommendation](https://github.com/jeniaxhd/investAdvisor/issues/11) |
+| @jeniaxhd | [#20 Prepared context and manual comparables](https://github.com/jeniaxhd/investAdvisor/issues/20) | [#16 Integration and rehearsal](https://github.com/jeniaxhd/investAdvisor/issues/16) |
 
-All **six LLM roles** have common internet search/page-reading tools with evidence capture. Environmental/legal tools are available within Geospatial. Workflow code dispatches and joins; no extra manager LLM is required.
+Four initial issues #2/#3/#8/#20 are independently implementable with small local examples. Share the tiny proposal/result examples early; the UI can start from sample JSON and context preparation can start from a simple agreed field list. Keep one main task per person. Everyone helps finish #16.
 
-## Similar-project vector search is part of the MVP
+Completion dependencies for follow-up tasks: #6 needs #3; #11 needs #3/#6; #13 needs #2/#3. These do not prohibit preparing independent prompts/UI wiring against a small example. #16 integrates the seven other active tasks.
 
-See [#20](https://github.com/jeniaxhd/investAdvisor/issues/20). Use a small canonical historical tourism-project catalog, such as the tourism-filtered ITMS / partnership export.
+Merged/archived: #4 -> #20, #5 -> #2, #7/#9/#10 -> #6, #12 -> #16, #14 -> #13, #15 -> #8. #17/#18/#19 are closed as not planned for this demo. Their earlier scope is not an implementation requirement.
 
-- Embed project descriptions with a multilingual model supporting Slovak and English. Combine semantic search with simple metadata filtering/reranking by geography, project type, date, scale and compatible cost definitions.
-- Expose `find_similar_projects(proposal, filters, top_k)`; return approximately **3–5** useful comparisons, source IDs, why they match, important differences and missing fields.
-- Retrieve after proposal validation and **before the first specialist calls**. Pin the bundle in assessment state, give each initial agent relevant context, and make relevant comparisons available to Economics and Recommendation.
-- Give the Judge the pinned bundle and independent retrieval access so it can find omitted alternatives or challenge a misleading analogy.
-- Reuse retrieval while the proposal and index version are unchanged. Refresh it when relevant inputs or the corpus change.
-- A local index and a small reproducible fixture are enough. No mandatory hosted vector database.
-- Missing index or no reliable matches is a visible evidence gap; it must not fabricate projects or stop the remaining assessment.
+## Tiny shared output
 
-Historical funding is evidence about a project record, not proof of tourism growth, profitability or success. Deduplicate financing rows. Preserve the distinction between grant amount, contracted funding, total project cost and actual expenditure; record currency and price year. Similarity scores are not probabilities of success.
+Proposal: description, location, estimated_cost, available_budget, currency, optional goals.
 
-## Data and its limits
+Each analyst: `role, summary, verdict, key_points[], assumptions[], missing_data[], source_ids[]`.
+Verdict: positive / mixed / negative / unknown.
 
-| Source | Intended use | Important limit |
-|---|---|---|
-| PSK tourism GIS / GeoJSON layers | Routes, attractions, infrastructure and regional context | Challenge materials describe 25 layers; inspect actual files, fields and dates before relying on coverage |
-| Eco-Counter | Local demand patterns and seasonality | Materials describe four points and daily observations for 11/2021–11/2026; actual usable raw files and gaps still need verification |
-| OSM and cached road/path graphs | Nearby facilities and walking/driving accessibility | Route geometry and facility presence do not measure popularity; missing map features do not prove real-world absence |
-| Historical tourism projects / ITMS / partnership export | Comparable interventions and cost context | Financial fields and duplicate funding rows need normalization; outcomes may be unknown |
-| Official environmental/legal documents and layers | Screening for constraints and requirements | A spatial overlap alone does not establish a final legal prohibition or permission |
-| Small local JSON/CSV fixtures | Reproducible demo and missing-input scenarios | Clearly label synthetic values; they cannot support a real-world factual conclusion |
+Recommendation: `outcome, rationale[], changes_or_next_steps[], limitations[]`.
+Report retains the original proposal, four replies, recommendation, supplied-input budget figures and `live` / `saved_demo` mode.
 
-The four counter locations described in the challenge are Cesta Ruské – Runina, Pod Starinou, Stakčín and Vodná nádrž Starina. Counts are measurements at particular points, not total regional visitors or automatically unique people. Distinguish missing data from zero and check dates, units and geographic relevance.
+No large evidence registry, confidence percentage or phase/result-version system is needed. Source IDs must come from the prepared pack; new factual observations must not be fabricated.
 
-### Latest decision on Strava and route popularity
+## Ready for the presentation
 
-The latest hackathon decision in [#7](https://github.com/jeniaxhd/investAdvisor/issues/7) is to **skip a Strava Metro integration for the demo**. Do not build a connector, approval workflow, export pipeline or mock Metro service.
+Show the prefilled proposal, four concurrent responses and one recommendation. Change the budget and show the resulting gap. Demonstrate one missing-data/error case and the clearly labeled saved fallback. Inspect actual model requests to confirm there are no tools/functions; verify the simple gap against hand-calculated inputs. A small fixture check and one end-to-end live rehearsal are enough.
 
-Use OSM context plus, if helpful, **3–5 small independently sourced or explicitly synthetic route-activity records**. Each record should identify place/route, observation date, metric/unit, value, source and observed/synthetic/unknown status. Do not invent popularity from OSM geometry or transfer Tatras observations to a Poloniny example.
+Actual install/run commands and provider configuration belong in #2/#13/#16 once the application exists; do not invent commands here.
 
-Strava remains a possible later source. Its availability for this geography and intended AI use is not established for the demo; actual Strava data or derived excerpts/aggregates must not enter prompts, embeddings or shared agent context under the current project decision. This does not block historical-project vector search.
-
-## State, calculations and review
-
-Use shared typed state rather than passing only prose summaries. Preserve:
-
-- The original proposal, goals, constraints and source snapshots.
-- An evidence registry with stable IDs, source URL/file/row, publisher, retrieval time, observation period and geographic coverage.
-- Metrics with values, units, currency where relevant, period, geography, evidence IDs and observed/calculated/assumed classification.
-- Every branch result: findings, metrics/calculations, sources, assumptions, uncertainty, missing data, blockers and completion status; reconciled calculations are stored separately with their exact branch input versions.
-- The comparable-project bundle/index version, step input versions, revision counter and history.
-
-Python tools perform numerical and GIS calculations; LLMs explain findings. Keep financial cash flows separate from societal benefits. MVP uncertainty handling is transparent assumptions plus deterministic sensitivity analysis.
-
-The quality gate combines code checks (arithmetic, units, budget, evidence references and constraints) with LLM review (consistency, evidence quality and unsupported claims). Findings identify the responsible module and concrete correction.
-
-Rerun only affected modules and actual consumers. A changed Demand result invalidates Recommendation's demand-dependent economics, budget fit and review; independent cost/funding research and unchanged GIS findings remain reusable. Funding-only changes require budget recalculation and a new recommendation/review. If a change requires fresh domain evidence, rerun the corresponding specialist as well. Review must use matching result versions. Limit quality correction to **two rounds**, independently of network retries; preserve unresolved defects in the report.
-
-## Planned stack and scope
-
-- **Backend:** Python, FastAPI, Pydantic and Microsoft Agent Framework, with explicit workflow orchestration.
-- **Frontend:** React and TypeScript; proposal form, analysis progress and evidence-linked report.
-- **Spatial tools:** GeoPandas/Shapely and cached OSMnx/NetworkX data.
-- **Retrieval:** a small multilingual embedding index plus metadata; local/offline mode is sufficient.
-- **Runtime:** one-machine demo with environment-based provider configuration and reproducible fixtures. Redis, Celery, Kubernetes and cloud deployment are not prerequisites.
-- **Later:** Monte Carlo (#17, stretch), validated XGBoost/LightGBM demand forecasting (#18) and OR-Tools portfolio optimization (#19). These must not block the P0 demo.
-
-No runnable setup commands or locked library versions exist in this documentation-only baseline. Add verified instructions when implementing #2 rather than inventing commands here.
-
-## Implementation map
-
-All linked implementation issues were open when this context was prepared. Begin with the four START tasks #2/#3/#20/#8, one per developer. Follow-up tasks use the delivery queue below and small fixtures where useful. The native graph permits independent work, while #16 verifies final shared schemas and real integration.
-
-| Area | Issues |
-|---|---|
-| Roadmap and priorities | [#1](https://github.com/jeniaxhd/investAdvisor/issues/1) |
-| Backend foundation and shared contracts | [#2](https://github.com/jeniaxhd/investAdvisor/issues/2), [#3](https://github.com/jeniaxhd/investAdvisor/issues/3) |
-| Regional evidence and internet tools | [#4](https://github.com/jeniaxhd/investAdvisor/issues/4), [#5](https://github.com/jeniaxhd/investAdvisor/issues/5) |
-| Demand, Geospatial and its environmental/legal module | [#6](https://github.com/jeniaxhd/investAdvisor/issues/6), [#7](https://github.com/jeniaxhd/investAdvisor/issues/7), [#8](https://github.com/jeniaxhd/investAdvisor/issues/8) |
-| Economics and budget | [#9](https://github.com/jeniaxhd/investAdvisor/issues/9), [#10](https://github.com/jeniaxhd/investAdvisor/issues/10) |
-| Recommendation and quality review | [#11](https://github.com/jeniaxhd/investAdvisor/issues/11), [#12](https://github.com/jeniaxhd/investAdvisor/issues/12) |
-| Workflow, API and frontend | [#13](https://github.com/jeniaxhd/investAdvisor/issues/13), [#14](https://github.com/jeniaxhd/investAdvisor/issues/14), [#15](https://github.com/jeniaxhd/investAdvisor/issues/15) |
-| Integrated scenarios and demo | [#16](https://github.com/jeniaxhd/investAdvisor/issues/16) |
-| Comparable-project retrieval | [#20](https://github.com/jeniaxhd/investAdvisor/issues/20) |
-| Stretch / post-MVP | [#17](https://github.com/jeniaxhd/investAdvisor/issues/17), [#18](https://github.com/jeniaxhd/investAdvisor/issues/18), [#19](https://github.com/jeniaxhd/investAdvisor/issues/19) |
-
-## Four starting tasks and follow-up queues
-
-Begin with **four unblocked START issues, one per developer: #2, #3, #20 and #8**. They are independently implementable: backend setup; shared model/examples; retrieval on a small canonical project fixture; and screening on geometry/document fixtures. #20 does not wait for #4's importer, and #8 does not wait for the Geospatial LLM. Their real connections are verified in #16.
-
-| Wave | @strongsasha | @bodikqq | @jeniaxhd | @hullss |
-|---|---|---|---|---|
-| **1 — START now** | **#2 Backend** | **#3 Contracts** | **#20 Comparable retrieval** | **#8 Environmental/legal tools** |
-| 2 | #4 Regional data | #5 Shared web tools | #7 Geospatial | #14 API |
-| 3 | #6 Demand | #13 Workflow | #9 Economics | #15 UI |
-| 4 | #10 Budget | #12 Judge/checks | Help integrate GIS/retrieval/economics | #11 Recommendation/reconciliation |
-| 5 | Support integration | Support integration | Support integration | #16 End-to-end integration |
-
-Waves are a practical work queue, not a requirement to wait for every person in a wave. When you finish your current task and the next task's interface is usable, take the next item in your column. Keep at most one main active task per person. Share small callable/JSON examples early; later components can use fixtures while another producer finishes.
-
-The four START tags identify the initial queue. Other issues stay in the follow-up backlog even if GitHub's native dependency graph permits earlier fixture work. Existing technical dependencies and the final #16 integration gate still apply.
-
-#17 Monte Carlo, #18 forecasting and #19 portfolio optimization stay outside the MVP queue.
-
-Progress shows validation/retrieval, four analyses, reconciliation and review. Branch estimates remain labeled; final report numbers come from the reconciled ledger. The runtime workflow diagram is unchanged.
-
-## Source notes
-
-This summary is grounded in the repository's issue bodies (#1–#20), the supplied `final_not_really.drawio`, and the project's data-expert brief based on the challenge PDFs. The drawing is a design artifact, not evidence that its modules exist. Dataset descriptions from challenge materials are availability claims to verify against actual files, not a statement that ingestion is complete.
+Current editable diagram: [parallel-workflow.drawio](docs/diagrams/parallel-workflow.drawio). The originally supplied [final_not_really.drawio](docs/diagrams/final_not_really.drawio) is historical and contains features removed from this demo.
