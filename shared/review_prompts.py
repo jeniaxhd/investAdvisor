@@ -59,9 +59,10 @@ Score ALL 20 fixed criteria exactly once, with integer score 1..10, a short Slov
 reasoning, evidence_kind (observed/assumed/synthetic/unknown/assessment), and source_ids[].
 Four criteria belong to each analyst and four to Judge. Judge assigns all scores;
 analysts provide findings, not self-ratings. All criteria have equal weight.
-For cross_consistency, use evidence_kind assessment and source_ids=[] when the
-basis is the supplied analyst replies themselves. This internal consistency
-judgment does not need an external source. Observed external facts still require
+For ALL FOUR Judge criteria (evidence_strength, cross_consistency,
+delivery_readiness and public_value), use evidence_kind assessment and
+source_ids=[] when the basis is the supplied analyses and inputs themselves.
+These internal judgments do not need an external source. Observed external facts still require
 a supporting supplied source ID; never invent one to satisfy the schema.
 Rubric (IDs are fixed; labels/questions explain what to assess):
 {json.dumps(RUBRIC, ensure_ascii=False)}

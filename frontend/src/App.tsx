@@ -111,7 +111,7 @@ const roleLabels: Record<Role, string> = {
 };
 const sourceLabels = {
   observed: "Pozorované",
-  assessment: "Posúdenie analýz",
+  assessment: "Posúdenie Judge",
   assumed: "Predpoklad",
   synthetic: "Syntetické",
 };

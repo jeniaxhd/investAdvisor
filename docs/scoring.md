@@ -116,4 +116,4 @@ The updated live provider attempt could not connect to Anthropic in the executio
 environment. Binding a new local server was also denied. No successful live
 rehearsal or browser verification of the new UI is claimed.
 
-Internal cross_consistency uses evidence_kind=assessment: its evidence is the supplied analyst replies, so external source_ids may be empty. Legacy observed-without-source output for that one criterion is classified as assessment. Other observed facts still require an actual supplied source ID; scores and decision thresholds are never changed by this provenance correction.
+All four Judge criteria (evidence_strength, cross_consistency, delivery_readiness, public_value) may use evidence_kind=assessment: they assess supplied analyses and inputs, so external source_ids may be empty. Legacy observed-without-source output for these internal judgments is classified as assessment. Other observed facts still require an actual supplied source ID; scores and decision thresholds are never changed by this provenance correction.

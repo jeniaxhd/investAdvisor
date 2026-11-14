@@ -35,7 +35,7 @@ def test_place_first_pipeline_six_batched_calls(monkeypatch,saved,case):
     if case=='internal_consistency':
         for c in fixture['candidates']:
             for score in c['report']['judge_review']['scores']:
-                if score['criterion']=='cross_consistency': score.update(evidence_kind='observed',source_ids=[])
+                if score['criterion'] in {'evidence_strength','cross_consistency','delivery_readiness','public_value'}: score.update(evidence_kind='assessment',source_ids=[])
     if case=='two_accepted':
         for c in fixture['candidates']:
             if c['id']=='parking':
