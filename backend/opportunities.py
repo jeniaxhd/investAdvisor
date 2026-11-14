@@ -185,7 +185,7 @@ async def recommend_opportunities(request: OpportunityRequest, *, call_llm: Call
     for c in judge_payload['candidates']:c['results']=[r.model_dump(mode='json') for r in results[c['candidate_id']]]
     try:
         batch=ReviewBatch.model_validate_json(await call_llm(_prompt(JUDGE_PROMPT,ReviewBatch,
-            'Review EACH of the three supplied candidates independently. Assign all 20 fixed scores per candidate: 60 scores total. Return candidates[{candidate_id,review}]. Use one concise sentence per criterion reason. The user has NOT chosen a project; all three are options for recommendation. Never raise scores just to produce a winner.'),judge_payload))
+            'Review EACH of the three supplied candidates independently. Assign all 20 fixed scores per candidate: 60 scores total. Return candidates[{candidate_id,review}]. Keep the batch compact: at most 10 Slovak words per criterion reasoning and at most two source IDs per criterion. Each review summary is one short sentence; include at most three issues, three blockers and two limitations per review. Do not repeat analyst narratives. The user has NOT chosen a project; all three are options for recommendation. Never raise scores just to produce a winner.'),judge_payload))
         judges={key:item.review for key,item in _by_id(batch.candidates).items()}
         known={s.id for s in context.sources}
         if any(j.availability!='ok' or len(j.scores)!=20 or any(set(s.source_ids)-known for s in j.scores) for j in judges.values()):

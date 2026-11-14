@@ -115,3 +115,5 @@ qualifying option, unavailable roles/Judge, source IDs and final-outcome mismatc
 The updated live provider attempt could not connect to Anthropic in the execution
 environment. Binding a new local server was also denied. No successful live
 rehearsal or browser verification of the new UI is claimed.
+
+Internal cross_consistency uses evidence_kind=assessment: its evidence is the supplied analyst replies, so external source_ids may be empty. Legacy observed-without-source output for that one criterion is classified as assessment. Other observed facts still require an actual supplied source ID; scores and decision thresholds are never changed by this provenance correction.

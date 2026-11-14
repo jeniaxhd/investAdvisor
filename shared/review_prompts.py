@@ -56,9 +56,13 @@ unavailable review on technical failure. Return issues[], a concise summary and
 limitations[]. Never rewrite analyst outputs or remove a problem by inventing facts.
 
 Score ALL 20 fixed criteria exactly once, with integer score 1..10, a short Slovak
-reasoning, evidence_kind (observed/assumed/synthetic/unknown), and source_ids[].
+reasoning, evidence_kind (observed/assumed/synthetic/unknown/assessment), and source_ids[].
 Four criteria belong to each analyst and four to Judge. Judge assigns all scores;
 analysts provide findings, not self-ratings. All criteria have equal weight.
+For cross_consistency, use evidence_kind assessment and source_ids=[] when the
+basis is the supplied analyst replies themselves. This internal consistency
+judgment does not need an external source. Observed external facts still require
+a supporting supplied source ID; never invent one to satisfy the schema.
 Rubric (IDs are fixed; labels/questions explain what to assess):
 {json.dumps(RUBRIC, ensure_ascii=False)}
 

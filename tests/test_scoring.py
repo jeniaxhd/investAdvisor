@@ -98,3 +98,15 @@ def test_real_cottage_pack_contains_dated_statistics_and_no_invented_cost(monkey
     assert all(s.period=='2024' for s in context.statistics[:9])
     # The accepted counterfactual must never enter live model context.
     assert not any('300 000' in n.text for n in context.funding_notes)
+
+
+def test_cross_consistency_observes_analyses_without_inventing_external_sources(ready):
+    data=next(s.model_dump() for s in ready.judge_review.scores if s.criterion=='cross_consistency')
+    data.update(evidence_kind='observed', source_ids=[])
+    score=CriterionScore.model_validate(data)
+    assert score.evidence_kind=='assessment'
+    assert score.source_ids==[]
+    data['criterion']='unmet_need'
+    with pytest.raises(ValidationError): CriterionScore.model_validate(data)
+    data['evidence_kind']='assessment'
+    with pytest.raises(ValidationError): CriterionScore.model_validate(data)
