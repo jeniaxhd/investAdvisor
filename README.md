@@ -1,6 +1,6 @@
 # InvestAdvisor — small hackathon demo
 
-Updated: 14 November 2026. This is the agreed **demo-only plan**, not a claim that the application is implemented.
+Updated: 14 November 2026. This is the agreed **demo-only plan**. A local frontend for #8 is available in `frontend/`; the live backend/model workflow remains separate work.
 
 A municipality enters a tourism-investment idea and sees four short analyses and one recommendation. Demonstrate one prepared Prešov/Poloniny trailhead-parking example first.
 
@@ -92,6 +92,18 @@ No large evidence registry, confidence percentage or phase/result-version system
 
 Show the prefilled proposal, four concurrent responses, one Judge review and one recommendation. A contradictory/unsupported fixture must produce a visible Judge flag addressed by the recommendation. If Judge is unavailable, label it unavailable and return INSUFFICIENT_EVIDENCE; never imply review passed. Change the budget and show the resulting gap. Demonstrate one missing-data/error case, the two-repeat limit and the clearly labeled saved fallback. Inspect actual model requests to confirm there are no tools/functions; verify the simple gap against hand-calculated inputs. A small fixture check and one end-to-end live rehearsal are enough.
 
-Actual install/run commands and provider configuration belong in #2/#13/#16 once the application exists; do not invent commands here.
+## Run the local frontend
+
+Requires Node.js 22.18+ (Node 24 recommended).
+
+```sh
+cd frontend
+npm ci
+npm run dev
+```
+
+The Slovak UI opens in **Uložené demo** mode with four fixed synthetic examples: the shared baseline, lower budget, unavailable analyst/Judge, and missing budget. No model credentials or backend are needed for those examples. **Naživo** is wired to `POST /assess` for the later backend integration. See [frontend/README.md](frontend/README.md) for the walkthrough, checks and API handoff.
+
+Backend install/run commands and provider configuration belong in #2/#13/#16 once that application exists.
 
 Current editable diagram: [parallel-workflow.drawio](docs/diagrams/parallel-workflow.drawio). The originally supplied [final_not_really.drawio](docs/diagrams/final_not_really.drawio) is historical and contains features removed from this demo.
