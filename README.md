@@ -143,7 +143,7 @@ No runnable setup commands or locked library versions exist in this documentatio
 
 ## Implementation map
 
-All linked implementation issues were open when this context was prepared. Current issue bodies, accountable owners and native GitHub blocking links are synchronized with the parallel delivery plan. #2/#3 have no prerequisite issue; all component tasks #4–#15/#20 depend only on #3. #16 depends on every MVP component and verifies real integration.
+All linked implementation issues were open when this context was prepared. #2, #3 and all thirteen component tasks #4–#15/#20 can start now. Work uses small local fixtures/adapters while #3 formalizes shared schemas; #16 verifies every real component and final schema. Native blocker removal is complete for ten components; old #3 links on #4/#5/#9 still need metadata synchronization following interrupted browser access. These are not restrictions on starting independent work.
 
 | Area | Issues |
 |---|---|
@@ -160,12 +160,12 @@ All linked implementation issues were open when this context was prepared. Curre
 
 ### Parallel development and accountable owners
 
-Agree #3's minimum JSON/Pydantic contracts and fixtures first; #2 and #3 can start together. Every component task is independently deliverable against those fixtures after #3. Real producer wiring is accepted in #16, rather than making every component wait for the next.
+Start #2, #3 and all thirteen component tasks #4–#15/#20 together. Agree small field/function/API examples while work proceeds; use a minimal local JSON fixture or stub adapter if the producer/shared model is not ready. #3 publishes examples incrementally and owns final shared types. Component acceptance uses the agreed interface plus meaningful fixtures; #16 verifies final schema compatibility and real producer wiring.
 
 | Owner | MVP tasks | Start together / handoff |
 |---|---|---|
-| @strongsasha | #2 backend, #4 data, #6 Demand, #10 Budget | Backend/data first; Demand and Budget consume shared fixtures |
-| @bodikqq | #3 contracts, #5 web tools, #12 Judge/checks, #13 workflow | Publish contracts first; tools, reviewer and fake-agent workflow can proceed independently |
+| @strongsasha | #2 backend, #4 data, #6 Demand, #10 Budget | Start data, Demand and Budget on small fixtures alongside backend setup |
+| @bodikqq | #3 contracts, #5 web tools, #12 Judge/checks, #13 workflow | Publish minimal examples incrementally; tools, reviewer and fake-agent workflow start alongside contracts |
 | @jeniaxhd | #20 retrieval, #7 Geospatial, #9 Economics | Start retrieval on a canonical fixture; GIS and Economics use shared fixtures |
 | @hullss | #8 environmental/legal tools, #11 reconciliation/report, #14 API, #15 UI, #16 integration | Separate module/fixtures first; API and UI use agreed request/event/report examples |
 
