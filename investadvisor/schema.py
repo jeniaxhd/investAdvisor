@@ -14,7 +14,7 @@ PARAMETERS = {
     "funding_source": "string",      # own money, EU grant, loan...
     "notes": "string",               # anything else relevant
 }
-REQUIRED = ("topic", "total_cost_eur", "budget_eur", "location")
+REQUIRED = ("topic", "budget_eur", "location")
 
 EXAMPLE = {
     "topic": "parking",
@@ -87,6 +87,9 @@ def validate(data: object, original_request: str) -> dict:
             raise ParseError("each clarifying question needs field and question")
     # Recompute required gaps in code so the model can't hide them.
     missing = set(data["missing_fields"])
+    # Legacy price extraction remains readable but never blocks or requests user input.
+    missing.discard("total_cost_eur")
+    data["clarifying_questions"] = [q for q in data["clarifying_questions"] if q["field"] != "total_cost_eur"]
     if topic is None:
         missing.add("topic")
     for name in REQUIRED[1:]:

@@ -1,4 +1,4 @@
-import type { Report, Role } from "./types.ts";
+import type { Report, Role } from "./types";
 
 // Presentation-only simulated model outputs, derived deterministically from report inputs.
 export type Theme = "parking" | "cottages" | "tower";
@@ -48,7 +48,9 @@ function confidence(missing: number, verdict: string) {
   return Math.max(0.2, Math.min(0.92, 0.86 - missing * 0.11 - (verdict === "unknown" ? 0.18 : 0)));
 }
 
-export function modelOutput(report: Report, role: Role): ModelOutput {
+export function modelOutput(report: Report, role: Role): ModelOutput | null {
+  // Historical presentation fixtures are not outputs of a live ML engine.
+  if (report.mode === "live") return null;
   const r = report.results.find((x) => x.role === role);
   const theme = detectTheme(report.proposal.description);
   const p = priors[theme];

@@ -135,7 +135,6 @@ class AnalystTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_mismatched_budget_inputs_fail_before_spending_a_model_call(self):
         proposals = [
-            {**self.report["proposal"], "estimated_cost": 130000},
             {**self.report["proposal"], "available_budget": 100000},
             {**self.report["proposal"], "currency": "USD"},
         ]

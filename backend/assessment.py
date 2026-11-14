@@ -10,6 +10,8 @@ from typing import Any
 from pydantic import ValidationError
 
 from backend.llm_client import LLMConfigurationError
+from backend.cost_estimation import estimate_cost
+from backend.budget_analysis import calculate_budget_analysis
 from investadvisor.analysts import ANALYSTS, CallLLM
 from investadvisor.review import unavailable_judge_review
 from shared.contracts import (
@@ -124,13 +126,17 @@ async def run_assessment(
     review_stages: ReviewStages,
 ) -> Report:
     """Keep original inputs fixed; MODIFY/REJECT repeat all analysts and Judge."""
-    figures = calculate_budget(proposal)
+    # Ignore the legacy user cost field; estimate once before all analyst rounds.
+    proposal = proposal.model_copy(update={"estimated_cost": None})
+    estimate = await estimate_cost(proposal, context, call_llm=call_llm)
+    figures = calculate_budget(proposal.model_copy(update={"estimated_cost": estimate.estimated_cost}))
 
     def payload():
         # Fresh plain dictionaries protect original inputs from a stage's mutations.
         return {
             "proposal": proposal.model_dump(mode="json"),
             "context": context.model_dump(mode="json"),
+            "cost_estimate": estimate.model_dump(mode="json"),
             "budget_figures": figures.model_dump(mode="json"),
             "results": [result.model_dump(mode="json") for result in results],
         }
@@ -174,7 +180,7 @@ async def run_assessment(
     try:
         return Report(
             proposal=proposal, context=context, results=results, judge_review=judge,
-            recommendation=recommendation, budget_figures=figures, mode="live", analysis_rounds=round_number,
+            recommendation=recommendation, cost_estimate=estimate, budget_analysis=calculate_budget_analysis(estimate, figures.available_budget), budget_figures=figures, mode="live", analysis_rounds=round_number,
         )
     except ValidationError:
         raise AssessmentError("Výsledný report nezodpovedá spoločnému formátu.") from None

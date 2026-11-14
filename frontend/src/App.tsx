@@ -15,7 +15,10 @@ import {
 } from "./lib/report.ts";
 import { roles } from "./lib/types.ts";
 import { modelOutput } from "./lib/models.ts";
+import { assessmentScore } from "./lib/scoring.ts";
+import { budgetAnalysis } from "./lib/budget.ts";
 import type { ModelOutput } from "./lib/models.ts";
+import { AssessmentServiceError, presentAssessmentError } from "./lib/assessment-errors.ts";
 import type {
   AnalystResult,
   Mode,
@@ -173,7 +176,7 @@ function AnalystCard({
       </div>
       <p className="analyst-summary">{result.summary}</p>
       <TextList items={result.key_points} />
-      {result.error && <p className="availability-error">{result.error}</p>}
+      {result.error && <p className="availability-error">{presentAssessmentError(result.error)}</p>}
       <details>
         <summary>
           Assumptions and missing evidence <span>+</span>
@@ -207,7 +210,6 @@ function AnalystCard({
   );
 }
 
-const verdictScore: Record<string, number | null> = { positive: 85, mixed: 55, negative: 20, unknown: null };
 const outcomeTone = { SUPPORT: "positive", MODIFY: "mixed", REJECT: "negative", INSUFFICIENT_EVIDENCE: "unknown" } as const;
 const shortOutcome = { SUPPORT: "Invest", MODIFY: "Caution", REJECT: "Don't invest", INSUFFICIENT_EVIDENCE: "Unclear" };
 
@@ -229,7 +231,8 @@ function SourceLinks({ ids, sources }: { ids: string[]; sources: Report["context
   );
 }
 
-function ModelPanel({ out }: { out: ModelOutput }) {
+function ModelPanel({ out }: { out: ModelOutput | null }) {
+  if (!out) return null;
   return (
     <div className="mo">
       <div className="mo-head">
@@ -280,12 +283,13 @@ function ReportView({ report }: { report: Report }) {
   const { budget_figures: budget, judge_review: judge, recommendation } = report;
   const [openRole, setOpenRole] = useState<Role | null>(null);
   const [details, setDetails] = useState(false);
-  const scores = report.results.map((r) => (r.availability === "ok" ? verdictScore[r.verdict] : null)).filter((n): n is number => n !== null);
-  const score = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : null;
+  const score = assessmentScore(report);
+  const analysis = budgetAnalysis(report);
   const tone = outcomeTone[recommendation.outcome];
   const cost = budget.estimated_cost, avail = budget.available_budget;
   const max = Math.max(cost ?? 0, avail ?? 0) || 1;
   const over = cost !== null && avail !== null && cost > avail;
+  const gap = cost !== null && avail !== null ? Math.max(0, cost - avail) : null;
   const active = report.results.find((r) => r.role === openRole);
   return (
     <div className="report-content rv">
@@ -293,7 +297,7 @@ function ReportView({ report }: { report: Report }) {
         <div>
           <span className="rv-label">Verdict</span>
           <h2>{shortOutcome[recommendation.outcome]}</h2>
-          <p>{recommendation.rationale[0] ?? outcomes[recommendation.outcome]}</p>
+          <p>{recommendation.score_reason ?? recommendation.rationale[0] ?? outcomes[recommendation.outcome]}</p>
         </div>
         <div className="rv-score" aria-label="Overall score">
           <strong>{score ?? "—"}</strong><span>/ 100</span>
@@ -303,14 +307,31 @@ function ReportView({ report }: { report: Report }) {
       <section className="rv-budget" aria-label="Budget vs cost">
         <div className="rv-budget-head">
           <span>Budget <strong>{money(avail, budget.currency)}</strong></span>
-          <span>Cost <strong className={over ? "bad" : ""}>{money(cost, budget.currency)}</strong></span>
+          <span>Estimated cost <strong className={over ? "bad" : ""}>{money(cost, budget.currency)}</strong></span>
         </div>
         <div className="rv-bar">
           {avail !== null && <div className="rv-bar-budget" style={{ width: `${(Math.min(avail, cost ?? avail) / max) * 100}%` }} />}
-          {over && <div className="rv-bar-over" style={{ width: `${((cost! - avail!) / max) * 100}%` }} />}
+          {over && gap !== null && <div className="rv-bar-over" style={{ width: `${(gap / max) * 100}%` }} />}
         </div>
-        {over && <p className="rv-gap">Short by {money(cost! - avail!, budget.currency)}</p>}
+        <div className="ba-summary">
+          <div><span>{over ? "Funding gap" : "Remaining budget"}</span><strong className={over ? "ba-negative" : "ba-positive"}>{money(over ? analysis.gap : analysis.remaining, budget.currency)}</strong></div>
+          <div><span>Budget coverage</span><strong>{analysis.coverage === null ? "—" : `${analysis.coverage}%`}</strong></div>
+        </div>
+        {report.cost_estimate && <div className="ba-scenarios">
+          {analysis.range.map((item) => <div key={item.label}><span>{item.label} estimate</span><strong>{money(item.cost, budget.currency)}</strong><small>{item.gap === null ? "Affordability unknown" : item.gap > 0 ? `${money(item.gap, budget.currency)} short` : `${money(item.remaining, budget.currency)} remaining`}</small></div>)}
+        </div>}
       </section>
+
+      {analysis.alternatives.length > 0 && <section className="ba-improvements" aria-label="Possible improvements">
+        <h3>Possible improvements</h3>
+        {analysis.alternatives.map((item, index) => <article className="ba-improvement" key={index}>
+          <h4>{item.title}</h4><p>{item.rationale}</p>
+          {item.saving !== null && <dl><div><dt>{item.saving >= 0 ? "Estimated saving" : "Additional cost"}</dt><dd>{money(Math.abs(item.saving), budget.currency)}</dd></div><div><dt>Revised total</dt><dd>{money(item.cost, budget.currency)}</dd></div><div><dt>{item.gap !== null && item.gap > 0 ? "Remaining gap" : "Remaining budget"}</dt><dd>{money(item.gap !== null && item.gap > 0 ? item.gap : item.remaining, budget.currency)}</dd></div></dl>}
+          <p><strong>Trade-off:</strong> {item.tradeoff}</p><p className="ba-basis">{item.cost_basis}</p>
+          <SourceLinks ids={item.source_ids} sources={report.context.sources} />
+        </article>)}
+        <p className="ba-basis">Independent alternatives; savings are not cumulative. Revised costs remain conditional estimates.</p>
+      </section>}
 
       <section className="rv-chips">
         {roles.map((role) => {
@@ -326,7 +347,7 @@ function ReportView({ report }: { report: Report }) {
         })}
       </section>
 
-      <button type="button" className="rv-details" onClick={() => setDetails(true)}>Details</button>
+      <Button type="button" className="rv-details" onClick={() => setDetails(true)}>Details</Button>
 
       <Modal open={!!active} onClose={() => setOpenRole(null)} title={active ? roleLabels[active.role] : ""}>
         {active && (
@@ -334,10 +355,12 @@ function ReportView({ report }: { report: Report }) {
             <div className="am-head">
               <span className="am-icon"><Icon name={roleIcons[active.role]} size={22} /></span>
               <span className={`badge ${active.verdict}`}>{active.availability === "unavailable" ? "Unavailable" : verdicts[active.verdict]}</span>
+              {active.availability === "ok" && active.score !== undefined && active.score !== null && <strong>{active.score} / 100</strong>}
             </div>
+            {active.availability === "ok" && active.score_reason && <p className="am-summary">{active.score_reason}</p>}
             <ModelPanel out={modelOutput(report, active.role)} />
             <p className="am-summary">{active.summary}</p>
-            {active.error && <p className="availability-error">{active.error}</p>}
+            {active.error && <p className="availability-error">{presentAssessmentError(active.error)}</p>}
             {active.key_points.length > 0 && (
               <div className="am-points">{active.key_points.map((t, i) => <div key={i} className="am-point">{t}</div>)}</div>
             )}
@@ -351,16 +374,28 @@ function ReportView({ report }: { report: Report }) {
       </Modal>
 
       <Modal open={details} onClose={() => setDetails(false)} title="Details">
+        {report.cost_estimate && <>
+          <span className="rv-label">Cost estimate</span>
+          <p>{report.cost_estimate.basis}</p>
+          <p>{money(report.cost_estimate.low, budget.currency)} – {money(report.cost_estimate.high, budget.currency)}</p>
+          <table className="mo-table"><thead><tr><th>Item</th><th>Quantity</th><th>Unit cost</th><th>Total</th></tr></thead>
+            <tbody>{report.cost_estimate.breakdown.map((line, index) => <tr key={index}><th>{line.label}</th><td>{line.quantity} {line.unit}</td><td>{money(line.unit_cost, budget.currency)}</td><td>{money(line.total, budget.currency)}</td></tr>)}</tbody>
+          </table>
+          <TextList items={report.cost_estimate.assumptions} />
+          <TextList items={report.cost_estimate.missing_data} />
+          <SourceLinks ids={report.cost_estimate.source_ids} sources={report.context.sources} />
+        </>}
         <span className="rv-label">Model runs</span>
         <table className="mo-table">
-          <thead><tr><th>Area</th><th>Model</th><th>Verdict</th><th>Conf.</th></tr></thead>
+          <thead><tr><th>Area</th><th>Verdict</th><th>Score / 100</th><th>Basis</th></tr></thead>
           <tbody>
-            {report.results.map((r) => { const o = modelOutput(report, r.role); return (
-              <tr key={r.role}><th>{roleLabels[r.role]}</th><td><code>{o.model}</code></td><td>{verdicts[r.verdict]}</td><td>{o.confidence.toFixed(2)}</td></tr>
-            ); })}
+            {report.results.map((r) => (
+              <tr key={r.role}><th>{roleLabels[r.role]}</th><td>{verdicts[r.verdict]}</td><td>{r.availability === "ok" ? r.score ?? "—" : "—"}</td><td>{r.availability === "ok" ? r.score_reason ?? r.summary : "Unavailable"}</td></tr>
+            ))}
           </tbody>
         </table>
         <span className="rv-label">Judge checks · {judge.status} · {outcomeLabels[judge.project_outcome]}</span>
+        {judge.error && <p className="availability-error">{presentAssessmentError(judge.error)}</p>}
         {judge.issues.length ? (
           <table className="mo-table">
             <thead><tr><th>Area</th><th>Severity</th><th>Finding</th></tr></thead>
@@ -372,7 +407,7 @@ function ReportView({ report }: { report: Report }) {
           <thead><tr><th>Project</th><th>Location</th><th>Amount</th><th>Δ vs proposal</th></tr></thead>
           <tbody>{report.context.similar_projects.map((c, k) => {
             const cost = budget.estimated_cost;
-            const d = c.amount !== null && cost ? (cost - c.amount) / c.amount : null;
+            const d = c.amount !== null && c.amount > 0 && cost !== null && c.amount_type === "total_cost" && c.currency === budget.currency ? (cost - c.amount) / c.amount : null;
             return <tr key={k}><th>{c.title}</th><td>{c.location}</td><td>{c.amount === null ? "—" : money(c.amount, c.currency ?? "EUR")}{c.amount_type === "grant" && <small> grant</small>}</td><td>{d === null ? "—" : `${d > 0 ? "+" : ""}${(d * 100).toFixed(0)}%`}</td></tr>;
           })}</tbody>
         </table>
@@ -487,6 +522,7 @@ export default function App() {
   const [report, setReport] = useState<Report | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [retryableError, setRetryableError] = useState(false);
   const active = useRef<AbortController | null>(null);
   const resultRef = useRef<HTMLElement>(null);
   useEffect(() => () => active.current?.abort(), []);
@@ -531,6 +567,7 @@ export default function App() {
         resultRef.current?.focus({ preventScroll: true }),
       );
     } catch (cause) {
+      setRetryableError(!(cause instanceof AssessmentServiceError) || cause.retryable);
       if (timedOut)
         setError(
           `Assessment timed out (${Math.ceil(ASSESS_TIMEOUT_MS / 1000)} s). Try again.`,
@@ -538,7 +575,7 @@ export default function App() {
       else if (!controller.signal.aborted)
         setError(
           cause instanceof Error
-            ? cause.message
+            ? presentAssessmentError(cause.message)
             : "Something went wrong. Try again.",
         );
     } finally {
@@ -651,23 +688,6 @@ export default function App() {
                 </label>
                 <div className="amount-fields">
                   <label>
-                    Estimated cost
-                    <input
-                      inputMode="decimal"
-                      type="number"
-                      min="0"
-                      step="0.01"
-                      placeholder="Unknown"
-                      value={proposal.estimated_cost ?? ""}
-                      onChange={(e) =>
-                        edit(
-                          "estimated_cost",
-                          e.target.value === "" ? null : e.target.valueAsNumber,
-                        )
-                      }
-                    />
-                  </label>
-                  <label>
                     Available budget
                     <input
                       inputMode="decimal"
@@ -711,7 +731,7 @@ export default function App() {
                     </>
                   ) : (
                     <>
-                      {error ? "Try again" : "Assess proposal"}
+                      {error && retryableError ? "Try again" : "Assess proposal"}
                       <Icon name="arrow" size={19} />
                     </>
                   )}

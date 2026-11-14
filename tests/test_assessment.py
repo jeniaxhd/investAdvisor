@@ -14,6 +14,7 @@ from backend.llm_client import LLMConfigurationError, LLMError
 from backend.main import app, get_llm_client, get_review_stages
 from shared.contracts import JudgeReview, PreparedContext, Proposal, Recommendation, Report
 from shared.prompts import ANALYST_PROMPTS
+from shared.contracts import CostEstimate
 
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
 
@@ -34,8 +35,16 @@ def isolated(monkeypatch):
     for transport in (httpx, httpx2):
         monkeypatch.setattr(transport.HTTPTransport, "handle_request", forbid_network)
         monkeypatch.setattr(transport.AsyncHTTPTransport, "handle_async_request", forbid_async_network)
+    async def fixed_estimate(proposal, context, **kwargs):
+        cost = sample_cost[0]
+        return CostEstimate(estimated_cost=cost, low=cost, high=cost, currency=proposal.currency,
+            basis="Offline injected estimate", breakdown=[] if cost is None else [
+                {"label": "Construction", "quantity": 1, "unit": "project", "unit_cost": cost, "total": cost}],
+            assumptions=[], missing_data=["Scope"] if cost is None else [], source_ids=[])
+    sample_cost = [120000]
+    monkeypatch.setattr(assessment, "estimate_cost", fixed_estimate)
     app.dependency_overrides.clear()
-    yield
+    yield sample_cost
     app.dependency_overrides.clear()
 
 
@@ -119,7 +128,7 @@ def test_full_mocked_flow_concurrent_then_judge_then_recommendation(sample, stag
     report = Report.model_validate(response.json())
     assert report.mode == "live"
     assert report.analysis_rounds == 1
-    assert report.proposal.model_dump(mode="json") == sample["proposal"]
+    assert report.proposal.model_dump(mode="json") == {**sample["proposal"], "estimated_cost": None}
     assert report.context.model_dump(mode="json") == sample["context"]
     assert len(stages["calls"]) == 6
     assert [prompt for prompt, _ in stages["calls"]][-2:] == ["TEST_ONLY_JUDGE", "TEST_ONLY_RECOMMENDATION"]
@@ -128,7 +137,7 @@ def test_full_mocked_flow_concurrent_then_judge_then_recommendation(sample, stag
     payloads = [payload for _, payload in stages["calls"]]
     for payload in payloads:
         for key in ("proposal", "context", "budget_figures"):
-            assert payload[key] == sample[key]
+            assert payload[key] == ({**sample[key], "estimated_cost": None} if key == "proposal" else sample[key])
     assert all(payload["judge_feedback"] is None for payload in payloads[:4])
     assert payloads[4]["results"] == payloads[5]["results"] == sample["results"]
     assert payloads[5]["judge_review"] == sample["judge_review"]
@@ -147,14 +156,15 @@ def test_project_outcome_controls_bounded_repeats(sample, stages, outcome):
     (0.3, 0.1, 0.2), (90, 120, 0), (0, 0, 0),
     (None, 100, None), (100, None, None), (None, None, None),
 ])
-def test_decimal_budget_and_unknowns(sample, stages, cost, budget, gap):
+def test_decimal_budget_and_unknowns(sample, stages, isolated, cost, budget, gap):
+    isolated[0] = cost
     proposal = {**sample["proposal"], "estimated_cost": cost, "available_budget": budget, "currency": "USD"}
     response = request(proposal)
     assert response.status_code == 200, response.text
     report = Report.model_validate(response.json())
     assert report.budget_figures.budget_gap == gap
     assert report.budget_figures.currency == "USD"
-    assert report.proposal.model_dump(mode="json") == proposal
+    assert report.proposal.model_dump(mode="json") == {**proposal, "estimated_cost": None}
     for _, payload in stages["calls"]:
         assert payload["budget_figures"] == report.budget_figures.model_dump(mode="json")
 
@@ -266,11 +276,12 @@ def test_review_payload_mutation_cannot_change_originals(sample, stages):
     response = request(sample["proposal"])
     assert response.status_code == 200
     for key in ("proposal", "context", "budget_figures"):
-        assert response.json()[key] == sample[key]
-        assert stages["calls"][-1][1][key] == sample[key]
+        assert response.json()[key] == ({**sample[key], "estimated_cost": None} if key == "proposal" else sample[key])
+        assert stages["calls"][-1][1][key] == ({**sample[key], "estimated_cost": None} if key == "proposal" else sample[key])
 
 
-def test_unrepresentable_gap_is_clear_error_before_model_calls(sample, stages):
+def test_unrepresentable_gap_is_clear_error_before_model_calls(sample, stages, isolated):
+    isolated[0] = 1.0
     response = request({**sample["proposal"], "estimated_cost": 1.0, "available_budget": 1e-20})
     assert response.status_code == 422
     assert stages["calls"] == []

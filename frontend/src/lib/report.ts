@@ -2,6 +2,7 @@ import { getSavedReport } from "./fixtures.ts";
 import type { ScenarioId } from "./fixtures.ts";
 import { roles } from "./types.ts";
 import type { Mode, Proposal, Report } from "./types.ts";
+import { assessmentServiceError } from "./assessment-errors.ts";
 
 const object = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
@@ -31,6 +32,14 @@ const note = (value: unknown) =>
   oneOf(value["kind"], ["observed", "assumed", "synthetic"]) &&
   strings(value["source_ids"]);
 const notes = (value: unknown) => Array.isArray(value) && value["every"](note);
+const validScore = (value: Record<string, unknown>) =>
+  (value["score"] === undefined || value["score"] === null ||
+    (typeof value["score"] === "number" && Number.isInteger(value["score"]) &&
+      value["score"] >= 0 && value["score"] <= 100)) &&
+  (value["score_reason"] === undefined || value["score_reason"] === null ||
+    typeof value["score_reason"] === "string") &&
+  (value["score"] === undefined || value["score"] === null ||
+    (typeof value["score_reason"] === "string" && !!value["score_reason"].trim()));
 
 export function validateProposal(value: unknown): value is Proposal {
   return (
@@ -119,6 +128,7 @@ export function parseReport(value: unknown): Report {
   for (const result of value["results"]) {
     if (
       !object(result) ||
+      !validScore(result) ||
       !oneOf(result["role"], roles) ||
       seen.has(result["role"] as string) ||
       !oneOf(result["verdict"], ["positive", "mixed", "negative", "unknown"]) ||
@@ -131,6 +141,8 @@ export function parseReport(value: unknown): Report {
     const availability =
       result["availability"] === undefined ? "ok" : result["availability"];
     const error = result["error"] ?? null;
+    if (availability === "unavailable" && result["score"] !== undefined && result["score"] !== null)
+      throw invalid();
     if (
       !oneOf(availability, ["ok", "unavailable"]) ||
       (availability === "ok"
@@ -168,6 +180,7 @@ export function parseReport(value: unknown): Report {
     throw invalid();
   if (
     !object(recommendation) ||
+    !validScore(recommendation) ||
     !oneOf(recommendation["outcome"], outcomes) ||
     !["rationale", "changes_or_next_steps", "limitations"].every((key) =>
       strings(recommendation[key]),
@@ -205,18 +218,64 @@ export function parseReport(value: unknown): Report {
     !/^[A-Z]{3}$/.test(budget["currency"])
   )
     throw invalid();
-  for (const key of [
-    "estimated_cost",
-    "available_budget",
-    "currency",
-  ] as const) {
+  for (const key of ["available_budget", "currency"] as const) {
     if (budget[key] !== value["proposal"][key]) throw invalid();
+  }
+  if (value["mode"] === "saved_demo" && budget["estimated_cost"] !== value["proposal"]["estimated_cost"])
+    throw invalid();
+  if (typeof budget["estimated_cost"] === "number" && typeof budget["available_budget"] === "number" &&
+      (typeof budget["budget_gap"] !== "number" || Math.abs(budget["budget_gap"] - Math.max(0, budget["estimated_cost"] - budget["available_budget"])) > 0.01))
+    throw invalid();
+  const estimate = value["cost_estimate"];
+  if (estimate !== undefined && estimate !== null) {
+    if (!object(estimate) || estimate["estimated_cost"] !== budget["estimated_cost"] ||
+        estimate["currency"] !== budget["currency"] || !amount(estimate["low"]) || !amount(estimate["high"]) ||
+        typeof estimate["basis"] !== "string" || !strings(estimate["assumptions"]) ||
+        !strings(estimate["missing_data"]) || !strings(estimate["source_ids"]) ||
+        estimate["source_ids"].some((id) => !sourceIds.has(id)) || !Array.isArray(estimate["breakdown"]))
+      throw invalid();
+    let total = 0;
+    for (const line of estimate["breakdown"]) {
+      if (!object(line) || typeof line["label"] !== "string" || typeof line["unit"] !== "string" ||
+          typeof line["quantity"] !== "number" || !Number.isFinite(line["quantity"]) || line["quantity"] <= 0 ||
+          typeof line["unit_cost"] !== "number" || !amount(line["unit_cost"]) ||
+          typeof line["total"] !== "number" || !amount(line["total"]) ||
+          Math.abs(line["quantity"] * line["unit_cost"] - line["total"]) > 0.01)
+        throw invalid();
+      total += line["total"];
+    }
+    if (typeof estimate["estimated_cost"] === "number") {
+      if (typeof estimate["low"] !== "number" || typeof estimate["high"] !== "number" ||
+          estimate["low"] > estimate["estimated_cost"] || estimate["high"] < estimate["estimated_cost"] ||
+          !estimate["breakdown"].length || Math.abs(total - estimate["estimated_cost"]) > 0.01)
+        throw invalid();
+    } else if (estimate["low"] !== null || estimate["high"] !== null || estimate["breakdown"].length || !estimate["missing_data"].length)
+      throw invalid();
   }
   if (
     (budget["estimated_cost"] === null || budget["available_budget"] === null) &&
     budget["budget_gap"] !== null
   )
     throw invalid();
+  const improvements = recommendation["improvements"];
+  if (improvements !== undefined) {
+    if (!Array.isArray(improvements) || improvements.length > 3) throw invalid();
+    for (const item of improvements) {
+      if (!object(item) || !["title", "rationale", "tradeoff", "cost_basis"].every(
+        (key) => typeof item[key] === "string" && !!item[key].trim()) ||
+        !strings(item["source_ids"]) || item["source_ids"].some((id) => !sourceIds.has(id))) throw invalid();
+      const index = item["cost_line_index"];
+      if (index === null) {
+        if (item["proposed_quantity"] !== null || item["proposed_unit_cost"] !== null) throw invalid();
+      } else {
+        if (typeof index !== "number" || !Number.isInteger(index) || index < 0 ||
+            !object(estimate) || !Array.isArray(estimate["breakdown"]) || index >= estimate["breakdown"].length ||
+            typeof item["proposed_quantity"] !== "number" || !amount(item["proposed_quantity"]) ||
+            typeof item["proposed_unit_cost"] !== "number" || !amount(item["proposed_unit_cost"]) ||
+            !Number.isFinite(item["proposed_quantity"] * item["proposed_unit_cost"])) throw invalid();
+      }
+    }
+  }
   const rounds =
     value["analysis_rounds"] === undefined ? 1 : value["analysis_rounds"];
   if (
@@ -306,7 +365,7 @@ export async function requestAssessment(
         "Content-Type": "application/json",
         "Accept-Language": "en-GB",
       },
-      body: JSON.stringify(proposal),
+      body: JSON.stringify({ ...proposal, estimated_cost: null }),
       signal,
     });
   } catch (error) {
@@ -323,11 +382,7 @@ export async function requestAssessment(
     } catch {
       // A proxy may return plain text; keep the status-based message below.
     }
-    throw new Error(
-      typeof detail === "string" && detail.trim()
-        ? `${detail} (HTTP ${response.status}) Try again.`
-        : `The assessment service returned HTTP ${response.status}. Try again.`,
-    );
+    throw assessmentServiceError(response.status, typeof detail === "string" ? detail : undefined);
   }
   let data: unknown;
   try {

@@ -1,0 +1,8 @@
+Apply these files over the repository root. This archive includes the previous cost/score fixes plus budget comparisons and improvement alternatives. GitHub is unchanged.
+Install backend dependencies: python -m pip install -r requirements-dev.txt
+Run backend tests: python -m pytest tests -q
+Run frontend tests: cd frontend && npm test
+Start frontend/backend as before. Keep your existing backend/.env; no secrets are included.
+User inputs budget and scope. Claude estimates low/base/high cost; Python computes remaining funds, coverage and range deficits. Claude's existing recommendation call returns up to 3 independent improvement alternatives tied to cost lines, with explicit trade-offs and conditional cost basis. The frontend calculates alternative totals without adding overlapping savings.
+Legacy JSON fixtures are unchanged. No new provider calls were added by this budget extension.
+Verified: 214 Python tests and 90 subtests; frontend arithmetic and contract tests; desktop/mobile contract-simulated live flow. Real Claude recommendations and local execution still require verification with your configured provider. There is no browsing/current-price verification in this tool-free backend.

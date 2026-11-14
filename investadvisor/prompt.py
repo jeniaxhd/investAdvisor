@@ -23,11 +23,13 @@ Rules:
 2. "quote" = the exact fragment of the user's text the value comes from.
 3. Money: convert to plain EUR numbers ("120k", "120 тис.", "0,12 mil." -> 120000). If another
    currency is given, keep value=null, put the amount in notes and ask a clarifying question.
-4. Distinguish total_cost_eur (what the project costs) from budget_eur (what the investor has).
+4. Distinguish total_cost_eur (an optional user-mentioned price, NOT an authoritative estimate)
+   from budget_eur (what the investor has). Never request total_cost_eur: the assessment
+   stage estimates construction cost from project parameters. Extract it only if stated.
    If one number is ambiguous, leave both null and ask.
 5. Numbers must be positive; ranges -> null + clarifying question.
 
-missing_fields: names of parameters that are null and matter (always include topic, total_cost_eur,
+missing_fields: names of parameters that are null and matter (always include topic,
 budget_eur, location when absent).
 clarifying_questions: one short question per important missing/ambiguous field,
 as {{"field": ..., "question": ...}}, written in the user's language.

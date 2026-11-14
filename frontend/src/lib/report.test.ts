@@ -174,7 +174,7 @@ test("live mode sends a single proposal request and preserves a server-labelled 
     async (url: RequestInfo | URL, options?: RequestInit) => {
       assert.equal(url, "/assess");
       assert.equal(options?.method, "POST");
-      assert.deepEqual(JSON.parse(options?.body as string), expected.proposal);
+      assert.deepEqual(JSON.parse(options?.body as string), { ...expected.proposal, estimated_cost: null });
       assert.equal(
         (options?.headers as Record<string, string>)["Accept-Language"],
         "en-GB",
@@ -252,10 +252,10 @@ test("only ordinary web source links become clickable", () => {
 
 test("live errors display the backend explanation and keep fallback explicit", async (t) => {
   t.mock.method(globalThis, "fetch", async () => new Response(
-    JSON.stringify({ detail: "Konfigurácia LLM nie je platná." }),
+    JSON.stringify({ detail: "Konfigurácia LLM nie je platná. Skontrolujte nastavenia backendu." }),
     { status: 503, headers: { "Content-Type": "application/json" } },
   ));
   await assert.rejects(requestAssessment(
     getSavedReport("baseline").proposal, "live", "baseline", new AbortController().signal,
-  ), /Konfigurácia LLM.*HTTP 503/);
+  ), /configuration.*HTTP 503/);
 });

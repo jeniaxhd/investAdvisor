@@ -35,6 +35,16 @@ def run(data, prompt=EXAMPLE_REQUEST):
 
 
 class T(unittest.TestCase):
+    def test_cost_is_not_required_or_asked_from_user(self):
+        d = copy.deepcopy(EXAMPLE)
+        d["parameters"]["total_cost_eur"] = {"value": None, "quote": None}
+        d["missing_fields"] = ["total_cost_eur"]
+        d["clarifying_questions"] = [{"field": "total_cost_eur", "question": "What does it cost?"}]
+        result = run(d)
+        self.assertTrue(result["ready_for_analysis"])
+        self.assertNotIn("total_cost_eur", result["missing_fields"])
+        self.assertEqual(result["clarifying_questions"], [])
+
     def test_full_request(self):
         r = run(EXAMPLE)
         self.assertEqual(r["topic"], "parking")

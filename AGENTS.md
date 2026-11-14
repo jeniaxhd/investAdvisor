@@ -15,3 +15,8 @@ Read README.md and your current issue before work. The latest scope is a small h
 - Shared contracts and four prompts live in shared/; read docs/contracts.md and examples/ before implementing follow-ups. User-facing text is Slovak. Fixtures are synthetic Saved demo reports, not real observations or live model runs.
 
 - Frontend presentation uses semantic CSS tokens, a shared Button, and local bitmap topic assets; preserve the existing wire contract and report validation when restyling.
+
+- Live assessment estimates cost once before the analyst rounds; preserve original budget/parameters, validate line totals and range, and keep legacy snapshots read-only.
+- Return additive numeric score fields with evidence-based reasons; missing ratings remain null and the frontend must not map verdict labels to constants.
+
+- Budget comparisons use deterministic arithmetic on validated cost estimates; improvement costs are independent alternatives tied to a cost line, never cumulative savings or assumed funding.

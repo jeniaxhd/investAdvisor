@@ -36,7 +36,7 @@ async def _analyze(
     call_llm: CallLLM,
     judge_feedback: JudgeReview | None,
 ) -> AnalystResult:
-    for field in ("estimated_cost", "available_budget", "currency"):
+    for field in ("available_budget", "currency"):
         if getattr(proposal, field) != getattr(budget_figures, field):
             # Bad application input is not a failed model attempt.
             raise ValueError("Rozpočtové údaje nezodpovedajú pôvodnému návrhu.")
