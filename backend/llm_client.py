@@ -68,8 +68,12 @@ async def call_llm(system_prompt: str, payload: str | dict) -> str:
     if not model or model == "your_model_here":
         raise LLMConfigurationError("Set INVESTADVISOR_MODEL to an available model, or use LLM_FAKE=1 locally.")
 
+    workspace_id = os.getenv("ANTHROPIC_WORKSPACE_ID", "").strip()
+    headers = {"anthropic-workspace-id": workspace_id} if workspace_id else {}
     try:
-        async with AsyncAnthropic(api_key=api_key, timeout=timeout, max_retries=0) as client:
+        async with AsyncAnthropic(
+            api_key=api_key, timeout=timeout, max_retries=0, default_headers=headers,
+        ) as client:
             response = await client.messages.create(
                 model=model,
                 max_tokens=2000,
@@ -81,6 +85,11 @@ async def call_llm(system_prompt: str, payload: str | dict) -> str:
     except APIConnectionError:
         raise LLMError("Could not connect to Anthropic. Check connectivity and retry manually.") from None
     except APIStatusError as exc:
+        if exc.status_code == 400 and "anthropic-workspace-id" in str(exc):
+            raise LLMConfigurationError(
+                "Anthropic request failed (HTTP 400). Set ANTHROPIC_WORKSPACE_ID "
+                "in backend/.env for this unscoped API key."
+            ) from None
         raise LLMError(
             f"Anthropic request failed (HTTP {exc.status_code}). "
             "Check backend credentials, model and provider availability."

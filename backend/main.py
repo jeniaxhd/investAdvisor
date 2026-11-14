@@ -1,6 +1,16 @@
-"""Minimal local backend. Assessment/workflow integration belongs to Issue #13."""
+"""Local assessment API with explicit saved-demo fallback."""
 
-from fastapi import FastAPI
+from typing import Annotated, Literal
+
+from fastapi import Depends, FastAPI, HTTPException
+
+from backend.assessment import (
+    AssessmentError, ReviewStages, load_context, load_saved_report, run_assessment,
+)
+from backend.llm_client import call_llm
+from investadvisor.analysts import CallLLM
+from investadvisor.review import make_recommendation, review_analyses
+from shared.contracts import AnalystResult, BudgetFigures, JudgeReview, PreparedContext, Proposal, Report
 
 app = FastAPI(title="InvestAdvisor demo")
 
@@ -8,3 +18,42 @@ app = FastAPI(title="InvestAdvisor demo")
 @app.get("/health")
 async def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+def get_llm_client() -> CallLLM:
+    return call_llm
+
+
+def get_review_stages(llm: Annotated[CallLLM, Depends(get_llm_client)]) -> ReviewStages:
+    def inputs(payload):
+        return (
+            Proposal.model_validate(payload["proposal"]),
+            PreparedContext.model_validate(payload["context"]),
+            BudgetFigures.model_validate(payload["budget_figures"]),
+            [AnalystResult.model_validate(result) for result in payload["results"]],
+        )
+
+    async def judge(payload):
+        return await review_analyses(*inputs(payload), call_llm=llm)
+
+    async def recommend(payload):
+        return await make_recommendation(
+            *inputs(payload), JudgeReview.model_validate(payload["judge_review"]), call_llm=llm,
+        )
+
+    return judge, recommend
+
+
+@app.post("/assess", response_model=Report)
+async def assess(
+    proposal: Proposal,
+    review_stages: Annotated[ReviewStages, Depends(get_review_stages)],
+    llm: Annotated[CallLLM, Depends(get_llm_client)],
+    mode: Literal["live", "saved_demo"] = "live",
+) -> Report:
+    try:
+        if mode == "saved_demo":
+            return load_saved_report(proposal)
+        return await run_assessment(proposal, load_context(), call_llm=llm, review_stages=review_stages)
+    except AssessmentError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=str(exc)) from None

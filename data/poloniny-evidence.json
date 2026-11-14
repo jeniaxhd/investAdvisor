@@ -1,0 +1,1540 @@
+{
+  "prepared_on": "2026-11-14",
+  "scope": {
+    "region": "Prešovský kraj",
+    "district": "Snina",
+    "municipalities": [
+      "Stakčín",
+      "Jalová",
+      "Runina",
+      "Ruský Potok",
+      "Uličské Krivé",
+      "Ulič",
+      "Nová Sedlica",
+      "Zboj",
+      "Topoľa",
+      "Kolbasov",
+      "Príslop"
+    ],
+    "purpose": "One illustrative Poloniny trailhead-parking proposal around Stakčín; not a generic region-wide demand model."
+  },
+  "method": {
+    "upload_date_is_observation_date": false,
+    "feature_index": "One-based position in the original uploaded GeoJSON features array, before filtering.",
+    "geometry": "Coordinates were used only for one-off geographic screening. No raw geometry, contact fields, marketing descriptions, runtime GIS, model tools or new services are required.",
+    "counts": "Export record counts only; neither complete inventories nor distinct businesses. Overlapping POI/OSM/heritage layers must not be added.",
+    "trail_length": "dlzka is preserved only as an original source property. Units and clipping are unverified; no distance total or within-district length is asserted.",
+    "freshness": "GeoJSON reference periods are unknown. Notes explicitly describe uploaded records; current operation, legal access and capacity are unverified."
+  },
+  "layers": [
+    {
+      "source_id": "geo-regionalizacia",
+      "file_name": "CR_regionalizacia(1).geojson",
+      "library_file_id": "libfile_f4bf9eec6c648191939ff37b057b4124",
+      "file_id": "file_00000000bcc8820aa17391e3b1f93452",
+      "reference_period": null,
+      "selection": "Exact Snina district and municipality allowlist; services additionally require ubytovanie_osm or stravovanie.",
+      "input_feature_count": 665,
+      "selected_feature_count": 11,
+      "records": [
+        {
+          "feature_index": 126,
+          "properties": {
+            "nm4": "Jalová",
+            "idn4": 520284,
+            "nm3": "Snina",
+            "idn3": 709,
+            "region": "Horný Zemplín",
+            "subregion": "Poloniny"
+          }
+        },
+        {
+          "feature_index": 135,
+          "properties": {
+            "nm4": "Kolbasov",
+            "idn4": 520381,
+            "nm3": "Snina",
+            "idn3": 709,
+            "region": "Horný Zemplín",
+            "subregion": "Poloniny"
+          }
+        },
+        {
+          "feature_index": 151,
+          "properties": {
+            "nm4": "Nová Sedlica",
+            "idn4": 520551,
+            "nm3": "Snina",
+            "idn3": 709,
+            "region": "Horný Zemplín",
+            "subregion": "Poloniny"
+          }
+        },
+        {
+          "feature_index": 162,
+          "properties": {
+            "nm4": "Príslop",
+            "idn4": 520675,
+            "nm3": "Snina",
+            "idn3": 709,
+            "region": "Horný Zemplín",
+            "subregion": "Poloniny"
+          }
+        },
+        {
+          "feature_index": 168,
+          "properties": {
+            "nm4": "Runina",
+            "idn4": 520730,
+            "nm3": "Snina",
+            "idn3": 709,
+            "region": "Horný Zemplín",
+            "subregion": "Poloniny"
+          }
+        },
+        {
+          "feature_index": 170,
+          "properties": {
+            "nm4": "Ruský Potok",
+            "idn4": 520764,
+            "nm3": "Snina",
+            "idn3": 709,
+            "region": "Horný Zemplín",
+            "subregion": "Poloniny"
+          }
+        },
+        {
+          "feature_index": 175,
+          "properties": {
+            "nm4": "Stakčín",
+            "idn4": 520829,
+            "nm3": "Snina",
+            "idn3": 709,
+            "region": "Horný Zemplín",
+            "subregion": "Poloniny"
+          }
+        },
+        {
+          "feature_index": 180,
+          "properties": {
+            "nm4": "Topoľa",
+            "idn4": 520888,
+            "nm3": "Snina",
+            "idn3": 709,
+            "region": "Horný Zemplín",
+            "subregion": "Poloniny"
+          }
+        },
+        {
+          "feature_index": 185,
+          "properties": {
+            "nm4": "Ulič",
+            "idn4": 520934,
+            "nm3": "Snina",
+            "idn3": 709,
+            "region": "Horný Zemplín",
+            "subregion": "Poloniny"
+          }
+        },
+        {
+          "feature_index": 186,
+          "properties": {
+            "nm4": "Uličské Krivé",
+            "idn4": 520942,
+            "nm3": "Snina",
+            "idn3": 709,
+            "region": "Horný Zemplín",
+            "subregion": "Poloniny"
+          }
+        },
+        {
+          "feature_index": 196,
+          "properties": {
+            "nm4": "Zboj",
+            "idn4": 521051,
+            "nm3": "Snina",
+            "idn3": 709,
+            "region": "Horný Zemplín",
+            "subregion": "Poloniny"
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "geo-poi-kocr",
+      "file_name": "CR_poi_kocr(1).geojson",
+      "library_file_id": "libfile_3680fc75e1f88191a0c77adfb79c9606",
+      "file_id": "file_000000006d14820aa078d9d9e90108a7",
+      "reference_period": null,
+      "selection": "Exact Snina district and municipality allowlist; services additionally require ubytovanie_osm or stravovanie.",
+      "input_feature_count": 930,
+      "selected_feature_count": 32,
+      "records": [
+        {
+          "feature_index": 61,
+          "properties": {
+            "nazov": "Cyklistický chodník ikon",
+            "okres": "Snina",
+            "obec": "Nová Sedlica",
+            "druh_atraktivity": "cyklotrasa / single trail",
+            "kategoria": "infraštruktúrne zariadenia v cestovnom ruchu",
+            "podkategoria": "dopravná infraštruktúra",
+            "ponuka": "sekundárna"
+          }
+        },
+        {
+          "feature_index": 63,
+          "properties": {
+            "nazov": "S e-bikom v neskutočne skutočných Poloninách",
+            "okres": "Snina",
+            "obec": "Stakčín",
+            "druh_atraktivity": "cyklotrasa / single trail",
+            "kategoria": "infraštruktúrne zariadenia v cestovnom ruchu",
+            "podkategoria": "dopravná infraštruktúra",
+            "ponuka": "sekundárna"
+          }
+        },
+        {
+          "feature_index": 64,
+          "properties": {
+            "nazov": "Kamenná cesta Porta Rusica",
+            "okres": "Snina",
+            "obec": "Stakčín",
+            "druh_atraktivity": "cyklotrasa / single trail",
+            "kategoria": "infraštruktúrne zariadenia v cestovnom ruchu",
+            "podkategoria": "dopravná infraštruktúra",
+            "ponuka": "sekundárna"
+          }
+        },
+        {
+          "feature_index": 65,
+          "properties": {
+            "nazov": "Ruské sedlo",
+            "okres": "Snina",
+            "obec": "Stakčín",
+            "druh_atraktivity": "cyklotrasa / single trail",
+            "kategoria": "infraštruktúrne zariadenia v cestovnom ruchu",
+            "podkategoria": "dopravná infraštruktúra",
+            "ponuka": "sekundárna"
+          }
+        },
+        {
+          "feature_index": 311,
+          "properties": {
+            "nazov": "Drevený chrám, Jalová",
+            "okres": "Snina",
+            "obec": "Jalová",
+            "druh_atraktivity": "kostol / chrám",
+            "kategoria": "kultúrno-historické zdroje",
+            "podkategoria": "sakrálne pamiatky a objekty",
+            "ponuka": "primárna"
+          }
+        },
+        {
+          "feature_index": 313,
+          "properties": {
+            "nazov": "Drevený chrám, Ruský Potok",
+            "okres": "Snina",
+            "obec": "Ruský Potok",
+            "druh_atraktivity": "kostol / chrám",
+            "kategoria": "kultúrno-historické zdroje",
+            "podkategoria": "sakrálne pamiatky a objekty",
+            "ponuka": "primárna"
+          }
+        },
+        {
+          "feature_index": 315,
+          "properties": {
+            "nazov": "Drevený chrám, Topoľa",
+            "okres": "Snina",
+            "obec": "Topoľa",
+            "druh_atraktivity": "kostol / chrám",
+            "kategoria": "kultúrno-historické zdroje",
+            "podkategoria": "sakrálne pamiatky a objekty",
+            "ponuka": "primárna"
+          }
+        },
+        {
+          "feature_index": 316,
+          "properties": {
+            "nazov": "Drevený chrám, Uličské Krivé",
+            "okres": "Snina",
+            "obec": "Uličské Krivé",
+            "druh_atraktivity": "kostol / chrám",
+            "kategoria": "kultúrno-historické zdroje",
+            "podkategoria": "sakrálne pamiatky a objekty",
+            "ponuka": "primárna"
+          }
+        },
+        {
+          "feature_index": 431,
+          "properties": {
+            "nazov": "Obecné múzeum Stakčín",
+            "okres": "Snina",
+            "obec": "Stakčín",
+            "druh_atraktivity": "múzeum",
+            "kategoria": "kultúrno-historické zdroje",
+            "podkategoria": "kultúrno - osvetové zariadenia",
+            "ponuka": "primárna"
+          }
+        },
+        {
+          "feature_index": 432,
+          "properties": {
+            "nazov": "Múzeum školy v Zboji",
+            "okres": "Snina",
+            "obec": "Zboj",
+            "druh_atraktivity": "múzeum",
+            "kategoria": "kultúrno-historické zdroje",
+            "podkategoria": "kultúrno - osvetové zariadenia",
+            "ponuka": "primárna"
+          }
+        },
+        {
+          "feature_index": 448,
+          "properties": {
+            "nazov": "Národný park Poloniny",
+            "okres": "Snina",
+            "obec": "Stakčín",
+            "druh_atraktivity": "NP",
+            "kategoria": "prírodné zdroje",
+            "podkategoria": "biogeografické zdroje",
+            "ponuka": "primárna"
+          }
+        },
+        {
+          "feature_index": 458,
+          "properties": {
+            "nazov": "Pľaša",
+            "okres": "Snina",
+            "obec": "Runina",
+            "druh_atraktivity": "NPR",
+            "kategoria": "prírodné zdroje",
+            "podkategoria": "biogeografické zdroje",
+            "ponuka": "primárna"
+          }
+        },
+        {
+          "feature_index": 459,
+          "properties": {
+            "nazov": "Národná prírodná rezervácia Rožok v Poloninách",
+            "okres": "Snina",
+            "obec": "Uličské Krivé",
+            "druh_atraktivity": "NPR",
+            "kategoria": "prírodné zdroje",
+            "podkategoria": "biogeografické zdroje",
+            "ponuka": "primárna"
+          }
+        },
+        {
+          "feature_index": 460,
+          "properties": {
+            "nazov": "Riaba skala",
+            "okres": "Snina",
+            "obec": "Zboj",
+            "druh_atraktivity": "NPR",
+            "kategoria": "prírodné zdroje",
+            "podkategoria": "biogeografické zdroje",
+            "ponuka": "primárna"
+          }
+        },
+        {
+          "feature_index": 499,
+          "properties": {
+            "nazov": "Hodošík - najvyššie položený vojenský cintorín na Slovensku",
+            "okres": "Snina",
+            "obec": "Stakčín",
+            "druh_atraktivity": "pamätný cintorín",
+            "kategoria": "kultúrno-historické zdroje",
+            "podkategoria": "významné miesta",
+            "ponuka": "primárna"
+          }
+        },
+        {
+          "feature_index": 561,
+          "properties": {
+            "nazov": "Domček deduška Večerníčka v Novej Sedlici",
+            "okres": "Snina",
+            "obec": "Nová Sedlica",
+            "druh_atraktivity": "pamiatkový objekt",
+            "kategoria": "kultúrno-historické zdroje",
+            "podkategoria": "architektonické svetské pamiatky",
+            "ponuka": "primárna"
+          }
+        },
+        {
+          "feature_index": 598,
+          "properties": {
+            "nazov": "Karpatské bukové pralesy",
+            "okres": "Snina",
+            "obec": "Nová Sedlica",
+            "druh_atraktivity": "prales",
+            "kategoria": "prírodné zdroje",
+            "podkategoria": "biogeografické zdroje",
+            "ponuka": "primárna"
+          }
+        },
+        {
+          "feature_index": 599,
+          "properties": {
+            "nazov": "Stužica",
+            "okres": "Snina",
+            "obec": "Nová Sedlica",
+            "druh_atraktivity": "prales",
+            "kategoria": "prírodné zdroje",
+            "podkategoria": "biogeografické zdroje",
+            "ponuka": "primárna"
+          }
+        },
+        {
+          "feature_index": 615,
+          "properties": {
+            "nazov": "Minerálny prameň Kvasna voda (Zboj)",
+            "okres": "Snina",
+            "obec": "Zboj",
+            "druh_atraktivity": "prameň / žriedlo",
+            "kategoria": "prírodné zdroje",
+            "podkategoria": "hydrologické zdroje",
+            "ponuka": "primárna"
+          }
+        },
+        {
+          "feature_index": 672,
+          "properties": {
+            "nazov": "Vyhliadková veža Starina",
+            "okres": "Snina",
+            "obec": "Stakčín",
+            "druh_atraktivity": "rozhľadňa / vyhliadka",
+            "kategoria": "infraštruktúrne zariadenia v cestovnom ruchu",
+            "podkategoria": "ostatná infraštruktúra",
+            "ponuka": "sekundárna"
+          }
+        },
+        {
+          "feature_index": 673,
+          "properties": {
+            "nazov": "Rozhľadňa Holica",
+            "okres": "Snina",
+            "obec": "Ulič",
+            "druh_atraktivity": "rozhľadňa / vyhliadka",
+            "kategoria": "infraštruktúrne zariadenia v cestovnom ruchu",
+            "podkategoria": "ostatná infraštruktúra",
+            "ponuka": "sekundárna"
+          }
+        },
+        {
+          "feature_index": 727,
+          "properties": {
+            "nazov": "Miniskanzen Ulič",
+            "okres": "Snina",
+            "obec": "Ulič",
+            "druh_atraktivity": "skanzen",
+            "kategoria": "kultúrno-historické zdroje",
+            "podkategoria": "hmotný a nehmotný folklór",
+            "ponuka": "primárna"
+          }
+        },
+        {
+          "feature_index": 736,
+          "properties": {
+            "nazov": "Lúka medovej baby (Poloniny)",
+            "okres": "Snina",
+            "obec": "Zboj",
+            "druh_atraktivity": "socha / súsošie",
+            "kategoria": "kultúrno-historické zdroje",
+            "podkategoria": "umelecko-výtvarné diela",
+            "ponuka": "primárna"
+          }
+        },
+        {
+          "feature_index": 785,
+          "properties": {
+            "nazov": "Oddychová lokalita Poľana",
+            "okres": "Snina",
+            "obec": "Nová Sedlica",
+            "druh_atraktivity": "turistická trasa / náučný chodník",
+            "kategoria": "infraštruktúrne zariadenia v cestovnom ruchu",
+            "podkategoria": "dopravná infraštruktúra",
+            "ponuka": "sekundárna"
+          }
+        },
+        {
+          "feature_index": 786,
+          "properties": {
+            "nazov": "Gazdoráň",
+            "okres": "Snina",
+            "obec": "Príslop",
+            "druh_atraktivity": "turistická trasa / náučný chodník",
+            "kategoria": "infraštruktúrne zariadenia v cestovnom ruchu",
+            "podkategoria": "dopravná infraštruktúra",
+            "ponuka": "sekundárna"
+          }
+        },
+        {
+          "feature_index": 787,
+          "properties": {
+            "nazov": "Tri studničky",
+            "okres": "Snina",
+            "obec": "Runina",
+            "druh_atraktivity": "turistická trasa / náučný chodník",
+            "kategoria": "infraštruktúrne zariadenia v cestovnom ruchu",
+            "podkategoria": "dopravná infraštruktúra",
+            "ponuka": "sekundárna"
+          }
+        },
+        {
+          "feature_index": 814,
+          "properties": {
+            "nazov": "Vodárenská nádrž Starina",
+            "okres": "Snina",
+            "obec": "Stakčín",
+            "druh_atraktivity": "vodná nádrž",
+            "kategoria": "prírodné zdroje",
+            "podkategoria": "hydrologické zdroje",
+            "ponuka": "primárna"
+          }
+        },
+        {
+          "feature_index": 817,
+          "properties": {
+            "nazov": "Runinský vodopád",
+            "okres": "Snina",
+            "obec": "Runina",
+            "druh_atraktivity": "vodopád",
+            "kategoria": "prírodné zdroje",
+            "podkategoria": "hydrologické zdroje",
+            "ponuka": "primárna"
+          }
+        },
+        {
+          "feature_index": 887,
+          "properties": {
+            "nazov": "Kremenec",
+            "okres": "Snina",
+            "obec": "Nová Sedlica ",
+            "druh_atraktivity": "vrchol",
+            "kategoria": "prírodné zdroje",
+            "podkategoria": "geomorfologické zdroje",
+            "ponuka": "primárna"
+          }
+        },
+        {
+          "feature_index": 888,
+          "properties": {
+            "nazov": "Ďurkovec",
+            "okres": "Snina",
+            "obec": "Runina",
+            "druh_atraktivity": "vrchol",
+            "kategoria": "prírodné zdroje",
+            "podkategoria": "geomorfologické zdroje",
+            "ponuka": "primárna"
+          }
+        },
+        {
+          "feature_index": 927,
+          "properties": {
+            "nazov": "Poloniny Trail - Zubor",
+            "okres": "Snina",
+            "obec": "Stakčín",
+            "druh_atraktivity": "cyklotrasa / single trail",
+            "kategoria": "infraštruktúrne zariadenia v cestovnom ruchu",
+            "podkategoria": "dopravná infraštruktúra",
+            "ponuka": "sekundárna"
+          }
+        },
+        {
+          "feature_index": 929,
+          "properties": {
+            "nazov": "Informačné stredisko Národného parku Poloniny",
+            "okres": "Snina",
+            "obec": "Nová Sedlica",
+            "druh_atraktivity": "turistické informačné centrum",
+            "kategoria": "infraštruktúrne zariadenia v cestovnom ruchu",
+            "podkategoria": "ostatná infraštruktúra",
+            "ponuka": "sekundárna"
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "geo-sekund-osm",
+      "file_name": "CR_sekund_osm(1).geojson",
+      "library_file_id": "libfile_c83839d952a08191ba5784f2ccdadbc4",
+      "file_id": "file_00000000f2f88210b23b0533766ee6b7",
+      "reference_period": null,
+      "selection": "Exact Snina district and municipality allowlist; services additionally require ubytovanie_osm or stravovanie.",
+      "input_feature_count": 2401,
+      "selected_feature_count": 15,
+      "records": [
+        {
+          "feature_index": 238,
+          "properties": {
+            "name": "Turistická ubytovňa",
+            "tourism": "hostel",
+            "layer": "ubytovanie_osm",
+            "amenity": null,
+            "idn4": 520381,
+            "nm4": "Kolbasov",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 239,
+          "properties": {
+            "name": "Ubytovanie u Ľubky",
+            "tourism": "hostel",
+            "layer": "ubytovanie_osm",
+            "amenity": null,
+            "idn4": 520381,
+            "nm4": "Kolbasov",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 264,
+          "properties": {
+            "name": "Kremenec dep.",
+            "tourism": "guest_house",
+            "layer": "ubytovanie_osm",
+            "amenity": null,
+            "idn4": 520551,
+            "nm4": "Nová Sedlica",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 265,
+          "properties": {
+            "name": null,
+            "tourism": "guest_house",
+            "layer": "ubytovanie_osm",
+            "amenity": null,
+            "idn4": 520551,
+            "nm4": "Nová Sedlica",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 266,
+          "properties": {
+            "name": "Hostinec Beskyd",
+            "tourism": "guest_house",
+            "layer": "ubytovanie_osm",
+            "amenity": null,
+            "idn4": 520551,
+            "nm4": "Nová Sedlica",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 267,
+          "properties": {
+            "name": "Reštaurácia a penzión Kremenec",
+            "tourism": "guest_house",
+            "layer": "ubytovanie_osm",
+            "amenity": null,
+            "idn4": 520551,
+            "nm4": "Nová Sedlica",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 277,
+          "properties": {
+            "name": "Pohostinstvo u Mirka",
+            "tourism": "apartment",
+            "layer": "ubytovanie_osm",
+            "amenity": null,
+            "idn4": 520730,
+            "nm4": "Runina",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 278,
+          "properties": {
+            "name": "Chata Runina",
+            "tourism": "apartment",
+            "layer": "ubytovanie_osm",
+            "amenity": null,
+            "idn4": 520730,
+            "nm4": "Runina",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 279,
+          "properties": {
+            "name": "Chalupa u Mariana",
+            "tourism": "apartment",
+            "layer": "ubytovanie_osm",
+            "amenity": null,
+            "idn4": 520730,
+            "nm4": "Runina",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 280,
+          "properties": {
+            "name": "Turistická ubytovna",
+            "tourism": "chalet",
+            "layer": "ubytovanie_osm",
+            "amenity": null,
+            "idn4": 520730,
+            "nm4": "Runina",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 312,
+          "properties": {
+            "name": "Hotel Armales",
+            "tourism": "hotel",
+            "layer": "ubytovanie_osm",
+            "amenity": null,
+            "idn4": 520829,
+            "nm4": "Stakčín",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 316,
+          "properties": {
+            "name": "Ubytovanie u Jara",
+            "tourism": "guest_house",
+            "layer": "ubytovanie_osm",
+            "amenity": null,
+            "idn4": 520888,
+            "nm4": "Topoľa",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 323,
+          "properties": {
+            "name": "Turistická ubytovňa",
+            "tourism": "hostel",
+            "layer": "ubytovanie_osm",
+            "amenity": null,
+            "idn4": 520934,
+            "nm4": "Ulič",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 324,
+          "properties": {
+            "name": "Poloniny",
+            "tourism": null,
+            "layer": "stravovanie",
+            "amenity": "restaurant",
+            "idn4": 520934,
+            "nm4": "Ulič",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 329,
+          "properties": {
+            "name": "Leopoldina poľovnícka chata na Grófskych chyžkách",
+            "tourism": "chalet",
+            "layer": "ubytovanie_osm",
+            "amenity": null,
+            "idn4": 521051,
+            "nm4": "Zboj",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "geo-primarna-osm",
+      "file_name": "CR_primarna_osm(1).geojson",
+      "library_file_id": "libfile_55b187aa42908191b9194926a6db9710",
+      "file_id": "file_00000000e360820aaedfd48508a02315",
+      "reference_period": null,
+      "selection": "Exact Snina district and municipality allowlist; services additionally require ubytovanie_osm or stravovanie.",
+      "input_feature_count": 1185,
+      "selected_feature_count": 24,
+      "records": [
+        {
+          "feature_index": 103,
+          "properties": {
+            "tourism": "miesto na piknik",
+            "idn4": 520551,
+            "nm4": "Nová Sedlica",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 104,
+          "properties": {
+            "tourism": "atrakcia",
+            "idn4": 520551,
+            "nm4": "Nová Sedlica",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 105,
+          "properties": {
+            "tourism": "umenie",
+            "idn4": 520551,
+            "nm4": "Nová Sedlica",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 106,
+          "properties": {
+            "tourism": "atrakcia",
+            "idn4": 520551,
+            "nm4": "Nová Sedlica",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 107,
+          "properties": {
+            "tourism": "útulňa",
+            "idn4": 520551,
+            "nm4": "Nová Sedlica",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 108,
+          "properties": {
+            "tourism": "umenie",
+            "idn4": 520551,
+            "nm4": "Nová Sedlica",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 118,
+          "properties": {
+            "tourism": "umenie",
+            "idn4": 520675,
+            "nm4": "Príslop",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 120,
+          "properties": {
+            "tourism": "vyhliadkové miesto",
+            "idn4": 520730,
+            "nm4": "Runina",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 121,
+          "properties": {
+            "tourism": "miesto na piknik",
+            "idn4": 520730,
+            "nm4": "Runina",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 122,
+          "properties": {
+            "tourism": "vyhliadkové miesto",
+            "idn4": 520730,
+            "nm4": "Runina",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 123,
+          "properties": {
+            "tourism": "miesto na piknik",
+            "idn4": 520764,
+            "nm4": "Ruský Potok",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 130,
+          "properties": {
+            "tourism": "vyhliadkové miesto",
+            "idn4": 520829,
+            "nm4": "Stakčín",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 131,
+          "properties": {
+            "tourism": "vyhliadkové miesto",
+            "idn4": 520829,
+            "nm4": "Stakčín",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 132,
+          "properties": {
+            "tourism": "vyhliadkové miesto",
+            "idn4": 520829,
+            "nm4": "Stakčín",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 133,
+          "properties": {
+            "tourism": "vyhliadkové miesto",
+            "idn4": 520829,
+            "nm4": "Stakčín",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 134,
+          "properties": {
+            "tourism": "vyhliadkové miesto",
+            "idn4": 520829,
+            "nm4": "Stakčín",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 135,
+          "properties": {
+            "tourism": "vyhliadkové miesto",
+            "idn4": 520829,
+            "nm4": "Stakčín",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 137,
+          "properties": {
+            "tourism": "vyhliadkové miesto",
+            "idn4": 520934,
+            "nm4": "Ulič",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 138,
+          "properties": {
+            "tourism": "atrakcia",
+            "idn4": 520934,
+            "nm4": "Ulič",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 139,
+          "properties": {
+            "tourism": "vyhliadkové miesto",
+            "idn4": 520934,
+            "nm4": "Ulič",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 141,
+          "properties": {
+            "tourism": "vyhliadkové miesto",
+            "idn4": 521051,
+            "nm4": "Zboj",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 142,
+          "properties": {
+            "tourism": "miesto na piknik",
+            "idn4": 521051,
+            "nm4": "Zboj",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 143,
+          "properties": {
+            "tourism": "miesto na piknik",
+            "idn4": 521051,
+            "nm4": "Zboj",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 144,
+          "properties": {
+            "tourism": "umenie",
+            "idn4": 521051,
+            "nm4": "Zboj",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "geo-nkp",
+      "file_name": "CR_nkp(1).geojson",
+      "library_file_id": "libfile_ede38ed5d1c08191a3bedec6e6f8b902",
+      "file_id": "file_000000003ca0820abba53b3bd9a70a5c",
+      "reference_period": null,
+      "selection": "Exact Snina district and municipality allowlist; services additionally require ubytovanie_osm or stravovanie.",
+      "input_feature_count": 1446,
+      "selected_feature_count": 23,
+      "records": [
+        {
+          "feature_index": 202,
+          "properties": {
+            "unifik_nazov_nnkp": "KOSTOL DREVENÝ",
+            "zauziv_nazov_nkp": "kópia chrámu sv.Juraja",
+            "c_uzpf_nkp": 125,
+            "nkp_budovy": "KOSTOL DREVENÝ-KÓPIA",
+            "idn4": 520284,
+            "nm4": "Jalová",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 216,
+          "properties": {
+            "unifik_nazov_nnkp": "KOSTOL A ZVONICA",
+            "zauziv_nazov_nkp": "chrám Troch svätiteľov",
+            "c_uzpf_nkp": 10423,
+            "nkp_budovy": "KOSTOL, ZVONICA DREVENÁ",
+            "idn4": 520381,
+            "nm4": "Kolbasov",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 217,
+          "properties": {
+            "unifik_nazov_nnkp": "CINTORÍN ŽIDOVSKÝ",
+            "zauziv_nazov_nkp": "Židovský cintorín",
+            "c_uzpf_nkp": 11316,
+            "nkp_budovy": "CINTORÍN ŽIDOVSKÝ",
+            "idn4": 520381,
+            "nm4": "Kolbasov",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 218,
+          "properties": {
+            "unifik_nazov_nnkp": "CINTORÍN VOJNOVÝ",
+            "zauziv_nazov_nkp": "vojnový cintorín 1.sv.vojny",
+            "c_uzpf_nkp": 12189,
+            "nkp_budovy": "CINTORÍN VOJNOVÝ",
+            "idn4": 520381,
+            "nm4": "Kolbasov",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 237,
+          "properties": {
+            "unifik_nazov_nnkp": "KASÁREŇ",
+            "zauziv_nazov_nkp": "Býv.kasárne finančnej stráže",
+            "c_uzpf_nkp": 10432,
+            "nkp_budovy": "KASÁREŇ",
+            "idn4": 520551,
+            "nm4": "Nová Sedlica",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 249,
+          "properties": {
+            "unifik_nazov_nnkp": "MIESTO PAMÄTNÉ S POMNÍKOM",
+            "zauziv_nazov_nkp": "Boje 1914-1915",
+            "c_uzpf_nkp": 2319,
+            "nkp_budovy": "MIESTO PAMÄTNÉ S POMNÍKOM",
+            "idn4": 520730,
+            "nm4": "Runina",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 250,
+          "properties": {
+            "unifik_nazov_nnkp": "CINTORÍN ŽIDOVSKÝ",
+            "zauziv_nazov_nkp": "židovský cintorín",
+            "c_uzpf_nkp": 11317,
+            "nkp_budovy": "CINTORÍN ŽIDOVSKÝ",
+            "idn4": 520730,
+            "nm4": "Runina",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 252,
+          "properties": {
+            "unifik_nazov_nnkp": "KOSTOL DREVENÝ S AREÁLOM",
+            "zauziv_nazov_nkp": "býv.gr.k.chrám sv.Michala",
+            "c_uzpf_nkp": 144,
+            "nkp_budovy": "KOSTOL DREVENÝ, ZVONICA DREVENÁ, OPEVNENIE KOSTOLA, BRÁNA OPEVNENIA",
+            "idn4": 520764,
+            "nm4": "Ruský Potok",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 257,
+          "properties": {
+            "unifik_nazov_nnkp": "KOSTOL",
+            "zauziv_nazov_nkp": "chrám sv.Trojice",
+            "c_uzpf_nkp": 146,
+            "nkp_budovy": "KOSTOL",
+            "idn4": 520829,
+            "nm4": "Stakčín",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 258,
+          "properties": {
+            "unifik_nazov_nnkp": "KAŠTIEĽ A PARK",
+            "zauziv_nazov_nkp": "kaštieľ a park",
+            "c_uzpf_nkp": 10434,
+            "nkp_budovy": "KAŠTIEĽ, PARK",
+            "idn4": 520829,
+            "nm4": "Stakčín",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 259,
+          "properties": {
+            "unifik_nazov_nnkp": "CESTA",
+            "zauziv_nazov_nkp": "Porta Rusica",
+            "c_uzpf_nkp": 11388,
+            "nkp_budovy": "CESTA",
+            "idn4": 520829,
+            "nm4": "Stakčín",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 260,
+          "properties": {
+            "unifik_nazov_nnkp": "CINTORÍN VOJNOVÝ",
+            "zauziv_nazov_nkp": "vojnový cintorín 1.sv.vojny",
+            "c_uzpf_nkp": 12124,
+            "nkp_budovy": "CINTORÍN VOJNOVÝ",
+            "idn4": 520829,
+            "nm4": "Stakčín",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 261,
+          "properties": {
+            "unifik_nazov_nnkp": "CINTORÍN VOJNOVÝ",
+            "zauziv_nazov_nkp": "vojnový cintorín 1.sv.vojny Veľká Poľana-Hodošík",
+            "c_uzpf_nkp": 12154,
+            "nkp_budovy": "CINTORÍN VOJNOVÝ",
+            "idn4": 520829,
+            "nm4": "Stakčín",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 262,
+          "properties": {
+            "unifik_nazov_nnkp": "CINTORÍN VOJNOVÝ",
+            "zauziv_nazov_nkp": "vojnový cintorín 1.sv.vojny Veľká Poľana-Rotunda",
+            "c_uzpf_nkp": 12155,
+            "nkp_budovy": "CINTORÍN VOJNOVÝ",
+            "idn4": 520829,
+            "nm4": "Stakčín",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 267,
+          "properties": {
+            "unifik_nazov_nnkp": "KOSTOL DREVENÝ A ZVONICA",
+            "zauziv_nazov_nkp": "chrám sv.Michala",
+            "c_uzpf_nkp": 151,
+            "nkp_budovy": "KOSTOL DREVENÝ, ZVONICA DREVENÁ",
+            "idn4": 520888,
+            "nm4": "Topoľa",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 268,
+          "properties": {
+            "unifik_nazov_nnkp": "POMNÍK S BUSTOU",
+            "zauziv_nazov_nkp": "pomník Alexandra Duchnovičova",
+            "c_uzpf_nkp": 1315,
+            "nkp_budovy": "POMNÍK S BUSTOU",
+            "idn4": 520888,
+            "nm4": "Topoľa",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 269,
+          "properties": {
+            "unifik_nazov_nnkp": "CINTORÍN ŽIDOVSKÝ",
+            "zauziv_nazov_nkp": "židovský cintorín",
+            "c_uzpf_nkp": 11319,
+            "nkp_budovy": "CINTORÍN ŽIDOVSKÝ",
+            "idn4": 520888,
+            "nm4": "Topoľa",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 270,
+          "properties": {
+            "unifik_nazov_nnkp": "CINTORÍN VOJNOVÝ",
+            "zauziv_nazov_nkp": "vojnový cintorín 1.sv.vojny",
+            "c_uzpf_nkp": 12118,
+            "nkp_budovy": "CINTORÍN VOJNOVÝ",
+            "idn4": 520888,
+            "nm4": "Topoľa",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 275,
+          "properties": {
+            "unifik_nazov_nnkp": "KOSTOL",
+            "zauziv_nazov_nkp": "chrám sv.Mikuláša",
+            "c_uzpf_nkp": 10411,
+            "nkp_budovy": "KOSTOL",
+            "idn4": 520934,
+            "nm4": "Ulič",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 276,
+          "properties": {
+            "unifik_nazov_nnkp": "CINTORÍN VOJNOVÝ",
+            "zauziv_nazov_nkp": "vojnový cintorín 1.sv.vojny",
+            "c_uzpf_nkp": 12109,
+            "nkp_budovy": "CINTORÍN VOJNOVÝ",
+            "idn4": 520934,
+            "nm4": "Ulič",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 277,
+          "properties": {
+            "unifik_nazov_nnkp": "KOSTOL DREVENÝ A OPLOTENIE",
+            "zauziv_nazov_nkp": "chrám sv.Michala",
+            "c_uzpf_nkp": 152,
+            "nkp_budovy": "KOSTOL DREVENÝ, OPLOTENIE S BRÁNAMI",
+            "idn4": 520942,
+            "nm4": "Uličské Krivé",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 278,
+          "properties": {
+            "unifik_nazov_nnkp": "POMNÍK",
+            "zauziv_nazov_nkp": "pomník Václavovi Linhovi",
+            "c_uzpf_nkp": 2335,
+            "nkp_budovy": "POMNÍK",
+            "idn4": 520942,
+            "nm4": "Uličské Krivé",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        },
+        {
+          "feature_index": 283,
+          "properties": {
+            "unifik_nazov_nnkp": "CINTORÍN VOJNOVÝ",
+            "zauziv_nazov_nkp": "vojnový cintorín 1.sv.vojny",
+            "c_uzpf_nkp": 12143,
+            "nkp_budovy": "CINTORÍN VOJNOVÝ",
+            "idn4": 521051,
+            "nm4": "Zboj",
+            "idn3": 709,
+            "nm3": "Snina"
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "geo-kempy",
+      "file_name": "CR_kempy(1).geojson",
+      "library_file_id": "libfile_b3857d263c088191a2c0ce1699941b9e",
+      "file_id": "file_000000008298820ab2c96ed373eebde8",
+      "reference_period": null,
+      "selection": "Manually selected relevant records; original one-based feature indices. Trail/camp geometry was checked against the uploaded Snina district polygon.",
+      "input_feature_count": 18,
+      "selected_feature_count": 1,
+      "records": [
+        {
+          "feature_index": 3,
+          "properties": {
+            "name": "Pod Riabou skalou",
+            "website": null
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "geo-cyklotrasy",
+      "file_name": "CR_cyklotrasy(1).geojson",
+      "library_file_id": "libfile_da717ee54874819180c943094ea439fb",
+      "file_id": "file_000000003b40820a8216d9d53ba6303e",
+      "reference_period": null,
+      "selection": "Manually selected relevant records; original one-based feature indices. Trail/camp geometry was checked against the uploaded Snina district polygon.",
+      "input_feature_count": 143,
+      "selected_feature_count": 5,
+      "records": [
+        {
+          "feature_index": 30,
+          "properties": {
+            "nazov": "Cyklistický chodník ikon",
+            "cislo": "2875",
+            "urcenie": "C",
+            "narocnost": "REKREA",
+            "spravca": "Aevis, n.o.",
+            "farba": "modrá"
+          }
+        },
+        {
+          "feature_index": 96,
+          "properties": {
+            "nazov": "Cyklochodník k drevenému kostolíku v Ruskom Potoku",
+            "cislo": "8878",
+            "urcenie": "C",
+            "narocnost": "REKREA",
+            "spravca": "Aevis, n.o.",
+            "farba": "žltá"
+          }
+        },
+        {
+          "feature_index": 97,
+          "properties": {
+            "nazov": "Stakčín - Ulič",
+            "cislo": "8879",
+            "urcenie": "MTB",
+            "narocnost": "SPORT",
+            "spravca": "Aevis, n.o.",
+            "farba": "žltá"
+          }
+        },
+        {
+          "feature_index": 98,
+          "properties": {
+            "nazov": "Topoľa - Ruské",
+            "cislo": "8880",
+            "urcenie": "MTB",
+            "narocnost": "REKREA",
+            "spravca": "Aevis, n.o.",
+            "farba": "žltá"
+          }
+        },
+        {
+          "feature_index": 129,
+          "properties": {
+            "nazov": "Kostolík Jalová",
+            "cislo": "8934",
+            "urcenie": "C",
+            "narocnost": "REKREA",
+            "spravca": "Aevis, n.o.",
+            "farba": "žltá"
+          }
+        }
+      ]
+    },
+    {
+      "source_id": "geo-turisticke-trasy",
+      "file_name": "CR_turisticke_trasy(1).geojson",
+      "library_file_id": "libfile_c32037b018308191a04f07da76e075da",
+      "file_id": "file_00000000f72c8210b04bb590c2c9d5b3",
+      "reference_period": null,
+      "selection": "Manually selected relevant records; original one-based feature indices. Trail/camp geometry was checked against the uploaded Snina district polygon.",
+      "input_feature_count": 493,
+      "selected_feature_count": 8,
+      "records": [
+        {
+          "feature_index": 33,
+          "properties": {
+            "description": "Nová Sedlica - Wetlina, PL",
+            "full_id": "r1155244",
+            "osm_id": "1155244",
+            "osm_type": "relation",
+            "route": "hiking",
+            "operator": "KST",
+            "complete": "yes",
+            "colour": "žltá",
+            "dlzka": 10.493
+          }
+        },
+        {
+          "feature_index": 61,
+          "properties": {
+            "description": "Runina - Tri studničky",
+            "full_id": "r10925906",
+            "osm_id": "10925906",
+            "osm_type": "relation",
+            "route": "hiking",
+            "operator": "KST",
+            "complete": "yes",
+            "colour": "žltá",
+            "dlzka": 1.986
+          }
+        },
+        {
+          "feature_index": 167,
+          "properties": {
+            "description": "Nová Sedlica - Čierťaž",
+            "full_id": "r1146073",
+            "osm_id": "1146073",
+            "osm_type": "relation",
+            "route": "hiking",
+            "operator": "KST",
+            "complete": "yes",
+            "colour": "zelená",
+            "dlzka": 6.125
+          }
+        },
+        {
+          "feature_index": 168,
+          "properties": {
+            "description": "Runina - Sedlo pod Ďurkovcom",
+            "full_id": "r1140484",
+            "osm_id": "1140484",
+            "osm_type": "relation",
+            "route": "hiking",
+            "operator": "KST",
+            "complete": "yes",
+            "colour": "zelená",
+            "dlzka": 3.72
+          }
+        },
+        {
+          "feature_index": 174,
+          "properties": {
+            "description": "Runina - Ruské sedlo",
+            "full_id": "r1150365",
+            "osm_id": "1150365",
+            "osm_type": "relation",
+            "route": "hiking",
+            "operator": "KST",
+            "complete": "no",
+            "colour": "zelená",
+            "dlzka": 12.394
+          }
+        },
+        {
+          "feature_index": 223,
+          "properties": {
+            "description": "Náučný chodník Rožok",
+            "full_id": "r11296963",
+            "osm_id": "11296963",
+            "osm_type": "relation",
+            "route": "hiking",
+            "operator": "NP Poloniny",
+            "complete": null,
+            "colour": "zelená",
+            "dlzka": 4.418
+          }
+        },
+        {
+          "feature_index": 243,
+          "properties": {
+            "description": "Náučný chodník Miroslava Poliščuka",
+            "full_id": "r11860712",
+            "osm_id": "11860712",
+            "osm_type": "relation",
+            "route": "hiking",
+            "operator": null,
+            "complete": "yes",
+            "colour": "zelená",
+            "dlzka": 9.163
+          }
+        },
+        {
+          "feature_index": 293,
+          "properties": {
+            "description": "Náučný chodník Ruské",
+            "full_id": "r7551832",
+            "osm_id": "7551832",
+            "osm_type": "relation",
+            "route": "hiking",
+            "operator": "KST",
+            "complete": "yes",
+            "colour": "zelená",
+            "dlzka": 2.703
+          }
+        }
+      ]
+    }
+  ]
+}
