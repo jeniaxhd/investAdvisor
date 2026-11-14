@@ -1,6 +1,6 @@
 # InvestAdvisor — small hackathon demo
 
-Updated: 14 November 2026. This is the agreed **demo-only plan**, not a claim that the application is implemented.
+Updated: 14 November 2026. This is the agreed **demo-only plan**. A local frontend for #8 is available in `frontend/`; the live backend/model workflow remains separate work.
 
 A municipality enters a tourism-investment idea and sees four short analyses and one recommendation. Demonstrate one prepared Prešov/Poloniny trailhead-parking example first.
 
@@ -98,13 +98,14 @@ The Python backend currently exposes only `GET /health`. The assessment endpoint
 parallel analysts, Judge and recommendation described above remain follow-up work;
 Issue #13 owns API/workflow integration.
 
-Use **Python 3.11+**. Runtime dependencies are FastAPI, Uvicorn, the OpenAI Python
-SDK and python-dotenv (`requirements.txt`); tests add pytest and httpx
-(`requirements-dev.txt`). The runtime requirements also include the existing
+Use **Python 3.11+**. Runtime dependencies are FastAPI, Uvicorn, the Anthropic Python
+SDK and python-dotenv (`requirements.txt`); tests add pytest, httpx and the SDK's
+httpx2 transport (`requirements-dev.txt`). The runtime requirements also include the existing
 `requirements-contracts.txt` so shared contracts keep their Pydantic v2 constraint.
-No provider configuration existed when #2 started, so
-**OpenAI is the temporary default and the only supported provider**. Set one model
-available to your account; there is no hard-coded model or provider fallback.
+**Anthropic is the only supported provider**, matching the parser merged in #22.
+Both components use `ANTHROPIC_API_KEY` and `INVESTADVISOR_MODEL`. Set one model
+available to your account; the async wrapper requires an explicit model and does
+not fall back to another provider.
 
 Run all commands from the repository root. On Windows PowerShell:
 
@@ -133,17 +134,19 @@ local application check and does not contact the provider.
 Edit `backend/.env` before using the LLM client:
 
 ```dotenv
-LLM_PROVIDER=openai
-OPENAI_API_KEY=your_api_key_here
-OPENAI_MODEL=your_model_here
+LLM_PROVIDER=anthropic
+ANTHROPIC_API_KEY=your_api_key_here
+INVESTADVISOR_MODEL=your_model_here
 LLM_TIMEOUT=30
 LLM_FAKE=0
 ```
 
 Replace the key/model placeholders for live calls. Keep credentials on the backend;
 never put them in frontend configuration. `.env` files are ignored by Git.
-`backend/llm_client.py` loads `backend/.env` explicitly, with existing process
-environment variables taking precedence. Restart the process after editing that
+`backend/llm_client.py` loads `backend/.env`, then the root `.env` used by the
+parser. Existing process variables take precedence, followed by `backend/.env`;
+root `.env` supplies any missing values. If reusing the parser's root `.env`, set
+`INVESTADVISOR_MODEL` explicitly there. Restart the process after editing either
 file. Configuration is validated when `call_llm()` runs, independently of health.
 `LLM_TIMEOUT` is read dynamically as seconds and must be finite and greater than
 zero; `LLM_FAKE` must be `0` or `1`.
@@ -179,8 +182,9 @@ plain text needs no parsing. The optional `parse_llm_json()` helper accepts a JS
 object, including surrounding Markdown `json` code fences, and rejects malformed
 JSON or non-object results. It does not repair JSON or validate a domain schema.
 
-Live mode makes one ordinary Chat Completions request with only `model` and
-system/user `messages`. The SDK receives one timeout setting and `max_retries=0`;
+Live mode makes one ordinary Anthropic Messages request with `model`, `system`,
+one user message and a 2,000-token output cap (matching the parser). The SDK
+receives one timeout setting and `max_retries=0`;
 there are no automatic retries, tools, function definitions, search or agent
 features. Configuration errors, provider HTTP/connectivity errors, timeouts and
 empty replies raise readable `LLMError` messages without including credentials or
@@ -188,7 +192,7 @@ provider error bodies. JSON parsing errors raise `ValueError`. Retry manually if
 appropriate. Configuration failures use the `LLMConfigurationError` subclass of
 `LLMError`; callers must correct configuration rather than retry those failures.
 The bounded technical retries described in the shared contracts belong to #13;
-the wrapper itself never retries. See the [official SDK timeout/retry documentation](https://github.com/openai/openai-python#retries).
+the wrapper itself never retries. See the [official Python SDK documentation](https://platform.claude.com/docs/en/api/sdks/python).
 
 Run the tests from the repository root:
 
@@ -203,5 +207,20 @@ retries and absence of tool/function parameters. An integration check passes a
 shared analyst prompt and the synthetic context fixture through this same wrapper,
 then validates the mocked JSON response against the shared contract. Real HTTP
 transports are blocked during backend tests; no paid API requests are made.
+
+## Run the local frontend
+
+Requires Node.js 22.18+ (Node 24 recommended).
+
+```sh
+cd frontend
+npm ci
+npm run dev
+```
+
+The Slovak UI opens in **Uložené demo** mode with four fixed synthetic examples: the shared baseline, lower budget, unavailable analyst/Judge, and missing budget. No model credentials or backend are needed for those examples. **Naživo** is wired to `POST /assess` for the later backend integration. See [frontend/README.md](frontend/README.md) for the walkthrough, checks and API handoff.
+
+Backend install/run commands are above. The live assessment endpoint and workflow
+integration remain #13/#16 follow-up work.
 
 Current editable diagram: [parallel-workflow.drawio](docs/diagrams/parallel-workflow.drawio). The originally supplied [final_not_really.drawio](docs/diagrams/final_not_really.drawio) is historical and contains features removed from this demo.

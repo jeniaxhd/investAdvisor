@@ -6,11 +6,13 @@ import os
 from pathlib import Path
 
 from dotenv import load_dotenv
-from openai import APIConnectionError, APIError, APIStatusError, APITimeoutError, AsyncOpenAI
+from anthropic import APIConnectionError, APIError, APIStatusError, APITimeoutError, AsyncAnthropic
 
 # An explicit path also supports callers running outside the backend directory.
 # Existing process environment variables take precedence over this local file.
 load_dotenv(Path(__file__).with_name(".env"), override=False)
+# Reuse the parser's existing provider configuration when no backend override exists.
+load_dotenv(Path(__file__).resolve().parents[1] / ".env", override=False)
 
 
 class LLMError(RuntimeError):
@@ -27,8 +29,8 @@ async def call_llm(system_prompt: str, payload: str | dict) -> str:
     Configuration is read on each call. No tools, functions, search or agent setup
     are sent to the provider. Call parse_llm_json separately when an object is needed.
     """
-    if os.getenv("LLM_PROVIDER", "openai").strip().lower() != "openai":
-        raise LLMConfigurationError("LLM_PROVIDER must be 'openai'.")
+    if os.getenv("LLM_PROVIDER", "anthropic").strip().lower() != "anthropic":
+        raise LLMConfigurationError("LLM_PROVIDER must be 'anthropic'.")
 
     fake = os.getenv("LLM_FAKE", "0").strip()
     if fake not in {"0", "1"}:
@@ -59,37 +61,39 @@ async def call_llm(system_prompt: str, payload: str | dict) -> str:
             "message": "Syntetická vývojová odpoveď; model nebol volaný.",
         })
 
-    api_key = os.getenv("OPENAI_API_KEY", "").strip()
-    if not api_key or api_key == "your_api_key_here":
-        raise LLMConfigurationError("Set OPENAI_API_KEY on the backend, or use LLM_FAKE=1 locally.")
-    model = os.getenv("OPENAI_MODEL", "").strip()
+    api_key = os.getenv("ANTHROPIC_API_KEY", "").strip()
+    if not api_key or api_key in {"your_api_key_here", "sk-ant-..."}:
+        raise LLMConfigurationError("Set ANTHROPIC_API_KEY on the backend, or use LLM_FAKE=1 locally.")
+    model = os.getenv("INVESTADVISOR_MODEL", "").strip()
     if not model or model == "your_model_here":
-        raise LLMConfigurationError("Set OPENAI_MODEL to an available model, or use LLM_FAKE=1 locally.")
+        raise LLMConfigurationError("Set INVESTADVISOR_MODEL to an available model, or use LLM_FAKE=1 locally.")
 
     try:
-        async with AsyncOpenAI(api_key=api_key, timeout=timeout, max_retries=0) as client:
-            response = await client.chat.completions.create(
+        async with AsyncAnthropic(api_key=api_key, timeout=timeout, max_retries=0) as client:
+            response = await client.messages.create(
                 model=model,
-                messages=[
-                    {"role": "system", "content": system_prompt},
-                    {"role": "user", "content": content},
-                ],
+                max_tokens=2000,
+                system=system_prompt,
+                messages=[{"role": "user", "content": content}],
             )
     except APITimeoutError:
-        raise LLMError("OpenAI request timed out. Retry manually or adjust LLM_TIMEOUT.") from None
+        raise LLMError("Anthropic request timed out. Retry manually or adjust LLM_TIMEOUT.") from None
     except APIConnectionError:
-        raise LLMError("Could not connect to OpenAI. Check connectivity and retry manually.") from None
+        raise LLMError("Could not connect to Anthropic. Check connectivity and retry manually.") from None
     except APIStatusError as exc:
         raise LLMError(
-            f"OpenAI request failed (HTTP {exc.status_code}). "
+            f"Anthropic request failed (HTTP {exc.status_code}). "
             "Check backend credentials, model and provider availability."
         ) from None
     except APIError:
-        raise LLMError("OpenAI request failed. Check provider availability and retry manually.") from None
+        raise LLMError("Anthropic request failed. Check provider availability and retry manually.") from None
 
-    text = response.choices[0].message.content if response.choices else None
-    if not isinstance(text, str) or not text.strip():
-        raise LLMError("OpenAI returned an empty text response.")
+    text = "".join(
+        block.text for block in response.content
+        if block.type == "text" and isinstance(block.text, str)
+    )
+    if not text.strip():
+        raise LLMError("Anthropic returned an empty text response.")
     return text
 
 

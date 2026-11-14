@@ -5,8 +5,9 @@ from pathlib import Path
 import traceback
 
 import httpx
+import httpx2
 import pytest
-from openai import AsyncOpenAI
+from anthropic import AsyncAnthropic
 
 from backend import llm_client
 
@@ -14,8 +15,8 @@ from backend import llm_client
 @pytest.fixture(autouse=True)
 def isolated_environment(monkeypatch):
     for name in (
-        "LLM_PROVIDER", "LLM_FAKE", "LLM_TIMEOUT", "OPENAI_API_KEY", "OPENAI_MODEL",
-        "OPENAI_BASE_URL", "OPENAI_ORG_ID", "OPENAI_PROJECT_ID",
+        "LLM_PROVIDER", "LLM_FAKE", "LLM_TIMEOUT", "ANTHROPIC_API_KEY", "INVESTADVISOR_MODEL",
+        "ANTHROPIC_BASE_URL", "ANTHROPIC_AUTH_TOKEN",
     ):
         monkeypatch.delenv(name, raising=False)
 
@@ -26,15 +27,16 @@ def isolated_environment(monkeypatch):
         forbid_network()
 
     # Block real HTTP transports, leaving asyncio's local Windows socketpair alone.
-    monkeypatch.setattr(httpx.HTTPTransport, "handle_request", forbid_network)
-    monkeypatch.setattr(httpx.AsyncHTTPTransport, "handle_async_request", forbid_async_network)
+    for transport in (httpx, httpx2):
+        monkeypatch.setattr(transport.HTTPTransport, "handle_request", forbid_network)
+        monkeypatch.setattr(transport.AsyncHTTPTransport, "handle_async_request", forbid_async_network)
 
 
 @pytest.fixture
 def provider(monkeypatch):
     """Exercise the real SDK's serialization/errors with an in-memory HTTP transport."""
-    monkeypatch.setenv("OPENAI_API_KEY", "test-key-never-sent-over-network")
-    monkeypatch.setenv("OPENAI_MODEL", "test-model")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key-never-sent-over-network")
+    monkeypatch.setenv("INVESTADVISOR_MODEL", "test-model")
     state = {
         "requests": [],
         "client_options": [],
@@ -42,15 +44,14 @@ def provider(monkeypatch):
         "status": 200,
         "error": None,
         "body": {
-            "id": "test-completion",
-            "object": "chat.completion",
-            "created": 0,
+            "id": "test-message",
+            "type": "message",
+            "role": "assistant",
             "model": "test-model",
-            "choices": [{
-                "index": 0,
-                "message": {"role": "assistant", "content": "Plain response"},
-                "finish_reason": "stop",
-            }],
+            "content": [{"type": "text", "text": "Plain response"}],
+            "stop_reason": "end_turn",
+            "stop_sequence": None,
+            "usage": {"input_tokens": 1, "output_tokens": 1},
         },
     }
 
@@ -58,18 +59,18 @@ def provider(monkeypatch):
         state["requests"].append(request)
         if state["error"]:
             raise state["error"]("private-provider-detail", request=request)
-        return httpx.Response(state["status"], json=state["body"])
+        return httpx2.Response(state["status"], json=state["body"])
 
     def make_client(**kwargs):
         state["client_options"].append(kwargs)
-        client = AsyncOpenAI(
+        client = AsyncAnthropic(
             **kwargs,
-            http_client=httpx.AsyncClient(transport=httpx.MockTransport(respond)),
+            http_client=httpx2.AsyncClient(transport=httpx2.MockTransport(respond)),
         )
         state["clients"].append(client)
         return client
 
-    monkeypatch.setattr(llm_client, "AsyncOpenAI", make_client)
+    monkeypatch.setattr(llm_client, "AsyncAnthropic", make_client)
     return state
 
 
@@ -77,7 +78,7 @@ def test_startup_and_health_without_credentials(monkeypatch):
     def forbid_provider(*args, **kwargs):
         raise AssertionError("Health must not initialize a provider")
 
-    monkeypatch.setattr(llm_client, "AsyncOpenAI", forbid_provider)
+    monkeypatch.setattr(llm_client, "AsyncAnthropic", forbid_provider)
     app = importlib.import_module("backend.main").app
 
     async def check():
@@ -101,7 +102,7 @@ def test_fake_is_deterministic_without_key_model_or_provider_access(monkeypatch,
     def forbid_provider(*args, **kwargs):
         raise AssertionError("Fake mode must not construct an API client")
 
-    monkeypatch.setattr(llm_client, "AsyncOpenAI", forbid_provider)
+    monkeypatch.setattr(llm_client, "AsyncAnthropic", forbid_provider)
     first = asyncio.run(llm_client.call_llm("Return JSON", payload))
     second = asyncio.run(llm_client.call_llm("Different prompt", {}))
     assert first == second
@@ -123,12 +124,13 @@ def test_fake_is_deterministic_without_key_model_or_provider_access(monkeypatch,
     ("LLM_TIMEOUT", "nan", "LLM_TIMEOUT"),
     ("LLM_TIMEOUT", "inf", "LLM_TIMEOUT"),
     ("LLM_TIMEOUT", "-inf", "LLM_TIMEOUT"),
-    ("OPENAI_API_KEY", "", "OPENAI_API_KEY"),
-    ("OPENAI_API_KEY", "   ", "OPENAI_API_KEY"),
-    ("OPENAI_API_KEY", "your_api_key_here", "OPENAI_API_KEY"),
-    ("OPENAI_MODEL", "", "OPENAI_MODEL"),
-    ("OPENAI_MODEL", "  ", "OPENAI_MODEL"),
-    ("OPENAI_MODEL", "your_model_here", "OPENAI_MODEL"),
+    ("ANTHROPIC_API_KEY", "", "ANTHROPIC_API_KEY"),
+    ("ANTHROPIC_API_KEY", "   ", "ANTHROPIC_API_KEY"),
+    ("ANTHROPIC_API_KEY", "your_api_key_here", "ANTHROPIC_API_KEY"),
+    ("ANTHROPIC_API_KEY", "sk-ant-...", "ANTHROPIC_API_KEY"),
+    ("INVESTADVISOR_MODEL", "", "INVESTADVISOR_MODEL"),
+    ("INVESTADVISOR_MODEL", "  ", "INVESTADVISOR_MODEL"),
+    ("INVESTADVISOR_MODEL", "your_model_here", "INVESTADVISOR_MODEL"),
 ])
 def test_invalid_configuration_before_request(monkeypatch, provider, name, value, error):
     monkeypatch.setenv(name, value)
@@ -139,13 +141,13 @@ def test_invalid_configuration_before_request(monkeypatch, provider, name, value
 
 
 def test_missing_credentials_are_readable():
-    with pytest.raises(llm_client.LLMConfigurationError, match="Set OPENAI_API_KEY"):
+    with pytest.raises(llm_client.LLMConfigurationError, match="Set ANTHROPIC_API_KEY"):
         asyncio.run(llm_client.call_llm("System", {}))
 
 
 def test_missing_model_is_readable(monkeypatch):
-    monkeypatch.setenv("OPENAI_API_KEY", "unused-test-key")
-    with pytest.raises(llm_client.LLMConfigurationError, match="Set OPENAI_MODEL"):
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "unused-test-key")
+    with pytest.raises(llm_client.LLMConfigurationError, match="Set INVESTADVISOR_MODEL"):
         asyncio.run(llm_client.call_llm("System", {}))
 
 
@@ -178,18 +180,19 @@ def test_plain_request_serialization_default_timeout_and_no_tools(provider, payl
     assert len(provider["requests"]) == 1
     request = provider["requests"][0]
     assert request.method == "POST"
-    assert request.url.path == "/v1/chat/completions"
+    assert request.url.path == "/v1/messages"
     body = json.loads(request.content)
     # An exact allowlist catches tools/functions/tool_choice/search/agent configuration.
-    assert set(body) == {"model", "messages"}
+    assert set(body) == {"model", "system", "messages", "max_tokens"}
     assert body["model"] == "test-model"
+    assert body["system"] == "Use supplied context only"
+    assert body["max_tokens"] == 2000
     expected = json.dumps(payload, ensure_ascii=False) if isinstance(payload, dict) else payload
     assert body["messages"] == [
-        {"role": "system", "content": "Use supplied context only"},
         {"role": "user", "content": expected},
     ]
     if isinstance(payload, dict):
-        assert "Пряшів" in body["messages"][1]["content"]
+        assert "Пряшів" in body["messages"][0]["content"]
     assert set(request.extensions["timeout"].values()) == {30.0}
     assert provider["client_options"][0]["max_retries"] == 0
     assert provider["client_options"][0]["timeout"] == 30.0
@@ -199,7 +202,7 @@ def test_plain_request_serialization_default_timeout_and_no_tools(provider, payl
 def test_configuration_is_read_dynamically(monkeypatch, provider):
     for timeout, model in [("0.125", "first-model"), ("2.5", "second-model")]:
         monkeypatch.setenv("LLM_TIMEOUT", timeout)
-        monkeypatch.setenv("OPENAI_MODEL", model)
+        monkeypatch.setenv("INVESTADVISOR_MODEL", model)
         asyncio.run(llm_client.call_llm("System", {}))
     assert [options["timeout"] for options in provider["client_options"]] == [0.125, 2.5]
     assert [json.loads(request.content)["model"] for request in provider["requests"]] == [
@@ -223,9 +226,9 @@ def test_provider_failures_are_sanitized_and_never_retried(provider, status):
 
 
 @pytest.mark.parametrize("exception,error", [
-    (httpx.ReadTimeout, "timed out"),
-    (httpx.ConnectTimeout, "timed out"),
-    (httpx.ConnectError, "Could not connect"),
+    (httpx2.ReadTimeout, "timed out"),
+    (httpx2.ConnectTimeout, "timed out"),
+    (httpx2.ConnectError, "Could not connect"),
 ])
 def test_timeout_and_connection_errors_are_sanitized_and_not_retried(provider, exception, error):
     provider["error"] = exception
@@ -237,20 +240,28 @@ def test_timeout_and_connection_errors_are_sanitized_and_not_retried(provider, e
 
 @pytest.mark.parametrize("content", [None, "", "  \n\t"])
 def test_empty_provider_text(provider, content):
-    provider["body"]["choices"][0]["message"]["content"] = content
+    provider["body"]["content"][0]["text"] = content
     with pytest.raises(llm_client.LLMError, match="empty text response"):
         asyncio.run(llm_client.call_llm("System", {}))
 
 
-def test_empty_provider_choices(provider):
-    provider["body"]["choices"] = []
+def test_empty_provider_content(provider):
+    provider["body"]["content"] = []
     with pytest.raises(llm_client.LLMError, match="empty text response"):
         asyncio.run(llm_client.call_llm("System", {}))
+
+
+def test_provider_text_blocks_are_joined(provider):
+    provider["body"]["content"] = [
+        {"type": "text", "text": "First "},
+        {"type": "text", "text": "second"},
+    ]
+    assert asyncio.run(llm_client.call_llm("System", {})) == "First second"
 
 
 def test_json_model_response_remains_text(provider):
     text = '  {"location": "Пряшів"}\n'
-    provider["body"]["choices"][0]["message"]["content"] = text
+    provider["body"]["content"][0]["text"] = text
     result = asyncio.run(llm_client.call_llm("Return JSON", {}))
     assert isinstance(result, str)
     assert result == text
@@ -270,16 +281,16 @@ def test_wrapper_accepts_shared_prompt_and_prepared_context(provider):
         "judge_feedback": None,
     }
     sample = next(result for result in report["results"] if result["role"] == "demand")
-    provider["body"]["choices"][0]["message"]["content"] = json.dumps(sample, ensure_ascii=False)
+    provider["body"]["content"][0]["text"] = json.dumps(sample, ensure_ascii=False)
 
     text = asyncio.run(llm_client.call_llm(ANALYST_PROMPTS["demand"], payload))
     result = AnalystResult.model_validate(llm_client.parse_llm_json(text))
     validate_source_ids(result, PreparedContext.model_validate(payload["context"]))
 
     request = json.loads(provider["requests"][0].content)
-    assert set(request) == {"model", "messages"}
-    assert request["messages"][0] == {"role": "system", "content": ANALYST_PROMPTS["demand"]}
-    assert json.loads(request["messages"][1]["content"]) == payload
+    assert set(request) == {"model", "system", "messages", "max_tokens"}
+    assert request["system"] == ANALYST_PROMPTS["demand"]
+    assert json.loads(request["messages"][0]["content"]) == payload
     assert result.role == "demand"
     assert len(provider["requests"]) == 1
 

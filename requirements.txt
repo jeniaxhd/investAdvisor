@@ -1,5 +1,5 @@
 -r requirements-contracts.txt
 fastapi>=0.115,<1
 uvicorn>=0.34,<1
-openai>=2.29,<3
 python-dotenv>=1,<2
+anthropic>=2.8,<3
