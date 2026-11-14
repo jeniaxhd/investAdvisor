@@ -1,6 +1,7 @@
 import asyncio
 import importlib
 import json
+from pathlib import Path
 import traceback
 
 import httpx
@@ -131,20 +132,20 @@ def test_fake_is_deterministic_without_key_model_or_provider_access(monkeypatch,
 ])
 def test_invalid_configuration_before_request(monkeypatch, provider, name, value, error):
     monkeypatch.setenv(name, value)
-    with pytest.raises(llm_client.LLMError, match=error):
+    with pytest.raises(llm_client.LLMConfigurationError, match=error):
         asyncio.run(llm_client.call_llm("System", "Context"))
     assert provider["client_options"] == []
     assert provider["requests"] == []
 
 
 def test_missing_credentials_are_readable():
-    with pytest.raises(llm_client.LLMError, match="Set OPENAI_API_KEY"):
+    with pytest.raises(llm_client.LLMConfigurationError, match="Set OPENAI_API_KEY"):
         asyncio.run(llm_client.call_llm("System", {}))
 
 
 def test_missing_model_is_readable(monkeypatch):
     monkeypatch.setenv("OPENAI_API_KEY", "unused-test-key")
-    with pytest.raises(llm_client.LLMError, match="Set OPENAI_MODEL"):
+    with pytest.raises(llm_client.LLMConfigurationError, match="Set OPENAI_MODEL"):
         asyncio.run(llm_client.call_llm("System", {}))
 
 
@@ -254,6 +255,33 @@ def test_json_model_response_remains_text(provider):
     assert isinstance(result, str)
     assert result == text
     assert llm_client.parse_llm_json(result) == {"location": "Пряшів"}
+
+
+def test_wrapper_accepts_shared_prompt_and_prepared_context(provider):
+    from shared.contracts import AnalystResult, PreparedContext, validate_source_ids
+    from shared.prompts import ANALYST_PROMPTS
+
+    example = Path(__file__).resolve().parents[1] / "examples" / "report.json"
+    report = json.loads(example.read_text(encoding="utf-8"))
+    payload = {
+        "proposal": report["proposal"],
+        "context": report["context"],
+        "budget_figures": report["budget_figures"],
+        "judge_feedback": None,
+    }
+    sample = next(result for result in report["results"] if result["role"] == "demand")
+    provider["body"]["choices"][0]["message"]["content"] = json.dumps(sample, ensure_ascii=False)
+
+    text = asyncio.run(llm_client.call_llm(ANALYST_PROMPTS["demand"], payload))
+    result = AnalystResult.model_validate(llm_client.parse_llm_json(text))
+    validate_source_ids(result, PreparedContext.model_validate(payload["context"]))
+
+    request = json.loads(provider["requests"][0].content)
+    assert set(request) == {"model", "messages"}
+    assert request["messages"][0] == {"role": "system", "content": ANALYST_PROMPTS["demand"]}
+    assert json.loads(request["messages"][1]["content"]) == payload
+    assert result.role == "demand"
+    assert len(provider["requests"]) == 1
 
 
 @pytest.mark.parametrize("text,expected", [

@@ -100,7 +100,9 @@ Issue #13 owns API/workflow integration.
 
 Use **Python 3.11+**. Runtime dependencies are FastAPI, Uvicorn, the OpenAI Python
 SDK and python-dotenv (`requirements.txt`); tests add pytest and httpx
-(`requirements-dev.txt`). No provider configuration existed when #2 started, so
+(`requirements-dev.txt`). The runtime requirements also include the existing
+`requirements-contracts.txt` so shared contracts keep their Pydantic v2 constraint.
+No provider configuration existed when #2 started, so
 **OpenAI is the temporary default and the only supported provider**. Set one model
 available to your account; there is no hard-coded model or provider fallback.
 
@@ -183,7 +185,10 @@ there are no automatic retries, tools, function definitions, search or agent
 features. Configuration errors, provider HTTP/connectivity errors, timeouts and
 empty replies raise readable `LLMError` messages without including credentials or
 provider error bodies. JSON parsing errors raise `ValueError`. Retry manually if
-appropriate. See the [official SDK timeout/retry documentation](https://github.com/openai/openai-python#retries).
+appropriate. Configuration failures use the `LLMConfigurationError` subclass of
+`LLMError`; callers must correct configuration rather than retry those failures.
+The bounded technical retries described in the shared contracts belong to #13;
+the wrapper itself never retries. See the [official SDK timeout/retry documentation](https://github.com/openai/openai-python#retries).
 
 Run the tests from the repository root:
 
@@ -194,7 +199,9 @@ Run the tests from the repository root:
 On macOS/Linux use `.venv/bin/python -m pytest -q`. Tests exercise startup/health,
 fake mode, configuration and JSON parsing, plus the real SDK against a mocked
 HTTP transport to verify messages, Unicode serialization, timeouts, disabled
-retries and absence of tool/function parameters. Real network connections are
-blocked during tests; no paid API requests are made.
+retries and absence of tool/function parameters. An integration check passes a
+shared analyst prompt and the synthetic context fixture through this same wrapper,
+then validates the mocked JSON response against the shared contract. Real HTTP
+transports are blocked during backend tests; no paid API requests are made.
 
 Current editable diagram: [parallel-workflow.drawio](docs/diagrams/parallel-workflow.drawio). The originally supplied [final_not_really.drawio](docs/diagrams/final_not_really.drawio) is historical and contains features removed from this demo.

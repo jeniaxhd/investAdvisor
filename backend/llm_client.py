@@ -17,6 +17,10 @@ class LLMError(RuntimeError):
     """Readable configuration/provider failure, without credentials or response bodies."""
 
 
+class LLMConfigurationError(LLMError):
+    """Configuration must be corrected; callers must not retry this failure."""
+
+
 async def call_llm(system_prompt: str, payload: str | dict) -> str:
     """Return text from ordinary messages, or deterministic synthetic JSON in fake mode.
 
@@ -24,18 +28,18 @@ async def call_llm(system_prompt: str, payload: str | dict) -> str:
     are sent to the provider. Call parse_llm_json separately when an object is needed.
     """
     if os.getenv("LLM_PROVIDER", "openai").strip().lower() != "openai":
-        raise LLMError("LLM_PROVIDER must be 'openai'.")
+        raise LLMConfigurationError("LLM_PROVIDER must be 'openai'.")
 
     fake = os.getenv("LLM_FAKE", "0").strip()
     if fake not in {"0", "1"}:
-        raise LLMError("LLM_FAKE must be 0 or 1.")
+        raise LLMConfigurationError("LLM_FAKE must be 0 or 1.")
 
     try:
         timeout = float(os.getenv("LLM_TIMEOUT", "30"))
     except ValueError:
-        raise LLMError("LLM_TIMEOUT must be a finite positive number of seconds.") from None
+        raise LLMConfigurationError("LLM_TIMEOUT must be a finite positive number of seconds.") from None
     if not math.isfinite(timeout) or timeout <= 0:
-        raise LLMError("LLM_TIMEOUT must be a finite positive number of seconds.")
+        raise LLMConfigurationError("LLM_TIMEOUT must be a finite positive number of seconds.")
 
     if not isinstance(system_prompt, str):
         raise LLMError("system_prompt must be a string.")
@@ -52,15 +56,15 @@ async def call_llm(system_prompt: str, payload: str | dict) -> str:
     if fake == "1":
         return json.dumps({
             "synthetic": True,
-            "message": "Synthetic development response; no model was called.",
+            "message": "Syntetická vývojová odpoveď; model nebol volaný.",
         })
 
     api_key = os.getenv("OPENAI_API_KEY", "").strip()
     if not api_key or api_key == "your_api_key_here":
-        raise LLMError("Set OPENAI_API_KEY on the backend, or use LLM_FAKE=1 locally.")
+        raise LLMConfigurationError("Set OPENAI_API_KEY on the backend, or use LLM_FAKE=1 locally.")
     model = os.getenv("OPENAI_MODEL", "").strip()
     if not model or model == "your_model_here":
-        raise LLMError("Set OPENAI_MODEL to an available model, or use LLM_FAKE=1 locally.")
+        raise LLMConfigurationError("Set OPENAI_MODEL to an available model, or use LLM_FAKE=1 locally.")
 
     try:
         async with AsyncOpenAI(api_key=api_key, timeout=timeout, max_retries=0) as client:
