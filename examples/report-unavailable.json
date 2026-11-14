@@ -1,0 +1,198 @@
+{
+  "proposal": {
+    "description": "Ilustračný návrh malého parkoviska pri nástupe na turistickú trasu.",
+    "location": "Modelová lokalita v regióne Poloniny; nejde o konkrétnu parcelu.",
+    "estimated_cost": 120000,
+    "available_budget": 90000,
+    "currency": "EUR",
+    "goals": [
+      "Usporiadať parkovanie návštevníkov bez zásahu do citlivých území."
+    ]
+  },
+  "context": {
+    "region_summary": {
+      "text": "Syntetický scenár pre ukážku investičného posúdenia v regióne Poloniny.",
+      "kind": "synthetic",
+      "source_ids": [
+        "demo-scenario"
+      ]
+    },
+    "demand_notes": [],
+    "location_environment_notes": [
+      {
+        "text": "Scenár predpokladá prístup z existujúcej cesty; vlastníctvo, povolenia a environmentálne podmienky nie sú overené.",
+        "kind": "assumed",
+        "source_ids": [
+          "demo-scenario"
+        ]
+      }
+    ],
+    "cost_notes": [
+      {
+        "text": "Investičné náklady vychádzajú z aktuálneho modelového vstupu návrhu. Prevádzkové náklady nie sú k dispozícii.",
+        "kind": "synthetic",
+        "source_ids": [
+          "demo-scenario"
+        ]
+      }
+    ],
+    "funding_notes": [
+      {
+        "text": "Dostupný rozpočet vychádza z aktuálneho modelového vstupu návrhu. Žiadny ďalší grant nie je prisľúbený.",
+        "kind": "synthetic",
+        "source_ids": [
+          "demo-scenario"
+        ]
+      }
+    ],
+    "similar_projects": [
+      {
+        "text": "Vymyslený porovnávací príklad parkoviska; výsledky návštevnosti nie sú známe.",
+        "kind": "synthetic",
+        "source_ids": [
+          "demo-scenario"
+        ],
+        "title": "Fiktívny projekt A — parkovisko",
+        "location": "Modelová obec A",
+        "amount": 100000,
+        "amount_type": "total_cost",
+        "currency": "EUR"
+      },
+      {
+        "text": "Vymyslený príklad informačného bodu; uvedená suma predstavuje iba grant, nie celkové náklady.",
+        "kind": "synthetic",
+        "source_ids": [
+          "demo-scenario"
+        ],
+        "title": "Fiktívny projekt B — informačný bod",
+        "location": "Modelová obec B",
+        "amount": 40000,
+        "amount_type": "grant",
+        "currency": "EUR"
+      },
+      {
+        "text": "Vymyslený príklad úpravy nástupu na trasu bez známej sumy alebo výsledkov.",
+        "kind": "synthetic",
+        "source_ids": [
+          "demo-scenario"
+        ],
+        "title": "Fiktívny projekt C — nástup na trasu",
+        "location": "Modelová obec C",
+        "amount": null,
+        "amount_type": "unknown",
+        "currency": null
+      }
+    ],
+    "sources": [
+      {
+        "id": "demo-scenario",
+        "title": "Syntetické vstupy pripravené výlučne pre demo; nejde o externý zdroj.",
+        "url": null
+      }
+    ]
+  },
+  "results": [
+    {
+      "role": "demand",
+      "availability": "unavailable",
+      "error": "Analýza dopytu zlyhala aj po jednej technickej opakovanej požiadavke.",
+      "summary": "Analýza dopytu nie je dostupná.",
+      "verdict": "unknown",
+      "key_points": [],
+      "assumptions": [],
+      "missing_data": [],
+      "source_ids": []
+    },
+    {
+      "role": "location",
+      "availability": "ok",
+      "error": null,
+      "summary": "Modelová dostupnosť je predpoklad. Vhodnosť konkrétnej lokality zatiaľ nie je preukázaná.",
+      "verdict": "unknown",
+      "key_points": [
+        "Scenár predpokladá existujúcu prístupovú cestu."
+      ],
+      "assumptions": [
+        "Použité sumy a porovnávacie projekty sú syntetické vstupy dema."
+      ],
+      "missing_data": [
+        "Konkrétna parcela, vlastníctvo a povoľovacie podmienky."
+      ],
+      "source_ids": [
+        "demo-scenario"
+      ]
+    },
+    {
+      "role": "economics",
+      "availability": "ok",
+      "error": null,
+      "summary": "Ekonomická životaschopnosť zostáva neznáma.",
+      "verdict": "unknown",
+      "key_points": [
+        "Modelová investícia predstavuje 120 000 EUR.",
+        "Porovnávací grant 40 000 EUR nie je celkovou cenou projektu."
+      ],
+      "assumptions": [
+        "Použité sumy a porovnávacie projekty sú syntetické vstupy dema."
+      ],
+      "missing_data": [
+        "Prevádzkové náklady a podklady pre ekonomické prínosy."
+      ],
+      "source_ids": [
+        "demo-scenario"
+      ]
+    },
+    {
+      "role": "budget",
+      "availability": "ok",
+      "error": null,
+      "summary": "Modelový projekt presahuje dostupný rozpočet o 30 000 EUR.",
+      "verdict": "negative",
+      "key_points": [
+        "Dodané náklady: 120 000 EUR; rozpočet: 90 000 EUR.",
+        "Rozdiel dodaný backendom: 30 000 EUR."
+      ],
+      "assumptions": [
+        "Použité sumy a porovnávacie projekty sú syntetické vstupy dema."
+      ],
+      "missing_data": [
+        "Potvrdené dodatočné financovanie alebo lacnejší návrh."
+      ],
+      "source_ids": [
+        "demo-scenario"
+      ]
+    }
+  ],
+  "judge_review": {
+    "availability": "unavailable",
+    "error": "Posúdenie Judge nie je dostupné: vypršal časový limit.",
+    "status": "INSUFFICIENT_EVIDENCE",
+    "project_outcome": "INSUFFICIENT_EVIDENCE",
+    "issues": [],
+    "summary": "Kontrola Judge sa nedokončila.",
+    "limitations": [
+      "Analýzy neboli skontrolované."
+    ]
+  },
+  "recommendation": {
+    "outcome": "INSUFFICIENT_EVIDENCE",
+    "rationale": [
+      "Judge nie je dostupný a výsledok dopytu tiež chýba."
+    ],
+    "changes_or_next_steps": [
+      "Skúsiť nové posúdenie po obnovení služby."
+    ],
+    "limitations": [
+      "Nejde o úspešne dokončenú kontrolu.",
+      "Syntetická uložená ukážka zlyhania."
+    ]
+  },
+  "budget_figures": {
+    "estimated_cost": 120000,
+    "available_budget": 90000,
+    "budget_gap": 30000,
+    "currency": "EUR"
+  },
+  "mode": "saved_demo",
+  "analysis_rounds": 1
+}

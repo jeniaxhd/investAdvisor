@@ -6,4 +6,6 @@
 Результат — JSON: topic, parameters.{ключ: {value, quote}}, missing_fields,
 clarifying_questions, ready_for_analysis. Формат і приклад — `investadvisor/schema.py`,
 промпт для Claude — `investadvisor/prompt.py`.
+Кожне заповнене поле повинно мати непорожню текстову цитату, яка дослівно
+присутня в початковому запиті. Відповідь із вигаданою цитатою відхиляється.
 Тести (без ключа): `python -m unittest discover tests`

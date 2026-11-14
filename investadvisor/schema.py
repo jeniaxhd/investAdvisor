@@ -46,7 +46,7 @@ def _num_ok(v):
     return v is None or (isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0)
 
 
-def validate(data: object) -> dict:
+def validate(data: object, original_request: str) -> dict:
     if not isinstance(data, dict):
         raise ParseError("answer is not a JSON object")
     for key in ("topic", "topic_supported", "parameters", "missing_fields", "clarifying_questions"):
@@ -71,8 +71,12 @@ def validate(data: object) -> dict:
             raise ParseError(f"parameters.{name}.value must be a positive number or null")
         if kind == "string" and v is not None and not isinstance(v, str):
             raise ParseError(f"parameters.{name}.value must be string or null")
-        if v is not None and not p.get("quote"):
-            raise ParseError(f"parameters.{name} has a value without a quote from the prompt")
+        if v is not None:
+            quote = p.get("quote")
+            if not isinstance(quote, str) or not quote.strip():
+                raise ParseError(f"parameters.{name} needs a nonempty string quote from the prompt")
+            if quote not in original_request:
+                raise ParseError(f"parameters.{name}.quote is not present in the original request")
     extra = set(params) - set(PARAMETERS)
     if extra:
         raise ParseError(f"unknown parameters: {sorted(extra)}")

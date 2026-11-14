@@ -24,8 +24,14 @@ class FakeClient:
         return S()
 
 
-def run(data):
-    return parse_request("будь-який запит", client=FakeClient(json.dumps(data, ensure_ascii=False)))
+EXAMPLE_REQUEST = (
+    "Хочу паркінг на 40 машин біля Нової Седлиці, "
+    "маю 120 000 євро, коштуватиме 180 тисяч"
+)
+
+
+def run(data, prompt=EXAMPLE_REQUEST):
+    return parse_request(prompt, client=FakeClient(json.dumps(data, ensure_ascii=False)))
 
 
 class T(unittest.TestCase):
@@ -58,6 +64,29 @@ class T(unittest.TestCase):
         d = copy.deepcopy(EXAMPLE); d["parameters"]["budget_eur"]["quote"] = None
         with self.assertRaises(ParseError): run(d)
 
+    def test_example_amounts_rejected_when_request_has_unknown_budget(self):
+        with self.assertRaises(ParseError):
+            run(EXAMPLE, "Chcem parkovisko. Rozpočet ani náklady nepoznám.")
+
+    def test_fabricated_budget_quote_rejected(self):
+        d = copy.deepcopy(EXAMPLE)
+        d["parameters"]["budget_eur"]["quote"] = "маю 999 000 євро"
+        with self.assertRaises(ParseError):
+            run(d)
+
+    def test_populated_parameter_requires_nonempty_string_quote(self):
+        for quote in (120000, True, ["маю 120 000 євро"], {"text": "маю 120 000 євро"}, "", " "):
+            d = copy.deepcopy(EXAMPLE)
+            d["parameters"]["budget_eur"]["quote"] = quote
+            with self.subTest(quote=quote), self.assertRaises(ParseError):
+                run(d)
+
+    def test_optional_parameter_quote_must_also_come_from_request(self):
+        d = copy.deepcopy(EXAMPLE)
+        d["parameters"]["funding_source"] = {"value": "EU grant", "quote": "grant EÚ"}
+        with self.assertRaises(ParseError):
+            run(d)
+
     def test_negative_money_rejected(self):
         d = copy.deepcopy(EXAMPLE); d["parameters"]["total_cost_eur"]["value"] = -5
         with self.assertRaises(ParseError): run(d)
@@ -67,14 +96,16 @@ class T(unittest.TestCase):
             parse_request("x", client=FakeClient("Sorry, here is text"))
 
     def test_fenced_json_accepted(self):
-        r = parse_request("x", client=FakeClient("```json\n" + json.dumps(EXAMPLE) + "\n```"))
+        r = parse_request(EXAMPLE_REQUEST, client=FakeClient("```json\n" + json.dumps(EXAMPLE) + "\n```"))
         self.assertEqual(r["topic"], "parking")
 
     def test_prompt_sent_as_user_message(self):
         c = FakeClient(json.dumps(EXAMPLE))
-        parse_request("хочу вежу", client=c)
-        self.assertEqual(c.kw["messages"][0]["content"], "хочу вежу")
+        parse_request(EXAMPLE_REQUEST, client=c)
+        self.assertEqual(c.kw["messages"][0]["content"], EXAMPLE_REQUEST)
         self.assertIn("lookout_tower", c.kw["system"])
+        self.assertNotIn("tools", c.kw)
+        self.assertNotIn("functions", c.kw)
 
 
 if __name__ == "__main__":

@@ -48,7 +48,7 @@ def call_claude(prompt: str, client=None, model: str | None = None) -> str:
 def parse_request(prompt: str, client=None, model: str | None = None) -> dict:
     if not prompt or not prompt.strip():
         raise ValueError("prompt is empty")
-    return validate(_extract_json(call_claude(prompt, client, model)))
+    return validate(_extract_json(call_claude(prompt, client, model)), original_request=prompt)
 
 
 def main(argv=None):
