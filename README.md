@@ -73,7 +73,12 @@ Merged/archived: #4 -> #20, #5 -> #2, #7/#9/#10 -> #6, #12 -> #11, #14 -> #13, #
 
 ## Tiny shared output
 
-Implemented contracts, prompts and JSON fixtures: [docs/contracts.md](docs/contracts.md). This handoff does not implement provider calls or the runner. Generated user-facing text is Slovak.
+Implemented contracts, prompts and JSON fixtures: [docs/contracts.md](docs/contracts.md).
+The four single-attempt async analyst functions from #6 are in
+`investadvisor/analysts.py`; see [docs/analysts.md](docs/analysts.md) for the Claude
+client and runner handoff. They require #2's async `call_llm` wrapper; the provider
+client and retry/assessment runner remain separate work. Generated user-facing
+text is Slovak. Fake analyst responses are used only by offline tests.
 
 Proposal: description, location, estimated_cost, available_budget, currency, optional goals.
 
@@ -107,3 +112,4 @@ The Slovak UI opens in **Uložené demo** mode with four fixed synthetic example
 Backend install/run commands and provider configuration belong in #2/#13/#16 once that application exists.
 
 Current editable diagram: [parallel-workflow.drawio](docs/diagrams/parallel-workflow.drawio). The originally supplied [final_not_really.drawio](docs/diagrams/final_not_really.drawio) is historical and contains features removed from this demo.
+
