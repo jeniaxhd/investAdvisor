@@ -143,7 +143,7 @@ No runnable setup commands or locked library versions exist in this documentatio
 
 ## Implementation map
 
-All linked implementation issues were open when this context was prepared. #2, #3 and all thirteen component tasks #4–#15/#20 can start now. Work uses small local fixtures/adapters while #3 formalizes shared schemas; #16 verifies every real component and final schema. Native blocker removal is complete for ten components; old #3 links on #4/#5/#9 still need metadata synchronization following interrupted browser access. These are not restrictions on starting independent work.
+All linked implementation issues were open when this context was prepared. Begin with the four START tasks #2/#3/#20/#8, one per developer. Follow-up tasks use the delivery queue below and small fixtures where useful. The native graph permits independent work, while #16 verifies final shared schemas and real integration.
 
 | Area | Issues |
 |---|---|
@@ -158,24 +158,25 @@ All linked implementation issues were open when this context was prepared. #2, #
 | Comparable-project retrieval | [#20](https://github.com/jeniaxhd/investAdvisor/issues/20) |
 | Stretch / post-MVP | [#17](https://github.com/jeniaxhd/investAdvisor/issues/17), [#18](https://github.com/jeniaxhd/investAdvisor/issues/18), [#19](https://github.com/jeniaxhd/investAdvisor/issues/19) |
 
-### Parallel development and accountable owners
+## Four starting tasks and follow-up queues
 
-Start #2, #3 and all thirteen component tasks #4–#15/#20 together. Agree small field/function/API examples while work proceeds; use a minimal local JSON fixture or stub adapter if the producer/shared model is not ready. #3 publishes examples incrementally and owns final shared types. Component acceptance uses the agreed interface plus meaningful fixtures; #16 verifies final schema compatibility and real producer wiring.
+Begin with **four unblocked START issues, one per developer: #2, #3, #20 and #8**. They are independently implementable: backend setup; shared model/examples; retrieval on a small canonical project fixture; and screening on geometry/document fixtures. #20 does not wait for #4's importer, and #8 does not wait for the Geospatial LLM. Their real connections are verified in #16.
 
-| Owner | MVP tasks | Start together / handoff |
-|---|---|---|
-| @strongsasha | #2 backend, #4 data, #6 Demand, #10 Budget | Start data, Demand and Budget on small fixtures alongside backend setup |
-| @bodikqq | #3 contracts, #5 web tools, #12 Judge/checks, #13 workflow | Publish minimal examples incrementally; tools, reviewer and fake-agent workflow start alongside contracts |
-| @jeniaxhd | #20 retrieval, #7 Geospatial, #9 Economics | Start retrieval on a canonical fixture; GIS and Economics use shared fixtures |
-| @hullss | #8 environmental/legal tools, #11 reconciliation/report, #14 API, #15 UI, #16 integration | Separate module/fixtures first; API and UI use agreed request/event/report examples |
+| Wave | @strongsasha | @bodikqq | @jeniaxhd | @hullss |
+|---|---|---|---|---|
+| **1 — START now** | **#2 Backend** | **#3 Contracts** | **#20 Comparable retrieval** | **#8 Environmental/legal tools** |
+| 2 | #4 Regional data | #5 Shared web tools | #7 Geospatial | #14 API |
+| 3 | #6 Demand | #13 Workflow | #9 Economics | #15 UI |
+| 4 | #10 Budget | #12 Judge/checks | Help integrate GIS/retrieval/economics | #11 Recommendation/reconciliation |
+| 5 | Support integration | Support integration | Support integration | #16 End-to-end integration |
 
-One person works through their own queue; these are parallel team tracks, not a requirement for one person to implement several tasks simultaneously. Existing assignees are retained. @hullss and @jeniaxhd agree the #8/#7 tool boundary; @hullss consumes #9/#10 calculator contracts in #11. @bodikqq owns shared schemas/workflow; contributors avoid editing those files concurrently.
+Waves are a practical work queue, not a requirement to wait for every person in a wave. When you finish your current task and the next task's interface is usable, take the next item in your column. Keep at most one main active task per person. Share small callable/JSON examples early; later components can use fixtures while another producer finishes.
 
-#16 is the final integration gate for #2–#15 and #20. It wires real producers, verifies startup retrieval and four-way execution, reconciled financial consistency, targeted revisions, API/UI and one complete demo. Component tests may use fixtures; the integrated live path cannot substitute fake results for real outputs.
+The four START tags identify the initial queue. Other issues stay in the follow-up backlog even if GitHub's native dependency graph permits earlier fixture work. Existing technical dependencies and the final #16 integration gate still apply.
 
-Progress shows validation/retrieval, four analyses, reconciliation, review/revisions and completion. Initial economic/budget estimates are labeled; final figures come from reconciled calculations. No fabricated percentage is needed.
+#17 Monte Carlo, #18 forecasting and #19 portfolio optimization stay outside the MVP queue.
 
-Post-MVP: @jeniaxhd owns #17 Monte Carlo and #19 portfolio optimization; @strongsasha owns #18 demand forecasting. These do not block #16.
+Progress shows validation/retrieval, four analyses, reconciliation and review. Branch estimates remain labeled; final report numbers come from the reconciled ledger. The runtime workflow diagram is unchanged.
 
 ## Source notes
 
