@@ -1,0 +1,2 @@
+-r requirements-contracts.txt
+anthropic>=0.40
