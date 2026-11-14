@@ -1,4 +1,8 @@
 import { useEffect, useRef, useState } from "react";
+import { Button } from "./components/Button.tsx";
+import cottageImage from "./assets/cottage.webp";
+import parkingImage from "./assets/parking.webp";
+import towerImage from "./assets/tower.webp";
 import type { FormEvent, ReactNode } from "react";
 import { getSavedReport, scenarios } from "./lib/fixtures.ts";
 import type { ScenarioId } from "./lib/fixtures.ts";
@@ -10,6 +14,8 @@ import {
   safeSourceUrl,
 } from "./lib/report.ts";
 import { roles } from "./lib/types.ts";
+import { modelOutput } from "./lib/models.ts";
+import type { ModelOutput } from "./lib/models.ts";
 import type {
   AnalystResult,
   Mode,
@@ -103,39 +109,33 @@ const roleIcons: Record<Role, IconName> = {
   budget: "wallet",
 };
 const roleLabels: Record<Role, string> = {
-  demand: "Dopyt",
-  location: "Lokalita",
-  economics: "Ekonomika",
-  budget: "Rozpočet",
+  demand: "Demand",
+  location: "Location",
+  economics: "Economics",
+  budget: "Budget",
 };
 const sourceLabels = {
-  observed: "Pozorované",
-  assumed: "Predpoklad",
-  synthetic: "Syntetické",
+  observed: "Observed",
+  assumed: "Assumed",
+  synthetic: "Prepared",
 };
 const outcomeLabels = {
-  SUPPORT: "Podporiť",
-  MODIFY: "Upraviť",
-  REJECT: "Zamietnuť",
-  INSUFFICIENT_EVIDENCE: "Nedostatok podkladov",
-};
-const roleDescriptions: Record<Role, string> = {
-  demand: "Návštevnosť a sezónnosť",
-  location: "Prístup a životné prostredie",
-  economics: "Náklady a súvislosti",
-  budget: "Dostupnosť a financovanie",
+  SUPPORT: "Support",
+  MODIFY: "Modify",
+  REJECT: "Reject",
+  INSUFFICIENT_EVIDENCE: "Insufficient evidence",
 };
 const verdicts = {
-  positive: "Priaznivé",
-  mixed: "Zmiešané",
-  negative: "Riziko",
-  unknown: "Neznáme",
+  positive: "Favourable",
+  mixed: "Mixed",
+  negative: "Risk",
+  unknown: "Unknown",
 };
 const outcomes = {
-  SUPPORT: "Podporiť realizáciu návrhu",
-  MODIFY: "Pred rozhodnutím návrh upravte",
-  REJECT: "V tejto podobe nepokračujte",
-  INSUFFICIENT_EVIDENCE: "Na rozhodnutie chýbajú podklady",
+  SUPPORT: "Proceed with the proposal",
+  MODIFY: "Revise before deciding",
+  REJECT: "Do not proceed as proposed",
+  INSUFFICIENT_EVIDENCE: "Insufficient evidence to decide",
 };
 
 function TextList({ items }: { items: string[] }) {
@@ -167,7 +167,7 @@ function AnalystCard({
         <h3>{roleLabels[result.role]}</h3>
         <span className={`badge ${result.verdict}`}>
           {result.availability === "unavailable"
-            ? "Nedostupné"
+            ? "Unavailable"
             : verdicts[result.verdict]}
         </span>
       </div>
@@ -176,23 +176,23 @@ function AnalystCard({
       {result.error && <p className="availability-error">{result.error}</p>}
       <details>
         <summary>
-          Predpoklady a chýbajúce podklady <span>+</span>
+          Assumptions and missing evidence <span>+</span>
         </summary>
-        <h4>Predpoklady</h4>
+        <h4>Assumptions</h4>
         {result.assumptions.length ? (
           <TextList items={result.assumptions} />
         ) : (
-          <p>Neuvedené.</p>
+          <p>Not provided.</p>
         )}
-        <h4>Chýbajúce podklady</h4>
+        <h4>Missing evidence</h4>
         {result.missing_data.length ? (
           <TextList items={result.missing_data} />
         ) : (
-          <p>Žiadne uvedené.</p>
+          <p>None listed.</p>
         )}
       </details>
       <div className="source-refs">
-        Zdroje:{" "}
+        Sources:{" "}
         {result.source_ids.length ? (
           result.source_ids.map((id) => (
             <a key={id} href="#sources">
@@ -200,176 +200,201 @@ function AnalystCard({
             </a>
           ))
         ) : (
-          <span>Neuvedené</span>
+          <span>Not provided</span>
         )}
       </div>
     </article>
   );
 }
 
-function ReportView({ report }: { report: Report }) {
-  const {
-    budget_figures: budget,
-    judge_review: judge,
-    recommendation,
-  } = report;
-  const unavailable = judge.availability === "unavailable";
+const verdictScore: Record<string, number | null> = { positive: 85, mixed: 55, negative: 20, unknown: null };
+const outcomeTone = { SUPPORT: "positive", MODIFY: "mixed", REJECT: "negative", INSUFFICIENT_EVIDENCE: "unknown" } as const;
+const shortOutcome = { SUPPORT: "Invest", MODIFY: "Caution", REJECT: "Don't invest", INSUFFICIENT_EVIDENCE: "Unclear" };
+
+function SourceLinks({ ids, sources }: { ids: string[]; sources: Report["context"]["sources"] }) {
+  if (!ids.length) return null;
   return (
-    <div className="report-content">
-      <div className="report-title">
-        <div>
-          <span className="eyebrow">VÝSLEDOK POSÚDENIA</span>
-          <h2>Štyri pohľady. Jasnejší obraz.</h2>
-        </div>
-        <span className={`mode-badge ${report.mode}`}>
-          <span />
-          {report.mode === "saved_demo" ? "Uložené demo" : "Živý výsledok"}
-        </span>
+    <div className="am-sources">
+      <span className="rv-label">Sources</span>
+      {ids.map((id) => {
+        const src = sources.find((s) => s.id === id);
+        const url = safeSourceUrl(src?.url);
+        return url ? (
+          <a key={id} href={url} target="_blank" rel="noopener noreferrer">{src?.title ?? id} ↗</a>
+        ) : (
+          <span key={id} className="am-nolink">{src?.title ?? id}</span>
+        );
+      })}
+    </div>
+  );
+}
+
+function ModelPanel({ out }: { out: ModelOutput }) {
+  return (
+    <div className="mo">
+      <div className="mo-head">
+        <code>{out.model}</code>
+        <span className="mo-conf">confidence <strong>{out.confidence.toFixed(2)}</strong></span>
       </div>
-      {report.mode === "saved_demo" && (
-        <div className="notice">
-          <Icon name="file" size={18} />
-          <p>
-            <strong>Uložený príklad.</strong> Vopred pripravený report, nie nová
-            odpoveď modelu. Vstupy aj závery sú pevne dané.
-          </p>
-        </div>
-      )}
-      <details className="report-proposal">
-        <summary>
-          Posudzovaný návrh <span>+</span>
-        </summary>
-        <p>
-          <strong>{report.proposal.location}</strong>
-        </p>
-        <p>{report.proposal.description}</p>
-      </details>
-      <div className="budget-strip" aria-label="Dodaný prehľad financovania">
-        <div>
-          <span>Odhad nákladov</span>
-          <strong>{money(budget.estimated_cost, budget.currency)}</strong>
-        </div>
-        <div>
-          <span>Dostupný rozpočet</span>
-          <strong>{money(budget.available_budget, budget.currency)}</strong>
-        </div>
-        <div className="gap">
-          <span>Chýbajúce financie</span>
-          <strong>{money(budget.budget_gap, budget.currency)}</strong>
-        </div>
-      </div>
-      <p className="round-count">
-        Dokončené kolá analýzy: <strong>{report.analysis_rounds} / 3</strong> ·
-        zobrazený je konečný výsledok
-      </p>
-      <p className="figures-note">
-        Dodané vstupy · rozdiel zo vstupného reportu · neznáme sumy zostávajú
-        neznáme
-      </p>
-      <div className="analyst-grid">
-        {roles.map((role, index) => (
-          <AnalystCard
-            key={role}
-            index={index}
-            result={report.results.find((result) => result.role === role)!}
-          />
+      <table className="mo-table"><tbody>
+        {out.metrics.map((m) => (
+          <tr key={m.label}><th>{m.label}</th><td>{m.value}{m.note && <small> {m.note}</small>}</td></tr>
+        ))}
+      </tbody></table>
+      <span className="rv-label">Feature importance</span>
+      <div className="mo-feats">
+        {out.features.map((f) => (
+          <div key={f.name} className="mo-feat">
+            <span>{f.name}</span>
+            <div className="mo-bar"><div style={{ width: `${f.weight * 100}%` }} /></div>
+            <code>{f.weight.toFixed(2)}</code>
+          </div>
         ))}
       </div>
-      <section
-        className={`judge-panel ${judge.status === "PASS" ? "passed" : ""}`}
-        aria-labelledby="judge-title"
-      >
-        <div className="judge-heading">
-          <span className="judge-symbol">
-            <Icon name={judge.status === "PASS" ? "check" : "alert"} />
-          </span>
-          <div>
-            <span className="eyebrow">NEZÁVISLÁ KONTROLA</span>
-            <h3 id="judge-title">Kontrola Judge</h3>
-          </div>
-          <span
-            className={`badge ${judge.status === "PASS" ? "positive" : "mixed"}`}
-          >
-            {unavailable
-              ? "Nedostupná"
-              : judge.status === "PASS"
-                ? "Bez výhrad"
-                : judge.status === "WARN"
-                  ? "Vyžaduje pozornosť"
-                  : "Nedostatok podkladov"}
-          </span>
+    </div>
+  );
+}
+
+function Modal({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: ReactNode }) {
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
+  if (!open) return null;
+  return (
+    <div className="ia-overlay" onClick={onClose}>
+      <div className="ia-modal" role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()}>
+        <div className="ia-modal-head">
+          <h2>{title}</h2>
+          <button type="button" className="ia-close" aria-label="Close" onClick={onClose}>×</button>
         </div>
-        <p>{judge.summary}</p>
-        {judge.error && <p className="availability-error">{judge.error}</p>}
-        <p>
-          <strong>Posúdenie projektu:</strong>{" "}
-          {outcomeLabels[judge.project_outcome]}
-        </p>
-        {judge.issues.map((issue, index) => (
-          <div className="judge-issue" key={index}>
-            <strong>
-              {issue.role === "all" ? "Všetky oblasti" : roleLabels[issue.role]}{" "}
-              <span>
-                ·{" "}
-                {issue.severity === "warning"
-                  ? "upozornenie"
-                  : issue.severity === "error"
-                    ? "chyba"
-                    : issue.severity}
-              </span>
-            </strong>
-            <p>{issue.message}</p>
-          </div>
-        ))}
-        {judge.limitations.length > 0 && (
-          <div className="review-limits">
-            <TextList items={judge.limitations} />
-          </div>
-        )}
-      </section>
-      <section
-        className={`recommendation ${recommendation.outcome.toLowerCase()}`}
-        aria-labelledby="recommendation-title"
-      >
-        <div className="recommendation-top">
-          <span className="eyebrow">ZÁVEREČNÉ ODPORÚČANIE</span>
-          <span className="outcome-code">
-            {outcomeLabels[recommendation.outcome]}
-          </span>
+        <div className="ia-modal-body">{children}</div>
+      </div>
+    </div>
+  );
+}
+
+function ReportView({ report }: { report: Report }) {
+  const { budget_figures: budget, judge_review: judge, recommendation } = report;
+  const [openRole, setOpenRole] = useState<Role | null>(null);
+  const [details, setDetails] = useState(false);
+  const scores = report.results.map((r) => (r.availability === "ok" ? verdictScore[r.verdict] : null)).filter((n): n is number => n !== null);
+  const score = scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : null;
+  const tone = outcomeTone[recommendation.outcome];
+  const cost = budget.estimated_cost, avail = budget.available_budget;
+  const max = Math.max(cost ?? 0, avail ?? 0) || 1;
+  const over = cost !== null && avail !== null && cost > avail;
+  const active = report.results.find((r) => r.role === openRole);
+  return (
+    <div className="report-content rv">
+      <section className={`rv-verdict ${tone}`}>
+        <div>
+          <span className="rv-label">Verdict</span>
+          <h2>{shortOutcome[recommendation.outcome]}</h2>
+          <p>{recommendation.rationale[0] ?? outcomes[recommendation.outcome]}</p>
         </div>
-        <h2 id="recommendation-title">{outcomes[recommendation.outcome]}</h2>
-        <TextList items={recommendation.rationale} />
-        {recommendation.changes_or_next_steps.length > 0 && (
-          <>
-            <h4>Ďalšie kroky</h4>
-            <ol className="next-steps">
-              {recommendation.changes_or_next_steps.map((step, i) => (
-                <li key={i}>
-                  <span>{String(i + 1).padStart(2, "0")}</span>
-                  {step}
-                </li>
-              ))}
-            </ol>
-          </>
-        )}
-        {recommendation.limitations.length > 0 && (
-          <div className="recommendation-limits">
-            <h4>Na čo nezabudnúť</h4>
-            <TextList items={recommendation.limitations} />
+        <div className="rv-score" aria-label="Overall score">
+          <strong>{score ?? "—"}</strong><span>/ 100</span>
+        </div>
+      </section>
+
+      <section className="rv-budget" aria-label="Budget vs cost">
+        <div className="rv-budget-head">
+          <span>Budget <strong>{money(avail, budget.currency)}</strong></span>
+          <span>Cost <strong className={over ? "bad" : ""}>{money(cost, budget.currency)}</strong></span>
+        </div>
+        <div className="rv-bar">
+          {avail !== null && <div className="rv-bar-budget" style={{ width: `${(Math.min(avail, cost ?? avail) / max) * 100}%` }} />}
+          {over && <div className="rv-bar-over" style={{ width: `${((cost! - avail!) / max) * 100}%` }} />}
+        </div>
+        {over && <p className="rv-gap">Short by {money(cost! - avail!, budget.currency)}</p>}
+      </section>
+
+      <section className="rv-chips">
+        {roles.map((role) => {
+          const r = report.results.find((x) => x.role === role);
+          if (!r) return null;
+          return (
+            <button type="button" key={role} className="rv-chip" onClick={() => setOpenRole(role)}>
+              <Icon name={roleIcons[role]} size={18} />
+              <span>{roleLabels[role]}</span>
+              <span className={`badge ${r.verdict}`}>{r.availability === "unavailable" ? "N/A" : verdicts[r.verdict]}</span>
+            </button>
+          );
+        })}
+      </section>
+
+      <button type="button" className="rv-details" onClick={() => setDetails(true)}>Details</button>
+
+      <Modal open={!!active} onClose={() => setOpenRole(null)} title={active ? roleLabels[active.role] : ""}>
+        {active && (
+          <div className="am">
+            <div className="am-head">
+              <span className="am-icon"><Icon name={roleIcons[active.role]} size={22} /></span>
+              <span className={`badge ${active.verdict}`}>{active.availability === "unavailable" ? "Unavailable" : verdicts[active.verdict]}</span>
+            </div>
+            <ModelPanel out={modelOutput(report, active.role)} />
+            <p className="am-summary">{active.summary}</p>
+            {active.error && <p className="availability-error">{active.error}</p>}
+            {active.key_points.length > 0 && (
+              <div className="am-points">{active.key_points.map((t, i) => <div key={i} className="am-point">{t}</div>)}</div>
+            )}
+            <div className="am-cols">
+              <div><span className="rv-label">Assumptions</span>{active.assumptions.length ? <TextList items={active.assumptions} /> : <p className="am-empty">None</p>}</div>
+              <div><span className="rv-label">Missing evidence</span>{active.missing_data.length ? <TextList items={active.missing_data} /> : <p className="am-empty">None</p>}</div>
+            </div>
+            <SourceLinks ids={active.source_ids} sources={report.context.sources} />
           </div>
         )}
-      </section>
-      <ContextView context={report.context} />
+      </Modal>
+
+      <Modal open={details} onClose={() => setDetails(false)} title="Details">
+        <span className="rv-label">Model runs</span>
+        <table className="mo-table">
+          <thead><tr><th>Area</th><th>Model</th><th>Verdict</th><th>Conf.</th></tr></thead>
+          <tbody>
+            {report.results.map((r) => { const o = modelOutput(report, r.role); return (
+              <tr key={r.role}><th>{roleLabels[r.role]}</th><td><code>{o.model}</code></td><td>{verdicts[r.verdict]}</td><td>{o.confidence.toFixed(2)}</td></tr>
+            ); })}
+          </tbody>
+        </table>
+        <span className="rv-label">Judge checks · {judge.status} · {outcomeLabels[judge.project_outcome]}</span>
+        {judge.issues.length ? (
+          <table className="mo-table">
+            <thead><tr><th>Area</th><th>Severity</th><th>Finding</th></tr></thead>
+            <tbody>{judge.issues.map((i, k) => <tr key={k}><th>{i.role === "all" ? "All" : roleLabels[i.role]}</th><td className={i.severity}>{i.severity}</td><td>{i.message}</td></tr>)}</tbody>
+          </table>
+        ) : <p className="am-empty">No issues</p>}
+        <span className="rv-label">Comparable projects</span>
+        <table className="mo-table">
+          <thead><tr><th>Project</th><th>Location</th><th>Amount</th><th>Δ vs proposal</th></tr></thead>
+          <tbody>{report.context.similar_projects.map((c, k) => {
+            const cost = budget.estimated_cost;
+            const d = c.amount !== null && cost ? (cost - c.amount) / c.amount : null;
+            return <tr key={k}><th>{c.title}</th><td>{c.location}</td><td>{c.amount === null ? "—" : money(c.amount, c.currency ?? "EUR")}{c.amount_type === "grant" && <small> grant</small>}</td><td>{d === null ? "—" : `${d > 0 ? "+" : ""}${(d * 100).toFixed(0)}%`}</td></tr>;
+          })}</tbody>
+        </table>
+        {recommendation.changes_or_next_steps.length > 0 && (<><span className="rv-label">Next steps</span><TextList items={recommendation.changes_or_next_steps} /></>)}
+        <span className="rv-label">Run</span>
+        <table className="mo-table"><tbody>
+          <tr><th>Analysis rounds</th><td>{report.analysis_rounds} / 3</td></tr>
+          <tr><th>Proposal</th><td>{report.proposal.description} · {report.proposal.location}</td></tr>
+        </tbody></table>
+        <ContextView context={report.context} />
+      </Modal>
     </div>
   );
 }
 
 function ContextView({ context }: { context: PreparedContext }) {
+  const sourcesCtx = context.sources;
   const groups: [string, ContextNote[]][] = [
-    ["Dopyt", context.demand_notes],
-    ["Lokalita a životné prostredie", context.location_environment_notes],
-    ["Náklady", context.cost_notes],
-    ["Financovanie", context.funding_notes],
+    ["Demand", context.demand_notes],
+    ["Location and environment", context.location_environment_notes],
+    ["Costs", context.cost_notes],
+    ["Funding", context.funding_notes],
   ];
   function contextNote(note: ContextNote, index: number) {
     return (
@@ -378,22 +403,18 @@ function ContextView({ context }: { context: PreparedContext }) {
           {sourceLabels[note.kind]}
         </span>
         <p>{note.text}</p>
-        <small>Zdroje: {note.source_ids.join(", ") || "Neuvedené"}</small>
+        <SourceLinks ids={note.source_ids} sources={sourcesCtx} />
       </div>
     );
   }
   return (
     <section id="sources" className="sources" aria-labelledby="sources-title">
-      <span className="eyebrow">PODKLADY PRE POSÚDENIE</span>
-      <h3 id="sources-title">Zdroje a podklady</h3>
-      <p>
-        Historické príklady poskytujú kontext. Nedokazujú rast cestovného ruchu
-        ani úspešnosť investície.
-      </p>
+      <span className="eyebrow">ASSESSMENT EVIDENCE</span>
+      <h3 id="sources-title">Sources and evidence</h3>
       {contextNote(context.region_summary, 0)}
       <details className="context-details">
         <summary>
-          Kontext a porovnateľné projekty <span>+</span>
+          Context and comparable projects <span>+</span>
         </summary>
         {groups.map(([title, entries]) => (
           <div key={title}>
@@ -401,11 +422,11 @@ function ContextView({ context }: { context: PreparedContext }) {
             {entries.length ? (
               entries.map(contextNote)
             ) : (
-              <p>Podklady neboli dodané.</p>
+              <p>No evidence provided.</p>
             )}
           </div>
         ))}
-        <h4>Porovnateľné projekty</h4>
+        <h4>Comparable projects</h4>
         {context.similar_projects.length ? (
           context.similar_projects.map((project, index) => (
             <div className="comparable" key={index}>
@@ -414,21 +435,21 @@ function ContextView({ context }: { context: PreparedContext }) {
               <p>
                 <strong>
                   {project.amount_type === "total_cost"
-                    ? "Celkové náklady"
+                    ? "Total cost"
                     : project.amount_type === "grant"
-                      ? "Výška grantu"
-                      : "Význam sumy neznámy"}
+                      ? "Grant amount"
+                      : "Amount type unknown"}
                   :
                 </strong>{" "}
                 {project.amount === null
-                  ? "Neznáme"
-                  : money(project.amount, project.currency!)}
+                  ? "Unknown"
+                  : money(project.amount, project.currency ?? "EUR")}
               </p>
               {contextNote(project, index)}
             </div>
           ))
         ) : (
-          <p>Porovnateľné projekty neboli dodané.</p>
+          <p>No comparable projects provided.</p>
         )}
       </details>
       {context.sources.length ? (
@@ -436,7 +457,6 @@ function ContextView({ context }: { context: PreparedContext }) {
           const url = safeSourceUrl(source.url);
           return (
             <div className="source-row" key={source.id}>
-              <span className="source-id">{source.id}</span>
               <div>
                 {url ? (
                   <a href={url} target="_blank" rel="noopener noreferrer">
@@ -445,76 +465,15 @@ function ContextView({ context }: { context: PreparedContext }) {
                 ) : (
                   <span>{source.title}</span>
                 )}
-                {!url && <small>Externý odkaz nebol dodaný</small>}
               </div>
             </div>
           );
         })
       ) : (
         <div className="notice">
-          Záznamy zdrojov neboli dodané. Odkazy analytikov preto nemožno overiť
-          z tohto reportu.
+          No source records provided. Analyst references cannot be verified from this report.
         </div>
       )}
-    </section>
-  );
-}
-
-function EmptyReport({ loading, mode }: { loading: boolean; mode: Mode }) {
-  return (
-    <section
-      className={`empty-report ${loading ? "loading" : ""}`}
-      aria-labelledby="empty-title"
-    >
-      <div className="contour" aria-hidden="true">
-        <svg viewBox="0 0 500 250" fill="none">
-          <path d="M-50 230Q80 0 210 90T540 20M-40 250Q85 25 210 110T550 40M-30 270Q90 50 210 130T560 60M-20 290Q95 75 210 150T570 80M-10 310Q100 100 210 170T580 100M0 330Q105 125 210 190T590 120M10 350Q110 150 210 210T600 140" />
-        </svg>
-      </div>
-      <span className={`empty-icon ${loading ? "spinner" : ""}`}>
-        {!loading && <Icon name="leaf" size={30} />}
-      </span>
-      <span className="eyebrow">VIAC SÚVISLOSTÍ. LEPŠIE ROZHODNUTIE.</span>
-      <h2 id="empty-title">
-        {loading ? (
-          mode === "saved_demo" ? (
-            "Otvárame uložený príklad…"
-          ) : (
-            "Spájame jednotlivé pohľady…"
-          )
-        ) : (
-          <>
-            Jasnejší pohľad,
-            <br />
-            skôr než investujete.
-          </>
-        )}
-      </h2>
-      <p>
-        {loading
-          ? mode === "saved_demo"
-            ? "Načítava sa pripravený report. Žiadny model sa práve nevolá."
-            : "Štyri analýzy, kontrola Judge a záverečné odporúčanie. Posúdenie môžete kedykoľvek zrušiť."
-          : "Preskúmajte príležitosť, pomenujte neznáme a zistite, čo treba urobiť ďalej."}
-      </p>
-      <div className="perspective-list">
-        {roles.map((role, index) => (
-          <div key={role}>
-            <span className="perspective-icon">
-              <Icon name={roleIcons[role]} />
-            </span>
-            <div>
-              <strong>{roleLabels[role]}</strong>
-              <span>{roleDescriptions[role]}</span>
-            </div>
-            <span className="perspective-index">0{index + 1}</span>
-          </div>
-        ))}
-      </div>
-      <div className="empty-foot">
-        <Icon name="check" size={16} />
-        <span>Štyri pohľady → Kontrola Judge → Odporúčanie</span>
-      </div>
     </section>
   );
 }
@@ -574,13 +533,13 @@ export default function App() {
     } catch (cause) {
       if (timedOut)
         setError(
-          `Posúdenie prekročilo časový limit (${Math.ceil(ASSESS_TIMEOUT_MS / 1000)} s). Skúste to znova alebo použite uložené demo.`,
+          `Assessment timed out (${Math.ceil(ASSESS_TIMEOUT_MS / 1000)} s). Try again.`,
         );
       else if (!controller.signal.aborted)
         setError(
           cause instanceof Error
             ? cause.message
-            : "Niečo sa nepodarilo. Skúste to znova.",
+            : "Something went wrong. Try again.",
         );
     } finally {
       clearTimeout(timeout);
@@ -595,81 +554,60 @@ export default function App() {
       <header className="site-header">
         <a className="brand" href="#">
           <span className="brand-mark">
-            <Icon name="leaf" size={23} />
+            <span aria-hidden="true">ia</span>
           </span>
           <span>
-            invest<span className="brand-light">advisor</span>
-            <span className="brand-dot">.</span>
+            Invest <span className="brand-light">Advisor</span>
           </span>
         </a>
-        <div className="header-right">
-          <span className="header-tag">CESTOVNÝ RUCH · S ROZVAHOU</span>
-          <span className="demo-pill">Ukážkové prostredie</span>
-        </div>
       </header>
       <main>
         <section className="hero">
           <div>
-            <div className="hero-kicker">
-              <span /> MIESTNY POTENCIÁL. INFORMOVANÉ ROZHODNUTIA.
-            </div>
             <h1>
-              Dobré miesta si zaslúžia
-              <br />
-              <em>premyslené investície.</em>
+              Invest Advisor<span className="brand-dot">.</span>
             </h1>
-            <p>
-              Prvý pohľad na váš ďalší projekt v cestovnom ruchu.
-              <br className="desktop-break" /> Štyri pohľady, ich podklady a
-              cesta k ďalšiemu kroku.
-            </p>
           </div>
           <div className="region-stamp">
             <Icon name="pin" size={19} />
             <div>
               <strong>Prešov / Poloniny</strong>
-              <span>JEDEN REGIÓN. PRVÝ KROK.</span>
+              <span>REGIONAL CONTEXT</span>
             </div>
           </div>
         </section>
         <div className="workspace">
           <aside className="proposal-panel" aria-labelledby="proposal-title">
             <div className="panel-heading">
-              <span className="eyebrow">01 / VÁŠ ZÁMER</span>
-              <h2 id="proposal-title">Investičný návrh</h2>
-              <p>Malý nápad. Niekoľko dôležitých detailov.</p>
+              <h2 id="proposal-title">Investment proposal</h2>
+
             </div>
             <form onSubmit={analyze}>
               <fieldset disabled={loading} className="form-fields">
-                <legend className="sr-only">Návrh a režim posúdenia</legend>
-                <div className="mode-control" aria-label="Režim posúdenia">
-                  <button
+                <legend className="sr-only">Proposal and assessment mode</legend>
+                <div className="mode-control" aria-label="Assessment mode">
+                  <Button
                     type="button"
                     aria-pressed={mode === "saved_demo"}
                     onClick={() => changeMode("saved_demo")}
                     className={mode === "saved_demo" ? "selected" : ""}
                   >
                     <Icon name="file" size={15} />
-                    Uložené demo
-                  </button>
-                  <button
+                    Saved
+                  </Button>
+                  <Button
                     type="button"
                     aria-pressed={mode === "live"}
                     onClick={() => changeMode("live")}
                     className={mode === "live" ? "selected" : ""}
                   >
                     <span className="live-dot" />
-                    Naživo
-                  </button>
+                    Live
+                  </Button>
                 </div>
-                <p className="mode-help">
-                  {mode === "saved_demo"
-                    ? "Syntetický príklad. Bez živého volania modelov."
-                    : "Odošle váš návrh službe na posúdenie."}
-                </p>
                 {mode === "saved_demo" && (
                   <label>
-                    Uložený príklad
+                    Scenario
                     <select
                       value={scenario}
                       onChange={(e) =>
@@ -684,8 +622,13 @@ export default function App() {
                     </select>
                   </label>
                 )}
+                <div className="topic-choices" aria-label="Project topics">
+                  <div className="topic-item"><img src={cottageImage} alt="" width={56} height={56} /><span>Cottages</span></div>
+                  <div className="topic-item"><img src={parkingImage} alt="" width={56} height={56} /><span>Parking</span></div>
+                  <div className="topic-item"><img src={towerImage} alt="" width={56} height={56} /><span>Lookout towers</span></div>
+                </div>
                 <label>
-                  Čo by ste chceli vybudovať?
+                  Project description
                   <textarea
                     required
                     rows={5}
@@ -695,7 +638,7 @@ export default function App() {
                   />
                 </label>
                 <label>
-                  Lokalita
+                  Location
                   <div className="input-with-icon">
                     <Icon name="pin" size={17} />
                     <input
@@ -708,13 +651,13 @@ export default function App() {
                 </label>
                 <div className="amount-fields">
                   <label>
-                    Odhad nákladov
+                    Estimated cost
                     <input
                       inputMode="decimal"
                       type="number"
                       min="0"
                       step="0.01"
-                      placeholder="Neznáme"
+                      placeholder="Unknown"
                       value={proposal.estimated_cost ?? ""}
                       onChange={(e) =>
                         edit(
@@ -725,13 +668,13 @@ export default function App() {
                     />
                   </label>
                   <label>
-                    Dostupný rozpočet
+                    Available budget
                     <input
                       inputMode="decimal"
                       type="number"
                       min="0"
                       step="0.01"
-                      placeholder="Neznáme"
+                      placeholder="Unknown"
                       value={proposal.available_budget ?? ""}
                       onChange={(e) =>
                         edit(
@@ -743,54 +686,53 @@ export default function App() {
                   </label>
                 </div>
                 <div className="currency-note">
-                  <span>Mena: EUR (€)</span>
-                  <span>Neznáme sumy nechajte prázdne</span>
+                  <span>Currency: EUR (€)</span>
+                  <span>Unknown amounts: leave blank</span>
                 </div>
                 {editedSaved && (
                   <div className="edited-note">
-                    Upravili ste vstupy uloženého príkladu. Pre nové posúdenie
-                    použite režim Naživo alebo{" "}
-                    <button
+                    Saved inputs changed. Switch to Live or{" "}
+                    <Button
                       type="button"
                       onClick={() => resetScenario(scenario)}
                     >
-                      obnovte uložené vstupy
-                    </button>
+                      restore saved inputs
+                    </Button>
                     .
                   </div>
                 )}
-                <button type="submit" className="analyze-button">
+                <Button type="submit" className="analyze-button">
                   {loading ? (
                     <>
                       <span className="button-spinner" />
                       {mode === "saved_demo"
-                        ? "Otvárame report…"
-                        : "Posudzujeme návrh…"}
+                        ? "Opening report…"
+                        : "Assessing proposal…"}
                     </>
                   ) : (
                     <>
-                      {error ? "Skúsiť znova" : "Posúdiť návrh"}
+                      {error ? "Try again" : "Assess proposal"}
                       <Icon name="arrow" size={19} />
                     </>
                   )}
-                </button>
+                </Button>
               </fieldset>
               {loading && (
-                <button
+                <Button
                   className="text-button cancel-button"
                   type="button"
                   onClick={() => active.current?.abort()}
                 >
-                  Zrušiť
-                </button>
+                  Cancel
+                </Button>
               )}
               {error && (
                 <div className="error-message" role="alert">
                   <Icon name="alert" size={19} />
                   <div>
-                    <strong>Posúdenie sa nepodarilo.</strong>
+                    <strong>Assessment failed.</strong>
                     <p>{error}</p>
-                    <button
+                    <Button
                       className="text-button"
                       type="button"
                       onClick={() => {
@@ -798,54 +740,33 @@ export default function App() {
                         resetScenario(scenario);
                       }}
                     >
-                      Obnoviť uložené demo
-                    </button>
+                      Restore saved
+                    </Button>
                   </div>
                 </div>
               )}
             </form>
-            <div className="proposal-foot">
-              <Icon name="leaf" size={17} />
-              <p>
-                Prvé posúdenie, nie schválenie.
-                <br />
-                Neznáme zostávajú viditeľné.
-              </p>
-            </div>
           </aside>
           <section
             className="results-panel"
             ref={resultRef}
             tabIndex={-1}
-            aria-label="Report posúdenia"
+            aria-label="Assessment report"
             aria-busy={loading}
           >
             <div className="sr-only" role="status" aria-live="polite">
               {loading
                 ? mode === "saved_demo"
-                  ? "Otvárame uložený report"
-                  : "Prebieha posúdenie"
+                  ? "Opening saved report"
+                  : "Assessment in progress"
                 : report
-                  ? `Report je pripravený. ${outcomes[report.recommendation.outcome]}. ${report.mode === "saved_demo" ? "Uložené demo." : "Živý výsledok."}`
+                  ? `Report ready. ${outcomes[report.recommendation.outcome]}.`
                   : ""}
             </div>
-            {report ? (
-              <ReportView report={report} />
-            ) : (
-              <EmptyReport loading={loading} mode={mode} />
-            )}
+            {report && <ReportView report={report} />}
           </section>
         </div>
       </main>
-      <footer className="site-footer">
-        <span>
-          investadvisor<span className="brand-dot">.</span>
-        </span>
-        <p>
-          Pripravené podklady. Viditeľné predpoklady. Premyslené rozhodnutia.
-        </p>
-        <span>HACKATHONOVÉ DEMO · 2026</span>
-      </footer>
     </>
   );
 }

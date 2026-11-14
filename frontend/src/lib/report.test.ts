@@ -137,8 +137,8 @@ test("unknown amounts stay null while negative, missing, and non-finite inputs a
     );
   }
   assert.equal(validateProposal({ ...proposal, location: "   " }), false);
-  assert.equal(money(null, "EUR"), "Neznáme");
-  assert.match(money(85000.25, "EUR"), /85.*000,25/);
+  assert.equal(money(null, "EUR"), "Unknown");
+  assert.match(money(85000.25, "EUR"), /85,000\.25/);
 });
 
 test("edited saved inputs cannot reuse an unrelated fixed report", async () => {
@@ -150,7 +150,7 @@ test("edited saved inputs cannot reuse an unrelated fixed report", async () => {
       "baseline",
       new AbortController().signal,
     ),
-    /Obnovte/,
+    /Restore/,
   );
 });
 
@@ -177,7 +177,7 @@ test("live mode sends a single proposal request and preserves a server-labelled 
       assert.deepEqual(JSON.parse(options?.body as string), expected.proposal);
       assert.equal(
         (options?.headers as Record<string, string>)["Accept-Language"],
-        "sk-SK",
+        "en-GB",
       );
       return new Response(JSON.stringify(expected), { status: 200 });
     },
@@ -230,7 +230,7 @@ test("live server failures and non-JSON responses remain errors instead of silen
       "baseline",
       new AbortController().signal,
     ),
-    /neúplný/,
+    /incomplete/,
   );
 });
 

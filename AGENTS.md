@@ -13,3 +13,5 @@ Read README.md and your current issue before work. The latest scope is a small h
 - Keep README and the current diagram consistent with agreed demo changes. Implement one working example before adding extras.
 
 - Shared contracts and four prompts live in shared/; read docs/contracts.md and examples/ before implementing follow-ups. User-facing text is Slovak. Fixtures are synthetic Saved demo reports, not real observations or live model runs.
+
+- Frontend presentation uses semantic CSS tokens, a shared Button, and local bitmap topic assets; preserve the existing wire contract and report validation when restyling.
