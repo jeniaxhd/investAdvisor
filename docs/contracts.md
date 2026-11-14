@@ -12,6 +12,7 @@ fixtures are implemented here; there are no model calls or runner in this change
 - `examples/report.json`: complete, saved, synthetic report after two full repeats.
 - `examples/report-missing-data.json`: unknown budget remains null, not zero.
 - `examples/report-unavailable.json`: analyst failure and unavailable Judge.
+- `examples/report-judge-warning.json`: #11's synthetic unsupported-claim example, with a visible Judge issue addressed by the recommendation. See [review.md](review.md) for the implemented functions and local output constraints.
 
 From the repository root, with Python 3.10+ and Pydantic v2:
 
