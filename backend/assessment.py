@@ -56,7 +56,7 @@ def _local_path(variable: str, default: str) -> Path:
 
 def load_context() -> PreparedContext:
     try:
-        text = _local_path("ASSESS_CONTEXT_PATH", "examples/context.json").read_text(encoding="utf-8")
+        text = _local_path("ASSESS_CONTEXT_PATH", "data/poloniny-context.json").read_text(encoding="utf-8")
         return PreparedContext.model_validate_json(text)
     except (OSError, UnicodeError, ValueError):
         raise AssessmentError("Pripravený kontext chýba alebo má neplatný formát.", 503) from None

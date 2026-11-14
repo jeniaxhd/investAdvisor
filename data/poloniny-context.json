@@ -1,0 +1,218 @@
+{
+  "region_summary": {
+    "text": "Územný kontext je pripravený pre ilustračné parkovisko pri nástupe do Polonín v okolí Stakčína, okres Snina, Prešovský kraj. Nahraná regionalizácia zaraďuje Stakčín, Jalovú, Runinu, Ruský Potok, Uličské Krivé, Ulič, Novú Sedlicu, Zboj, Topoľu, Kolbasov a Príslop do subregiónu Poloniny. Ide o regionálne pozadie, nie výber konkrétnej parcely. Údaje sa nesmú prenášať na inú lokalitu bez nového výberu podkladov. Dátum nahratia 14.11.2026 neurčuje rok pozorovania GeoJSON vrstiev.",
+    "kind": "observed",
+    "source_ids": [
+      "geo-regionalizacia"
+    ]
+  },
+  "demand_notes": [
+    {
+      "text": "PSK v správe z 22.08.2024 uvádza na sčítači úseku Starina–Ruské 5 321 prejazdov za prvý polrok 2024 a 8 363 do začiatku augusta 2024. Sú to prejazdy bicyklov na jednom úseku, nie unikátni turisti, návštevy celého okresu ani potreba parkovacích miest. Nejde o údaje za rok 2026; z rozdielnych období nepočítajte medziročný rast.",
+      "kind": "observed",
+      "source_ids": [
+        "psk-counter-2024"
+      ]
+    },
+    {
+      "text": "KOCR export eviduje v okolí Stakčína Porta Rusica, Ruské sedlo, vyhliadkovú vežu Starina a vodárenskú nádrž Starina; v ďalších vybraných obciach Kremenec, Stužicu, Tri studničky a informačné stredisko NP Poloniny. Ide o evidenciu ponuky, nie meranie návštevnosti či povolenie na rekreáciu pri nádrži. Prekryvy s OSM sa nesmú sčítať ako nové atrakcie.",
+      "kind": "observed",
+      "source_ids": [
+        "geo-poi-kocr"
+      ]
+    },
+    {
+      "text": "Chýba meranie obsadenosti existujúceho parkovania pri konkrétnom nástupe, kapacity alternatív, dopravného režimu, počtu áut, dennej a sezónnej špičky a podielu cyklistov prichádzajúcich autom. Potrebnosť a kapacita navrhovaného parkoviska zostávajú neoverené. Nahraná vrstva prenocovaní neuvádza referenčný rok; jej čísla nie sú použité ako aktuálny dopyt.",
+      "kind": "assumed",
+      "source_ids": []
+    }
+  ],
+  "location_environment_notes": [
+    {
+      "text": "V nahranej cyklovrstve sú vybrané trasy Stakčín–Ulič (8879), Topoľa–Ruské (8880), Cyklistický chodník ikon (2875), Cyklochodník k drevenému kostolíku v Ruskom Potoku (8878) a Kostolík Jalová (8934). Sú to záznamy trás v regióne; nepreukazujú cestné napojenie neznámej parcely ani dnešný stav a zjazdnosť.",
+      "kind": "observed",
+      "source_ids": [
+        "geo-cyklotrasy"
+      ]
+    },
+    {
+      "text": "Turistický export obsahuje napríklad Runina–Tri studničky (OSM r10925906), Runina–Sedlo pod Ďurkovcom (r1140484), Nová Sedlica–Čierťaž (r1146073), náučné chodníky Rožok (r11296963) a Ruské (r7551832). Dĺžky celých relácií ani hodnota complete nie sú overením povoleného prístupu; trasy môžu presahovať hranice okresu.",
+      "kind": "observed",
+      "source_ids": [
+        "geo-turisticke-trasy"
+      ]
+    },
+    {
+      "text": "Vo vybraných obciach export OSM obsahuje 14 záznamov ubytovania a jeden záznam stravovania; medzi nimi Hotel Armales v Stakčíne a Reštaurácia a penzión Kremenec v Novej Sedlici. Vrstva kempov uvádza Pod Riabou skalou v Novej Sedlici. Nejde o úplný počet prevádzok alebo lôžok; aktuálna prevádzka, ceny, kapacity a vzdialenosť od navrhovanej parcely nie sú doložené.",
+      "kind": "observed",
+      "source_ids": [
+        "geo-sekund-osm",
+        "geo-kempy"
+      ]
+    },
+    {
+      "text": "Nahrané vrstvy obsahujú vyhliadkové a piknikové body a evidenciu pamiatok vrátane Porta Rusica v Stakčíne a drevených chrámov v Ruskom Potoku, Topoli a Uličskom Krivom. Použite ich na opis ponuky a citlivosti územia, nie ako parcelný rozbor ochrany. Pamiatkové objekty a POI môžu označovať to isté miesto.",
+      "kind": "observed",
+      "source_ids": [
+        "geo-primarna-osm",
+        "geo-nkp"
+      ]
+    },
+    {
+      "text": "Dokument č. 3/2026 z 02.02.2026 uvádza vyhradené pešie miesta pri vyhliadke Starina, vo Veľkej Poľane a Dare; účinnosť od 03.02.2026. Ide o konkrétne miesta a peší pohyb, nie súhlas s výstavbou parkoviska alebo vjazdom áut. Dokument zachováva ostatné predpisy a vlastnícke práva; konkrétnu parcelu ani jej povolenia sme neoverili.",
+      "kind": "observed",
+      "source_ids": [
+        "np-designated-2026"
+      ]
+    },
+    {
+      "text": "Presná parcela, vlastníctvo a súhlasy, napojenie na cestu, dostupnosť verejnej dopravy, ochranné pásma vrátane vodárenskej nádrže, odvodnenie, bezpečnosť, bezbariérovosť a povolenia parkoviska nie sú doložené. Výskyt bodu v GeoJSON tieto otázky nerieši.",
+      "kind": "assumed",
+      "source_ids": []
+    }
+  ],
+  "cost_notes": [
+    {
+      "text": "Odhad investície a dostupný rozpočet sú modelové vstupy aktuálneho formulára, nie overené náklady či záväzok obce. Východiskový scenár je 120 000 EUR a 90 000 EUR; po úprave formulára používajte výlučne nové proposal a budget_figures. Chýba počet miest a položkový rozsah vrátane projektovania, pozemkov, odvodnenia, DPH a rezervy.",
+      "kind": "synthetic",
+      "source_ids": [
+        "scenario-input"
+      ]
+    },
+    {
+      "text": "Nie je dodaný ročný prevádzkový a údržbový rozpočet, správca, parkovací režim, poplatok, príjem ani merateľný miestny ekonomický prínos. Evidencia služieb nie je dôkaz tržieb. Historické cyklotrasy majú odlišný rozsah a nesmú sa previesť na cenu parkovacieho miesta ani ROI.",
+      "kind": "assumed",
+      "source_ids": [
+        "geo-sekund-osm"
+      ]
+    },
+    {
+      "text": "PSK v roku 2025 opísal bezplatné P+R Eurocamp v Tatranskej Lomnici s nadväznou kyvadlovou dopravou. Je to funkčný typ verejnej služby na porovnanie dopravného riešenia; verejný prínos môže existovať bez parkovného. Miestny dopyt a výnosy Tatier sa na Poloniny neprenášajú.",
+      "kind": "observed",
+      "source_ids": [
+        "psk-parking-2025"
+      ]
+    }
+  ],
+  "funding_notes": [
+    {
+      "text": "Available_budget vyjadruje používateľom zadaný modelový disponibilný rozpočet; zdroj, schválenie, oprávnenosť a termín použitia nie sú doložené. Záväzný rozdiel vypočítava backend z aktuálnych vstupov. Nepovažujte historické dotácie porovnávaných projektov za prisľúbené zdroje tohto návrhu.",
+      "kind": "synthetic",
+      "source_ids": [
+        "scenario-input"
+      ]
+    },
+    {
+      "text": "Správa PSK z 01.07.2025 uvádza pri stakčínskom cykloúseku celkové náklady 5,1 mil. EUR, z toho 1,78 mil. EUR vlastných a 3,32 mil. EUR európskych zdrojov. Tento historický príklad zmiešaného financovania nepotvrdzuje otvorenú výzvu, oprávnenosť parkoviska ani dostupný grant.",
+      "kind": "observed",
+      "source_ids": [
+        "psk-trail-2025"
+      ]
+    }
+  ],
+  "similar_projects": [
+    {
+      "text": "PSK 22.08.2024 uviedol rekonštrukciu 14,3 km úseku za 7,4 mil. EUR. Historická cykloinfraštruktúra v rovnakom území; odlišný rozsah od malého parkoviska, bez prenosu nákladov alebo návratnosti.",
+      "kind": "observed",
+      "source_ids": [
+        "psk-counter-2024"
+      ],
+      "title": "Poloniny Trail – Starina až bývalá obec Ruské",
+      "location": "Okres Snina, Prešovský kraj",
+      "amount": 7400000,
+      "amount_type": "total_cost",
+      "currency": "EUR"
+    },
+    {
+      "text": "PSK 01.07.2025 oznámil odovzdanie 8 km cyklotrás v Stakčíne s mostnými objektmi a oddychovým vybavením, celkové náklady 5,1 mil. EUR. Táto časť toho istého programu nie je nezávislým dôkazom úspechu a nie je cenovým vzorom parkoviska.",
+      "kind": "observed",
+      "source_ids": [
+        "psk-trail-2025"
+      ],
+      "title": "Poloniny Trail – úsek Stakčín",
+      "location": "Stakčín, okres Snina, Prešovský kraj",
+      "amount": 5100000,
+      "amount_type": "total_cost",
+      "currency": "EUR"
+    },
+    {
+      "text": "PSK 30.05.2025 opísal opätovné spustenie bezplatného záchytného parkovania a kyvadlovej dopravy do nástupných miest. Investičná suma v použitom článku nie je uvedená. Rovnaký typ služby, iná destinácia a intenzita dopytu; nie dôkaz výsledkov v Poloninách.",
+      "kind": "observed",
+      "source_ids": [
+        "psk-parking-2025"
+      ],
+      "title": "P+R Eurocamp a kyvadlová doprava Tatranská Lomnica–Biela voda",
+      "location": "Tatranská Lomnica, okres Poprad, Prešovský kraj",
+      "amount": null,
+      "amount_type": "unknown",
+      "currency": null
+    }
+  ],
+  "sources": [
+    {
+      "id": "geo-regionalizacia",
+      "title": "Regionalizácia: okres Snina, vybrané obce Polonín — CR_regionalizacia(1).geojson; obdobie exportu nie je uvedené",
+      "url": "https://chatgpt.com/library?file_id=libfile_f4bf9eec6c648191939ff37b057b4124&account_id=personal"
+    },
+    {
+      "id": "geo-poi-kocr",
+      "title": "KOCR: vybrané body záujmu Polonín — CR_poi_kocr(1).geojson; obdobie exportu nie je uvedené",
+      "url": "https://chatgpt.com/library?file_id=libfile_3680fc75e1f88191a0c77adfb79c9606&account_id=personal"
+    },
+    {
+      "id": "geo-cyklotrasy",
+      "title": "Vybrané cyklotrasy v Poloninách — CR_cyklotrasy(1).geojson; obdobie exportu nie je uvedené",
+      "url": "https://chatgpt.com/library?file_id=libfile_da717ee54874819180c943094ea439fb&account_id=personal"
+    },
+    {
+      "id": "geo-turisticke-trasy",
+      "title": "Vybrané turistické trasy v Poloninách; pôvodné OSM relácie — CR_turisticke_trasy(1).geojson; obdobie exportu nie je uvedené",
+      "url": "https://chatgpt.com/library?file_id=libfile_c32037b018308191a04f07da76e075da&account_id=personal"
+    },
+    {
+      "id": "geo-sekund-osm",
+      "title": "OpenStreetMap: ubytovanie a stravovanie vo vybraných obciach — CR_sekund_osm(1).geojson; obdobie exportu nie je uvedené",
+      "url": "https://chatgpt.com/library?file_id=libfile_c83839d952a08191ba5784f2ccdadbc4&account_id=personal"
+    },
+    {
+      "id": "geo-primarna-osm",
+      "title": "OpenStreetMap: vyhliadky, piknikové miesta a ďalšie body — CR_primarna_osm(1).geojson; obdobie exportu nie je uvedené",
+      "url": "https://chatgpt.com/library?file_id=libfile_55b187aa42908191b9194926a6db9710&account_id=personal"
+    },
+    {
+      "id": "geo-nkp",
+      "title": "Evidované kultúrne pamiatky vo vybraných obciach — CR_nkp(1).geojson; obdobie exportu nie je uvedené",
+      "url": "https://chatgpt.com/library?file_id=libfile_ede38ed5d1c08191a3bedec6e6f8b902&account_id=personal"
+    },
+    {
+      "id": "geo-kempy",
+      "title": "Záznam kempu Pod Riabou skalou v Novej Sedlici — CR_kempy(1).geojson; obdobie exportu nie je uvedené",
+      "url": "https://chatgpt.com/library?file_id=libfile_b3857d263c088191a2c0ce1699941b9e&account_id=personal"
+    },
+    {
+      "id": "psk-counter-2024",
+      "title": "PSK, 22.08.2024: historické prejazdy na Starina–Ruské a rekonštrukcia trasy",
+      "url": "https://psk.sk/cyklisticky-boom-v-poloninach-vdaka-novym-cyklotrasam-iniciativam-a-sluzbam/"
+    },
+    {
+      "id": "psk-trail-2025",
+      "title": "PSK, 01.07.2025: odovzdané úseky Poloniny Trail v Stakčíne a Ulič–Uličské Krivé",
+      "url": "https://psk.sk/v-poloninach-pribudlo-dalsich-115-km-cyklotras/"
+    },
+    {
+      "id": "psk-parking-2025",
+      "title": "PSK, 30.05.2025: záchytné parkovisko Eurocamp a kyvadlová doprava v Tatranskej Lomnici",
+      "url": "https://psk.sk/zachytne-parkovisko-a-kyvadlova-doprava-v-tatrach-opat-v-prevadzke-2/"
+    },
+    {
+      "id": "np-designated-2026",
+      "title": "Okresný úrad Prešov, 02.02.2026: zoznam vyhradených miest č. 3/2026, účinnosť od 03.02.2026",
+      "url": "https://www.nppoloniny.sk/wp-content/uploads/2026/02/Zoznam_vyhradenych_miest_v_NP-Poloniny_PL3_od-3.2.2026-1637-kB.pdf"
+    },
+    {
+      "id": "scenario-input",
+      "title": "Ilustračný návrh parkoviska a používateľom zadaný rozpočet; modelové vstupy, nie overený obecný projekt",
+      "url": null
+    }
+  ]
+}

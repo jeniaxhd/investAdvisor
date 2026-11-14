@@ -118,9 +118,12 @@ body or require frontend edits.
 ## Configuration and frontend handoff
 
 - `ASSESS_CONTEXT_PATH`: local PreparedContext JSON; default
-  `examples/context.json`. This current pack is explicitly synthetic, not verified
-  regional observations. Unknown/duplicate source IDs and invalid notes are
-  rejected before model calls. A missing/invalid live context returns 503.
+  `data/poloniny-context.json`. This is the selected Poloniny regional snapshot;
+  see [data/README.md](../data/README.md) for sources, periods and limitations.
+  Proposal money remains illustrative. Existing `.env` overrides pointing to
+  `examples/context.json` must be updated or they will still load synthetic data.
+  Unknown/duplicate source IDs and invalid notes are rejected before model calls.
+  A missing/invalid live context returns 503.
 - `ASSESS_SAVED_REPORT_PATH`: local Report JSON; default `examples/report.json`.
 - Relative paths resolve from the repository root, independently of process cwd.
   Paths are server configuration, never accepted from the browser.
