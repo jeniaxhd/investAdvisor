@@ -1,0 +1,81 @@
+import copy, json, unittest
+from investadvisor.parse import parse_request
+from investadvisor.schema import EXAMPLE, ParseError
+
+
+class FakeMsg:
+    def __init__(self, text):
+        self.content = [type("B", (), {"type": "text", "text": text})()]
+        self.stop_reason = "end_turn"
+
+
+class FakeClient:
+    def __init__(self, text):
+        self.text = text
+        self.messages = self
+
+    def stream(self, **kw):
+        self.kw = kw
+        outer = self
+        class S:
+            def __enter__(s): return s
+            def __exit__(s, *a): return False
+            def get_final_message(s): return FakeMsg(outer.text)
+        return S()
+
+
+def run(data):
+    return parse_request("будь-який запит", client=FakeClient(json.dumps(data, ensure_ascii=False)))
+
+
+class T(unittest.TestCase):
+    def test_full_request(self):
+        r = run(EXAMPLE)
+        self.assertEqual(r["topic"], "parking")
+        self.assertEqual(r["parameters"]["budget_eur"]["value"], 120000)
+        self.assertTrue(r["ready_for_analysis"])
+
+    def test_missing_budget_detected_by_code(self):
+        d = copy.deepcopy(EXAMPLE)
+        d["parameters"]["budget_eur"] = {"value": None, "quote": None}
+        d["missing_fields"] = []
+        r = run(d)
+        self.assertIn("budget_eur", r["missing_fields"])
+        self.assertFalse(r["ready_for_analysis"])
+
+    def test_unsupported_topic(self):
+        d = copy.deepcopy(EXAMPLE)
+        d.update(topic=None, topic_supported=False, unsupported_reason="hotel")
+        r = run(d)
+        self.assertFalse(r["ready_for_analysis"])
+        self.assertIn("topic", r["missing_fields"])
+
+    def test_fourth_topic_rejected(self):
+        d = copy.deepcopy(EXAMPLE); d["topic"] = "hotel"
+        with self.assertRaises(ParseError): run(d)
+
+    def test_value_without_quote_rejected(self):
+        d = copy.deepcopy(EXAMPLE); d["parameters"]["budget_eur"]["quote"] = None
+        with self.assertRaises(ParseError): run(d)
+
+    def test_negative_money_rejected(self):
+        d = copy.deepcopy(EXAMPLE); d["parameters"]["total_cost_eur"]["value"] = -5
+        with self.assertRaises(ParseError): run(d)
+
+    def test_broken_json(self):
+        with self.assertRaises(ParseError):
+            parse_request("x", client=FakeClient("Sorry, here is text"))
+
+    def test_fenced_json_accepted(self):
+        r = parse_request("x", client=FakeClient("```json\n" + json.dumps(EXAMPLE) + "\n```"))
+        self.assertEqual(r["topic"], "parking")
+
+    def test_prompt_sent_as_user_message(self):
+        c = FakeClient(json.dumps(EXAMPLE))
+        parse_request("хочу вежу", client=c)
+        self.assertEqual(c.kw["messages"][0]["content"], "хочу вежу")
+        self.assertIn("lookout_tower", c.kw["system"])
+
+
+if __name__ == "__main__":
+    unittest.main()
