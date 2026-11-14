@@ -26,12 +26,16 @@ def test_saved_comparisons_have_no_user_facility_selection():
         assert all(len(c.report.judge_review.scores)==20 for c in report.candidates)
 
 
-@pytest.mark.parametrize('case',['normal','no_qualified','two_accepted','retry','unavailable_role','unavailable_judge','bad_judge','wrong_final'])
+@pytest.mark.parametrize('case',['normal','no_qualified','two_accepted','retry','unavailable_role','unavailable_judge','bad_judge','wrong_final','internal_consistency'])
 def test_place_first_pipeline_six_batched_calls(monkeypatch,saved,case):
     monkeypatch.delenv('ASSESS_CONTEXT_PATH',raising=False)
     requests=[];started=set();barrier=None;attempts={}
     fixture=deepcopy(saved)
     if case=='no_qualified':fixture=json.loads((ROOT/'examples/opportunities.json').read_text())
+    if case=='internal_consistency':
+        for c in fixture['candidates']:
+            for score in c['report']['judge_review']['scores']:
+                if score['criterion']=='cross_consistency': score.update(evidence_kind='observed',source_ids=[])
     if case=='two_accepted':
         for c in fixture['candidates']:
             if c['id']=='parking':

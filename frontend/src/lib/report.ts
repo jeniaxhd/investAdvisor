@@ -239,8 +239,9 @@ export function parseReport(value: unknown): Report {
         !rubric.some(c => c.id === score.criterion) || typeof score.score !== "number" ||
         !Number.isInteger(score.score) || score.score < 1 || score.score > 10 ||
         typeof score.reasoning !== "string" || !score.reasoning.trim() ||
-        !oneOf(score.evidence_kind, ["observed", "assumed", "synthetic", "unknown"]) ||
+        !oneOf(score.evidence_kind, ["observed", "assumed", "synthetic", "unknown", "assessment"]) ||
         !strings(score.source_ids) || score.source_ids.some(id => !sourceIds.has(id)) ||
+        (score.evidence_kind === "assessment" && score.criterion !== "cross_consistency") ||
         (score.evidence_kind === "observed" && !score.source_ids.length)) throw invalid();
     scored.add(score.criterion);
   }

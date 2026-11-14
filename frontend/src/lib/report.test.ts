@@ -280,3 +280,12 @@ test("scorecard rejects changed threshold, average, duplicate criteria and infla
   assert.equal(parseReport(getSavedReport("cottage_accepted")).scoring!.decision, "ACCEPTED");
   assert.equal(parseReport(getSavedReport("cottage")).scoring!.decision, "NOT_RECOMMENDED");
 });
+
+
+test("internal consistency has assessment provenance without a fabricated external citation",()=>{
+  const report=getSavedReport("cottage_accepted");
+  const score=report.judge_review.scores.find(s=>s.criterion==="cross_consistency")!;
+  score.evidence_kind="assessment";score.source_ids=[];
+  assert.equal(parseReport(report).judge_review.scores.find(s=>s.criterion==="cross_consistency")!.evidence_kind,"assessment");
+  score.criterion="unmet_need";assert.throws(()=>parseReport(report));
+});

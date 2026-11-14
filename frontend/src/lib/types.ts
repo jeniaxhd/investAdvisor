@@ -66,7 +66,7 @@ export type JudgeReview = {
 };
 export type CriterionScore = {
   criterion: string; score: number; reasoning: string;
-  evidence_kind: "observed" | "assumed" | "synthetic" | "unknown";
+  evidence_kind: "observed" | "assumed" | "synthetic" | "unknown" | "assessment";
   source_ids: string[];
 };
 export type ScoreSummary = {
