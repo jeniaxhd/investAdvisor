@@ -1,12 +1,13 @@
 # Instructions for contributors and AI agents
 
-Read [README.md](README.md) before planning or implementing work. It contains the product goal, parallel workflow, data limitations, latest demo decisions, diagrams and issue map.
+Read [README.md](README.md) before planning or implementing work. It contains the agreed demo workflow, data limits, issue map and accountable owners.
 
-- Build one working hackathon example first; keep implementation small and runnable locally.
-- Read the relevant linked issue and its latest updates before changing a component.
-- Develop independent components against shared typed fixtures; completion blockers do not prohibit starting work.
-- Start all five specialists together after validation/retrieval: Demand, Geospatial, Environmental/legal, Economics cost preparation and Budget funding preparation.
-- Finalize Economics with the upstream outcomes, then calculate Budget fit from the exact finalized ledger; provisional results cannot satisfy final dependencies.
-- Preserve shared proposal constraints, evidence provenance, phase/result versions and the maximum two quality-revision rounds.
-- Keep observed data, calculations, assumptions, synthetic fixtures and unknown values distinct.
-- Update the README and current parallel-workflow diagram when an agreed architecture or demo decision changes.
+- Build one small, runnable hackathon example first.
+- Read the assigned issue and latest updates. Develop independent components against #3's typed fixtures; only #16 requires the full real-component integration.
+- Run four branches concurrently after validation/retrieval: Demand, Geospatial, Economics and Budget.
+- Environmental/legal screening (#8) is a module inside Geospatial (#7), not a fifth top-level agent.
+- Recommendation (#11) reconciles assumptions, calls the economic calculator (#9), then calculates budget fit (#10) from that exact ledger. Branch estimates are not final reconciled numbers.
+- Preserve shared proposal constraints, evidence IDs, assumptions, result versions and at most two quality-revision rounds.
+- Rerun affected modules and actual consumers; always regenerate affected reconciliation and review.
+- Distinguish observed, calculated, assumed, synthetic and unknown values.
+- Keep README and docs/diagrams/parallel-workflow.drawio consistent with agreed changes.

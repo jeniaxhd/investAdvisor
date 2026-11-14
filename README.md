@@ -28,66 +28,56 @@ A negative assessment is a valid result. Do not keep revising a proposal until i
 
 ## Workflow and diagram
 
-The current editable diagram is [parallel-workflow.drawio](docs/diagrams/parallel-workflow.drawio). The original supplied [final_not_really.drawio](docs/diagrams/final_not_really.drawio) is retained as a historical reference.
+The current editable diagram is [parallel-workflow.drawio](docs/diagrams/parallel-workflow.drawio), based on the supplied [final_not_really.drawio](docs/diagrams/final_not_really.drawio).
 
-**Start all five specialists together** after validation and a small comparable-project lookup. Economics starts with independent cost research; Budget starts with funding/timeline research. Only final conclusions wait for their required inputs.
+**Four analysis branches run together:** Demand, Geospatial (including environmental/legal screening), Economics and Budget. Recommendation joins their results, reconciles assumptions and calls Python to recalculate economics and then budget fit from the same ledger. There are no separate preparation/finalization agents or workflow stages.
 
 ```mermaid
 flowchart TD
-    Proposal["Proposal and shared goals"] --> Prepare["Validate inputs and evidence"]
+    Proposal["Proposal and shared constraints"] --> Prepare["Validate inputs and evidence"]
     Sources["Local data, maps and historical projects"] --> Prepare
     Prepare --> Retrieve["Retrieve 3–5 comparable projects"]
-    Retrieve --> Demand["Demand analysis"]
-    Retrieve --> Geo["Geospatial analysis"]
-    Retrieve --> Legal["Environmental and legal analysis"]
-    Retrieve --> Costs["Economics: costs and assumptions"]
-    Retrieve --> Funding["Budget: funding and deadlines"]
-    Demand --> EconFinal["Finalize economics with all upstream results"]
-    Geo --> EconFinal
-    Legal --> EconFinal
-    Costs --> EconFinal
-    EconFinal --> BudgetFinal["Calculate final budget fit"]
-    Funding --> BudgetFinal
-    BudgetFinal --> Snapshot["Freeze five final specialist results"]
-    Snapshot --> Recommend["Recommendation"]
-    Snapshot --> AuditPrep["Code checks and independent Judge lookup"]
-    Recommend --> Review["Final Judge review"]
-    AuditPrep --> Review
-    Review --> Decision{"Correctable issues and rounds left?"}
-    Decision -->|"Yes"| Revise["Rerun affected phases and consumers"]
-    Revise --> Dispatch["Dispatch only selected phases"]
-    Dispatch -.-> Demand
-    Dispatch -.-> Geo
-    Dispatch -.-> Legal
-    Dispatch -.-> Costs
-    Dispatch -.-> Funding
-    Decision -->|"No"| Report["Report with remaining limitations"]
+    Retrieve --> Dispatch["Analysis dispatcher"]
+    Dispatch --> Demand["Demand"]
+    Dispatch --> Geo["Geospatial, environmental and legal"]
+    Dispatch --> Economics["Economics"]
+    Dispatch --> Budget["Budget and funding"]
+    Demand --> Recommend["Recommendation: reconcile and recalculate"]
+    Geo --> Recommend
+    Economics --> Recommend
+    Budget --> Recommend
+    Recommend --> Review["Code checks and LLM Judge"]
+    Retrieve -.-> Review
+    Search["Independent comparable search"] -.-> Review
+    Review --> Decision{"Correctable issues and rounds < 2?"}
+    Decision -->|Yes| Revise["Revise affected modules and dependents"]
+    Revise --> Dispatch
+    Decision -->|No| Report["Report with unresolved limitations"]
     Report --> Human["Human decision"]
 ```
 
-Economics and Budget are each one logical specialist with preparation and finalization phases, not additional agents. Their preparation outputs are provisional. Economics finalization consumes demand, location, legal and cost-preparation outcomes; Budget finalization uses that exact finalized economic ledger plus the prepared funding/timeline facts. Missing evidence yields a typed partial/insufficient-evidence outcome, not indefinite waiting.
+Every branch uses the original proposal, shared evidence and relevant startup comparables. Economics returns a sourced cost ledger and explicit scenario assumptions. Budget returns committed/potential funding, dates and affordability against the supplied estimate, labeled as an initial assessment. These are complete branch outputs; their numbers are not the authoritative final cross-domain conclusion.
 
-Keep the synchronization small: reuse researched costs/funding, calculate financial metrics in Python, and add a short LLM reconciliation only if explanation needs it. Do not rerun full research prompts after the join. Once all five final specialist results are frozen, Recommendation and quality-check preparation can overlap; the final Judge still reads the actual recommendation and current check results.
+Recommendation owns the small reconciliation step (#11): select supported demand/cost/constraint assumptions, record conflicts, call the reusable economic calculator (#9), then call the budget calculator (#10) on that exact recalculated ledger. For example, if Economics assumes 10,000 visitors but Demand supports 3,000, recalculate supported revenue/benefits at 3,000; do not merely merge the prose. The final report retains all four branch findings plus the reconciled calculations and input versions. No unsupported demand means no invented return.
 
-For the demo, a few asynchronous tasks and typed local state are enough. Do not introduce a distributed scheduler, speculative recommendation or complex event-driven platform.
+Environmental/legal work (#8) is a separately developable tool/module inside Geospatial (#7), not a fifth top-level LLM. Its evidence, blockers and unknowns remain explicit in the combined result and report.
 
-The original drawing grouped environmental constraints into Geospatial and contained conflicting retry labels. The current plan retains five specialists plus Recommendation and Judge, with **maximum two quality-revision rounds**; transport retries remain separate. Revision arrows indicate possible targets, not a request to rerun every specialist. A revision affecting only final economics/budget can resume there without repeating the first wave.
+The Judge receives the actual recommendation, reconciled ledger, budget fit, original branch evidence and pinned comparables, with independent retrieval access. Code checks run on the same reconciled version. Keep **maximum two quality-revision rounds**; transport retries are separate. Rerun flagged modules and actual consumers, then Recommendation/recalculation and review. A demand change need not repeat independent cost or funding research, but it must invalidate demand-dependent calculations. A negative investment finding is a valid report.
+
+Use a few asynchronous calls and typed local state. No distributed scheduler or additional phase machinery is needed.
 
 ## Agent roles and dependencies
 
-| Role | Main responsibility | Required context |
+| Role | Responsibility | Inputs |
 |---|---|---|
-| Demand | Demand signals, seasonality, target visitors and existing supply | Proposal, relevant local observations/statistics, relevant comparables |
-| Geospatial | Access, routes, nearby facilities, infrastructure gaps and spatial context | Proposal geometry, cached GIS/OSM data, relevant local activity observations |
-| Environmental/legal | Protected areas, applicable constraints and matters needing verification | Proposal geometry, official layers/documents and cited evidence |
-| Economics | Research CAPEX/OPEX in parallel; then finalize benefits and sensitivity | Preparation: proposal/comparables. Finalization: cost preparation plus Demand, Geospatial and Environmental/legal outcomes |
-| Budget feasibility | Research funding/timeline in parallel; then calculate final affordability | Preparation: original budget/deadlines/funding. Finalization: prepared funding plus exact finalized economic ledger |
-| Recommendation | Reconcile findings and explain a defensible outcome | All five specialist results with their original evidence and blockers |
-| Reviewer / Judge | Check evidence, consistency, unsupported claims and specific corrections | Recommendation, all results, code-check findings, pinned comparables and independent retrieval |
+| Demand | Visitation, seasonality, supply and supported demand assumptions | Proposal, relevant observations and comparables |
+| Geospatial | Access, facilities, infrastructure gaps and environmental/legal screening | Proposal geometry, GIS/OSM, #8 screening tools and official evidence |
+| Economics | Sourced CAPEX/OPEX ledger, scenario assumptions and reusable economic calculator | Proposal and relevant cost comparables; does not wait for other branches |
+| Budget | Funding commitments, eligibility uncertainties, deadlines and reusable affordability calculator | Original budget/estimate and funding evidence; does not wait for Economics |
+| Recommendation | Reconcile all four findings, call economics then budget calculators, assemble report | Four branch results, original constraints and pinned comparables |
+| Reviewer / Judge | Check calculations, evidence, consistency and specific corrections | Actual recommendation and reconciled calculations, original results and independent retrieval |
 
-There is no extra mandatory manager LLM. Shared proposal context and explicit workflow code coordinate the assessment. All seven planned roles receive common internet search and page-reading tools with evidence capture; web access supplements the local evidence.
-
-Run Demand, Geospatial, Environmental/legal, Economics preparation and Budget preparation concurrently after validation/retrieval. Finalize Economics at the join, then calculate Budget fit from the exact final ledger. Recommendation and Judge preparation overlap on the frozen five-result snapshot; final Judge review waits for Recommendation. Preparation is useful work, not a final verdict.
+All **six LLM roles** have common internet search/page-reading tools with evidence capture. Environmental/legal tools are available within Geospatial. Workflow code dispatches and joins; no extra manager LLM is required.
 
 ## Similar-project vector search is part of the MVP
 
@@ -131,14 +121,14 @@ Use shared typed state rather than passing only prose summaries. Preserve:
 - The original proposal, goals, constraints and source snapshots.
 - An evidence registry with stable IDs, source URL/file/row, publisher, retrieval time, observation period and geographic coverage.
 - Metrics with values, units, currency where relevant, period, geography, evidence IDs and observed/calculated/assumed classification.
-- Every agent result: findings, metrics/calculations, sources, assumptions, uncertainty, missing data, blockers and completion status. Economics/Budget preparation and final outputs have distinct phase/version identifiers; provisional results cannot satisfy a final-result dependency.
+- Every branch result: findings, metrics/calculations, sources, assumptions, uncertainty, missing data, blockers and completion status; reconciled calculations are stored separately with their exact branch input versions.
 - The comparable-project bundle/index version, step input versions, revision counter and history.
 
 Python tools perform numerical and GIS calculations; LLMs explain findings. Keep financial cash flows separate from societal benefits. MVP uncertainty handling is transparent assumptions plus deterministic sensitivity analysis.
 
 The quality gate combines code checks (arithmetic, units, budget, evidence references and constraints) with LLM review (consistency, evidence quality and unsupported claims). Findings identify the responsible module and concrete correction.
 
-Rerun affected phases and downstream consumers only. A changed demand result invalidates final Economics, final Budget, Recommendation and Review/check preparation; independent cost/funding research and unrelated GIS/legal outputs remain reusable if their own inputs are unchanged. A funding-only correction invalidates Budget preparation/finalization and its consumers, not Economics. A materialized snapshot and its checks/review must use matching result versions. Limit quality correction to **two rounds**, independently of network retries. Preserve unresolved findings in the final report. An unavailable tool, insufficient evidence and a rejected investment are distinct states.
+Rerun only affected modules and actual consumers. A changed Demand result invalidates Recommendation's demand-dependent economics, budget fit and review; independent cost/funding research and unchanged GIS findings remain reusable. Funding-only changes require budget recalculation and a new recommendation/review. If a change requires fresh domain evidence, rerun the corresponding specialist as well. Review must use matching result versions. Limit quality correction to **two rounds**, independently of network retries; preserve unresolved defects in the report.
 
 ## Planned stack and scope
 
@@ -153,14 +143,14 @@ No runnable setup commands or locked library versions exist in this documentatio
 
 ## Implementation map
 
-All linked implementation issues were open when this context was prepared. Current issue bodies and their latest explicit decisions supply detailed requirements; older sections may predate appended updates.
+All linked implementation issues were open when this context was prepared. Current issue bodies supply component scope and handoffs. Legacy native blocking links may still show previous real-integration dependencies; use the four-branch plan and parallel work sections below to start development. #16 verifies all real wiring.
 
 | Area | Issues |
 |---|---|
 | Roadmap and priorities | [#1](https://github.com/jeniaxhd/investAdvisor/issues/1) |
 | Backend foundation and shared contracts | [#2](https://github.com/jeniaxhd/investAdvisor/issues/2), [#3](https://github.com/jeniaxhd/investAdvisor/issues/3) |
 | Regional evidence and internet tools | [#4](https://github.com/jeniaxhd/investAdvisor/issues/4), [#5](https://github.com/jeniaxhd/investAdvisor/issues/5) |
-| Demand, geospatial, environmental/legal | [#6](https://github.com/jeniaxhd/investAdvisor/issues/6), [#7](https://github.com/jeniaxhd/investAdvisor/issues/7), [#8](https://github.com/jeniaxhd/investAdvisor/issues/8) |
+| Demand, Geospatial and its environmental/legal module | [#6](https://github.com/jeniaxhd/investAdvisor/issues/6), [#7](https://github.com/jeniaxhd/investAdvisor/issues/7), [#8](https://github.com/jeniaxhd/investAdvisor/issues/8) |
 | Economics and budget | [#9](https://github.com/jeniaxhd/investAdvisor/issues/9), [#10](https://github.com/jeniaxhd/investAdvisor/issues/10) |
 | Recommendation and quality review | [#11](https://github.com/jeniaxhd/investAdvisor/issues/11), [#12](https://github.com/jeniaxhd/investAdvisor/issues/12) |
 | Workflow, API and frontend | [#13](https://github.com/jeniaxhd/investAdvisor/issues/13), [#14](https://github.com/jeniaxhd/investAdvisor/issues/14), [#15](https://github.com/jeniaxhd/investAdvisor/issues/15) |
@@ -168,23 +158,24 @@ All linked implementation issues were open when this context was prepared. Curre
 | Comparable-project retrieval | [#20](https://github.com/jeniaxhd/investAdvisor/issues/20) |
 | Stretch / post-MVP | [#17](https://github.com/jeniaxhd/investAdvisor/issues/17), [#18](https://github.com/jeniaxhd/investAdvisor/issues/18), [#19](https://github.com/jeniaxhd/investAdvisor/issues/19) |
 
-### Parallel development
+### Parallel development and accountable owners
 
-Agree the minimum JSON/Pydantic examples first (#3); implementation tracks can then start together using typed fixtures:
+Agree #3's minimum JSON/Pydantic contracts and fixtures first; #2 and #3 can start together. Every component task is independently deliverable against those fixtures after #3. Real producer wiring is accepted in #16, rather than making every component wait for the next.
 
-| Track | Independent work | Integration handoff |
+| Owner | MVP tasks | Start together / handoff |
 |---|---|---|
-| Data and retrieval | #4 corpus, #20 index/search | Canonical source-linked records and comparable bundle |
-| Shared tooling and orchestration | #5 tools, #13 phase scheduler | Tool contracts, fake-agent runs and phase events |
-| Specialists | #6/#7/#8 plus #9 costs and #10 funding | Preparation and final-result schemas with example outputs |
-| Decision and quality | #11 recommendation, #12 checks/Judge | Frozen five-result fixtures and actionable review findings |
-| API and interface | #14 API, #15 frontend; prepare #16 scenarios | Shared OpenAPI/event/report examples, fixture adapter |
+| @strongsasha | #2 backend, #4 data, #6 Demand, #10 Budget | Backend/data first; Demand and Budget consume shared fixtures |
+| @bodikqq | #3 contracts, #5 web tools, #12 Judge/checks, #13 workflow | Publish contracts first; tools, reviewer and fake-agent workflow can proceed independently |
+| @jeniaxhd | #20 retrieval, #7 Geospatial, #9 Economics | Start retrieval on a canonical fixture; GIS and Economics use shared fixtures |
+| @hullss | #8 environmental/legal tools, #11 reconciliation/report, #14 API, #15 UI, #16 integration | Separate module/fixtures first; API and UI use agreed request/event/report examples |
 
-An issue's completion blocker does not prevent starting against those contracts. Existing accountable developers remain unchanged; agree interfaces and coordinate shared-file edits. Avoid waiting for the entire specialist chain before starting the API, UI or reviewer. Finish #16 by integrating one complete, traceable assessment.
+One person works through their own queue; these are parallel team tracks, not a requirement for one person to implement several tasks simultaneously. Existing assignees are retained. @hullss and @jeniaxhd agree the #8/#7 tool boundary; @hullss consumes #9/#10 calculator contracts in #11. @bodikqq owns shared schemas/workflow; contributors avoid editing those files concurrently.
 
-Progress events should distinguish preparation, waiting for required inputs, finalization and completion. Several specialist cards may be active simultaneously; do not show a fabricated percentage or a provisional economic/budget result as final.
+#16 is the final integration gate for #2–#15 and #20. It wires real producers, verifies startup retrieval and four-way execution, reconciled financial consistency, targeted revisions, API/UI and one complete demo. Component tests may use fixtures; the integrated live path cannot substitute fake results for real outputs.
 
-Use #16 to verify the positive/modify/reject paths, missing evidence, unavailable external tools and exhausted revision rounds. Keep this context and the diagram references current as implementation decisions change.
+Progress shows validation/retrieval, four analyses, reconciliation, review/revisions and completion. Initial economic/budget estimates are labeled; final figures come from reconciled calculations. No fabricated percentage is needed.
+
+Post-MVP: @jeniaxhd owns #17 Monte Carlo and #19 portfolio optimization; @strongsasha owns #18 demand forecasting. These do not block #16.
 
 ## Source notes
 
