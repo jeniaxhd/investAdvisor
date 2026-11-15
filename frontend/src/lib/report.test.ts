@@ -32,8 +32,13 @@ test("saved scenarios retain consistent supplied figures and visibly synthetic e
             report.proposal.estimated_cost - report.proposal.available_budget,
           ),
     );
-    assert.equal(report.context.region_summary.kind, "synthetic");
-    assert.ok(report.context.sources.every((source) => !source.url));
+    if (!id.startsWith("cottage")) {
+      assert.equal(report.context.region_summary.kind, "synthetic");
+      assert.ok(report.context.sources.every((source) => !source.url));
+    } else {
+      assert.equal(report.context.region_summary.kind, "observed");
+      assert.equal(report.context.statistics?.length, 12);
+    }
   }
   const baseline = getSavedReport("baseline");
   const lower = getSavedReport("low_budget");
@@ -258,4 +263,29 @@ test("live errors display the backend explanation and keep fallback explicit", a
   await assert.rejects(requestAssessment(
     getSavedReport("baseline").proposal, "live", "baseline", new AbortController().signal,
   ), /Konfigurácia LLM.*HTTP 503/);
+});
+
+
+test("scorecard rejects changed threshold, average, duplicate criteria and inflated acceptance", () => {
+  for (const mutation of [
+    (r: ReturnType<typeof getSavedReport>) => { r.scoring!.average = 10; },
+    (r: ReturnType<typeof getSavedReport>) => { r.scoring!.threshold = 6 as 7; },
+    (r: ReturnType<typeof getSavedReport>) => { r.judge_review.scores[19] = r.judge_review.scores[0]; },
+    (r: ReturnType<typeof getSavedReport>) => { r.judge_review.scores[0].score = 11; },
+    (r: ReturnType<typeof getSavedReport>) => { r.judge_review.scores[0].source_ids = ["invented"]; },
+    (r: ReturnType<typeof getSavedReport>) => { r.recommendation.outcome = "SUPPORT"; },
+  ]) {
+    const report=getSavedReport("cottage"); mutation(report); assert.throws(()=>parseReport(report));
+  }
+  assert.equal(parseReport(getSavedReport("cottage_accepted")).scoring!.decision, "ACCEPTED");
+  assert.equal(parseReport(getSavedReport("cottage")).scoring!.decision, "NOT_RECOMMENDED");
+});
+
+
+test("internal consistency has assessment provenance without a fabricated external citation",()=>{
+  const report=getSavedReport("cottage_accepted");
+  for (const entry of report.judge_review.scores.filter(s=>["evidence_strength","cross_consistency","delivery_readiness","public_value"].includes(s.criterion))) {entry.evidence_kind="assessment";entry.source_ids=[];}
+  const score=report.judge_review.scores.find(s=>s.criterion==="cross_consistency")!;
+  assert.equal(parseReport(report).judge_review.scores.find(s=>s.criterion==="cross_consistency")!.evidence_kind,"assessment");
+  score.criterion="unmet_need";assert.throws(()=>parseReport(report));
 });

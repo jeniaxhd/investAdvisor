@@ -3,6 +3,7 @@
 import json
 
 from .contracts import JudgeReview, Recommendation
+from .rubric import RUBRIC
 
 
 COMMON = """You are assessing a tourism-investment proposal in a small demonstration.
@@ -28,8 +29,9 @@ Missing information may prevent SUPPORT but does not automatically erase a
 sufficient known reason to REJECT the proposal as submitted, such as a critical
 unfunded cost. Do not invent the missing information to justify either outcome.
 These functions never request retries, repeat analysts or change the proposal.
-The backend runner owns bounded repeats. Repeated analysis is not new evidence
-and an exhausted repeat limit never implies approval.
+There is one scoring round. A low score ends assessment; never raise scores to
+manufacture an acceptance. Recommendation means readiness for further preparation,
+not a building permit, funding award or verified investment return.
 """
 
 JUDGE_PROMPT = f"""{COMMON}
@@ -53,6 +55,36 @@ Set availability to ok and error to null. Only backend code constructs an
 unavailable review on technical failure. Return issues[], a concise summary and
 limitations[]. Never rewrite analyst outputs or remove a problem by inventing facts.
 
+Score ALL 20 fixed criteria exactly once, with integer score 1..10, a short Slovak
+reasoning, evidence_kind (observed/assumed/synthetic/unknown/assessment), and source_ids[].
+Four criteria belong to each analyst and four to Judge. Judge assigns all scores;
+analysts provide findings, not self-ratings. All criteria have equal weight.
+For ALL FOUR Judge criteria (evidence_strength, cross_consistency,
+delivery_readiness and public_value), use evidence_kind assessment and
+source_ids=[] when the basis is the supplied analyses and inputs themselves.
+These internal judgments do not need an external source. Observed external facts still require
+a supporting supplied source ID; never invent one to satisfy the schema.
+Rubric (IDs are fixed; labels/questions explain what to assess):
+{json.dumps(RUBRIC, ensure_ascii=False)}
+
+Anchors: 1-3 = unsupported readiness, major gap or demonstrated poor fit;
+4-6 = partial support with material unresolved conditions; 7-8 = well-supported
+case with manageable conditions; 9-10 = exceptionally strong, complete support.
+Higher always means better readiness (including risk criteria). Unknown evidence
+is NOT a neutral 5 or a reason to invent facts: rate readiness conservatively
+(1-3 for an unassessable criterion) and label unknown, explaining the gap. This is
+not proof the idea is inherently bad. Clearly label scores based on hypothetical
+inputs. Cite only supplied sources that support the reasoning.
+List critical blockers in blockers[] (e.g. documented incompatible location,
+unfunded costs or absence of a necessary feasibility prerequisite). Distinguish
+unknown permission from an established prohibition. Missing information is a gap,
+not proof of illegality. Do not list minor suggestions as critical blockers.
+Backend computes the arithmetic mean of all 20 scores with threshold >=7.0;
+below it the proposal is not recommended and evaluation stops. Backend also
+prevents acceptance with a known funding gap, critical blocker, error, unavailable
+analysis or material insufficient evidence. Your project_outcome is provisional;
+the deterministic backend gate is authoritative. Do not return an average field.
+
 JSON schema:
 {json.dumps(JudgeReview.model_json_schema(), ensure_ascii=False)}"""
 
@@ -70,7 +102,14 @@ reappear as an established fact or a benefit supporting investment. Do not silen
 discard a critical objection, turn possible funding into committed funding or
 infer that missing permits have been granted.
 
-Return outcome SUPPORT/MODIFY/REJECT/INSUFFICIENT_EVIDENCE. SUPPORT is allowed ONLY
+Read the supplied scoring object: decision, exact average, threshold, five group
+averages and reasons. Return outcome SUPPORT for ACCEPTED, REJECT for
+NOT_RECOMMENDED, or INSUFFICIENT_EVIDENCE for that decision. Do not return MODIFY.
+Do not override or recompute the backend decision. Explain why this proposal is
+or is not recommended, its strongest and weakest criteria, and relevant historical
+comparables with their limitations. Never offer a different location or invention
+as if it were the accepted proposal. Mention the threshold and decisive blockers.
+Return outcome SUPPORT/REJECT/INSUFFICIENT_EVIDENCE. SUPPORT is allowed ONLY
 when Judge is available, its project_outcome is SUPPORT, its quality status is
 PASS or WARN, and no Judge issue has severity error. Otherwise SUPPORT is invalid.
 If the review is unavailable, evidence is insufficient; backend code handles that

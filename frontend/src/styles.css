@@ -324,12 +324,7 @@ select {
   padding-left: 33px;
   text-overflow: ellipsis;
 }
-.amount-fields {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 12px;
-}
-.amount-fields input {
+.budget-field input {
   font-size: 16px;
   letter-spacing: -0.4px;
 }
@@ -1328,3 +1323,33 @@ details .text-list {
     transition: none !important;
   }
 }
+
+.scorecard { background: #fff; border: 1px solid #d9dfd6; border-radius: 16px; padding: 28px; margin: 24px 0; }
+.scorecard.accepted { border-top: 4px solid #427157; }
+.scorecard.not_recommended { border-top: 4px solid #b0783a; }
+.scorecard-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.scorecard h2 { font-size: 26px; line-height: 1.2; max-width: 570px; }
+.total-score { color: #325a44; font-size: 42px; white-space: nowrap; }
+.total-score small { font-size: 18px; font-weight: 400; }
+.group-scores { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin: 22px 0; }
+.group-scores > div { background: #f2f5ef; border-radius: 8px; padding: 12px; display: grid; gap: 8px; }
+.group-scores span, .group-scores small { font-size: 12px; }
+.group-scores strong { font-size: 22px; }
+.group-scores meter { width: 100%; accent-color: #497359; }
+.score-table-wrap { overflow-x: auto; margin: 16px 0; }
+.score-table { border-collapse: collapse; width: 100%; font-size: 14px; text-align: left; }
+.score-table th, .score-table td { padding: 14px 10px; border-bottom: 1px solid #dce2d8; vertical-align: top; }
+.score-table th { color: #52634f; font-size: 12px; }
+.score-table td:first-child { min-width: 170px; }
+.score-table small { display: block; color: #647260; font-size: 11px; line-height: 1.5; margin: 4px 0; }
+.score-table strong { font-weight: 600; }
+.score-low { color: #966125; font-weight: 700; white-space: nowrap; }
+.score-good { color: #356647; font-weight: 700; white-space: nowrap; }
+.statistics { margin: 28px 0; }
+@media (max-width: 600px) { .scorecard { padding: 18px; } .scorecard-header { align-items: flex-start; flex-direction: column-reverse; gap: 4px; } .total-score { font-size: 34px; } }
+.candidate-list { display: grid; gap: 22px; margin: 26px 0; }
+.candidate-option { padding: 26px; background: #fff; border: 1px solid #d9dfd6; border-radius: 16px; }
+.candidate-option.chosen { border: 2px solid #497359; background: #f7faf5; }
+.candidate-option h3 { font-size: 23px; margin: 8px 0; }
+.candidate-option > details { border-top: 1px solid #d9dfd6; padding-top: 16px; margin-top: 16px; }
+@media (max-width:600px) { .candidate-option { padding: 18px; } }

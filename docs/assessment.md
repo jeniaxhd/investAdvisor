@@ -1,3 +1,5 @@
+> Current behavior: [Scored recommendation](scoring.md) supersedes the earlier full-repeat and unscored outcome rules below. Historical rehearsal results do not validate the new scoring flow.
+
 # Assessment API
 
 The integrated FastAPI app in `backend/main.py` uses the existing four analyst

@@ -89,7 +89,8 @@
         "title": "Syntetické vstupy pripravené výlučne pre demo; nejde o externý zdroj.",
         "url": null
       }
-    ]
+    ],
+    "statistics": []
   },
   "results": [
     {
@@ -176,7 +177,7 @@
     "availability": "ok",
     "error": null,
     "status": "WARN",
-    "project_outcome": "MODIFY",
+    "project_outcome": "REJECT",
     "issues": [
       {
         "role": "demand",
@@ -188,14 +189,156 @@
     "limitations": [
       "Syntetická uložená ukážka chyby v analýze, nie dôkaz rastu návštevnosti.",
       "Dopyt, povolenia a prevádzkové náklady zostávajú neoverené."
-    ]
+    ],
+    "scores": [
+      {
+        "criterion": "unmet_need",
+        "score": 4,
+        "reasoning": "Syntetická ukážka hodnotenia pripravenosti; chýbajú rozhodujúce podklady.",
+        "evidence_kind": "synthetic",
+        "source_ids": []
+      },
+      {
+        "criterion": "target_fit",
+        "score": 4,
+        "reasoning": "Syntetická ukážka hodnotenia pripravenosti; chýbajú rozhodujúce podklady.",
+        "evidence_kind": "synthetic",
+        "source_ids": []
+      },
+      {
+        "criterion": "seasonality",
+        "score": 4,
+        "reasoning": "Syntetická ukážka hodnotenia pripravenosti; chýbajú rozhodujúce podklady.",
+        "evidence_kind": "synthetic",
+        "source_ids": []
+      },
+      {
+        "criterion": "differentiation",
+        "score": 4,
+        "reasoning": "Syntetická ukážka hodnotenia pripravenosti; chýbajú rozhodujúce podklady.",
+        "evidence_kind": "synthetic",
+        "source_ids": []
+      },
+      {
+        "criterion": "access",
+        "score": 4,
+        "reasoning": "Syntetická ukážka hodnotenia pripravenosti; chýbajú rozhodujúce podklady.",
+        "evidence_kind": "synthetic",
+        "source_ids": []
+      },
+      {
+        "criterion": "utilities",
+        "score": 4,
+        "reasoning": "Syntetická ukážka hodnotenia pripravenosti; chýbajú rozhodujúce podklady.",
+        "evidence_kind": "synthetic",
+        "source_ids": []
+      },
+      {
+        "criterion": "environmental_fit",
+        "score": 4,
+        "reasoning": "Syntetická ukážka hodnotenia pripravenosti; chýbajú rozhodujúce podklady.",
+        "evidence_kind": "synthetic",
+        "source_ids": []
+      },
+      {
+        "criterion": "site_feasibility",
+        "score": 4,
+        "reasoning": "Syntetická ukážka hodnotenia pripravenosti; chýbajú rozhodujúce podklady.",
+        "evidence_kind": "synthetic",
+        "source_ids": []
+      },
+      {
+        "criterion": "investment_value",
+        "score": 4,
+        "reasoning": "Syntetická ukážka hodnotenia pripravenosti; chýbajú rozhodujúce podklady.",
+        "evidence_kind": "synthetic",
+        "source_ids": []
+      },
+      {
+        "criterion": "operating_sustainability",
+        "score": 4,
+        "reasoning": "Syntetická ukážka hodnotenia pripravenosti; chýbajú rozhodujúce podklady.",
+        "evidence_kind": "synthetic",
+        "source_ids": []
+      },
+      {
+        "criterion": "benefit_case",
+        "score": 4,
+        "reasoning": "Syntetická ukážka hodnotenia pripravenosti; chýbajú rozhodujúce podklady.",
+        "evidence_kind": "synthetic",
+        "source_ids": []
+      },
+      {
+        "criterion": "downside_resilience",
+        "score": 4,
+        "reasoning": "Syntetická ukážka hodnotenia pripravenosti; chýbajú rozhodujúce podklady.",
+        "evidence_kind": "synthetic",
+        "source_ids": []
+      },
+      {
+        "criterion": "capital_coverage",
+        "score": 4,
+        "reasoning": "Syntetická ukážka hodnotenia pripravenosti; chýbajú rozhodujúce podklady.",
+        "evidence_kind": "synthetic",
+        "source_ids": []
+      },
+      {
+        "criterion": "estimate_completeness",
+        "score": 4,
+        "reasoning": "Syntetická ukážka hodnotenia pripravenosti; chýbajú rozhodujúce podklady.",
+        "evidence_kind": "synthetic",
+        "source_ids": []
+      },
+      {
+        "criterion": "funding_certainty",
+        "score": 4,
+        "reasoning": "Syntetická ukážka hodnotenia pripravenosti; chýbajú rozhodujúce podklady.",
+        "evidence_kind": "synthetic",
+        "source_ids": []
+      },
+      {
+        "criterion": "contingency",
+        "score": 4,
+        "reasoning": "Syntetická ukážka hodnotenia pripravenosti; chýbajú rozhodujúce podklady.",
+        "evidence_kind": "synthetic",
+        "source_ids": []
+      },
+      {
+        "criterion": "evidence_strength",
+        "score": 4,
+        "reasoning": "Syntetická ukážka hodnotenia pripravenosti; chýbajú rozhodujúce podklady.",
+        "evidence_kind": "synthetic",
+        "source_ids": []
+      },
+      {
+        "criterion": "cross_consistency",
+        "score": 4,
+        "reasoning": "Syntetická ukážka hodnotenia pripravenosti; chýbajú rozhodujúce podklady.",
+        "evidence_kind": "synthetic",
+        "source_ids": []
+      },
+      {
+        "criterion": "delivery_readiness",
+        "score": 4,
+        "reasoning": "Syntetická ukážka hodnotenia pripravenosti; chýbajú rozhodujúce podklady.",
+        "evidence_kind": "synthetic",
+        "source_ids": []
+      },
+      {
+        "criterion": "public_value",
+        "score": 4,
+        "reasoning": "Syntetická ukážka hodnotenia pripravenosti; chýbajú rozhodujúce podklady.",
+        "evidence_kind": "synthetic",
+        "source_ids": []
+      }
+    ],
+    "blockers": []
   },
   "recommendation": {
-    "outcome": "MODIFY",
+    "outcome": "REJECT",
     "rationale": [
-      "Odstráňte nepodložené tvrdenie o raste návštevnosti o 25 %, ktoré označil Judge; nejde o overený prínos.",
-      "Pri nákladoch 120 000 EUR a rozpočte 90 000 EUR zostáva finančný rozdiel 30 000 EUR.",
-      "Chýbajú podklady o dopyte a realizovateľnosti, preto návrh zatiaľ nemožno podporiť."
+      "Návrh v tejto podobe zatiaľ neodporúčame; ide o syntetické uložené hodnotenie.",
+      "Priemer a kritické prekážky sú uvedené v bodovom hodnotení; chýbajúce podklady nemožno nahradiť opakovaním analýzy."
     ],
     "changes_or_next_steps": [
       "Získajte údaje o návštevnosti a parkovaní namiesto tvrdenia o potvrdenom raste.",
@@ -214,5 +357,24 @@
     "currency": "EUR"
   },
   "mode": "saved_demo",
-  "analysis_rounds": 3
+  "analysis_rounds": 1,
+  "scoring": {
+    "average": 4.0,
+    "threshold": 7.0,
+    "group_averages": {
+      "demand": 4.0,
+      "location": 4.0,
+      "economics": 4.0,
+      "budget": 4.0,
+      "judge": 4.0
+    },
+    "criterion_count": 20,
+    "decision": "NOT_RECOMMENDED",
+    "reasons": [
+      "Priemer 4.00/10 z 20 rovnako vážených kritérií; hranica je 7.00/10.",
+      "Návrh sa v tejto podobe neodporúča; hodnotenie sa ukončuje bez automatického opakovania.",
+      "Nepokryté náklady 30000 EUR podľa dodaných vstupov.",
+      "Kontrola obsahuje nevyriešenú závažnú chybu v podkladoch alebo analýzach."
+    ]
+  }
 }

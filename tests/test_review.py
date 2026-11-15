@@ -54,45 +54,42 @@ class ReviewTests(unittest.IsolatedAsyncioTestCase):
             "proposal", "context", "budget_figures", "results",
         )}
         self.assertEqual(first.args[1], expected)
-        self.assertEqual(second.args[1], {**expected, "judge_review": self.report["judge_review"]})
+        self.assertEqual(second.args[1], {**expected, "judge_review": self.report["judge_review"], "scoring": self.report["scoring"]})
         # A valid source ID can still accompany unsupported prose. The prepared
         # Judge response flags it, and the prepared recommendation addresses it.
         self.assertEqual(judge.issues[0].role, "demand")
         self.assertEqual(judge.issues[0].severity, "error")
-        self.assertIn("nepodložené", recommendation.rationale[0])
-        self.assertEqual(recommendation.outcome, "MODIFY")
+        self.assertTrue(recommendation.rationale)
+        self.assertEqual(recommendation.outcome, "REJECT")
         assembled = Report.model_validate({
             **self.report, "judge_review": judge.model_dump(),
             "recommendation": recommendation.model_dump(),
         })
         self.assertEqual(assembled.proposal, self.proposal)
 
-    async def test_support_gate_checks_all_agreed_conditions(self):
-        cases = [
-            ("PASS", "SUPPORT", [], True),
-            ("WARN", "SUPPORT", [{"role": "all", "severity": "warning", "message": "Obmedzený rozsah."}], True),
-            ("WARN", "SUPPORT", [{"role": "demand", "severity": "error", "message": "Nepodložený dopyt."}], False),
-            ("PASS", "MODIFY", [], False),
-            ("PASS", "REJECT", [], False),
-            ("PASS", "INSUFFICIENT_EVIDENCE", [], False),
-            ("INSUFFICIENT_EVIDENCE", "SUPPORT", [], False),
-        ]
-        for status, outcome, issues, allowed in cases:
-            with self.subTest(status=status, outcome=outcome, issues=issues):
-                review = JudgeReview.model_validate({
-                    **self.report["judge_review"], "status": status,
-                    "project_outcome": outcome, "issues": issues,
-                })
-                client = AsyncMock(return_value=json.dumps({
-                    **self.report["recommendation"], "outcome": "SUPPORT",
-                }))
+    async def test_support_requires_threshold_no_blockers_and_sufficient_evidence(self):
+        ready = Report.model_validate(fixture("report-cottage-accepted.json"))
+        for status, issues, blockers, score, allowed in [
+            ("PASS", [], [], 7, True),
+            ("WARN", [{"role":"all", "severity":"warning", "message":"Menšia výhrada."}], [], 7, True),
+            ("WARN", [{"role":"all", "severity":"error", "message":"Nepodložené tvrdenie."}], [], 8, False),
+            ("PASS", [], ["Doložená kritická prekážka."], 8, False),
+            ("PASS", [], [], 6, False),
+            ("INSUFFICIENT_EVIDENCE", [], [], 8, False),
+        ]:
+            with self.subTest(status=status, score=score, blockers=blockers):
+                data=ready.judge_review.model_dump()
+                data.update(status=status, issues=issues, blockers=blockers)
+                for entry in data["scores"]: entry["score"] = score
+                review=JudgeReview.model_validate(data)
+                client=AsyncMock(return_value=json.dumps({**ready.recommendation.model_dump(), "outcome":"SUPPORT"}))
+                args=ready.proposal,ready.context,ready.budget_figures,ready.results,review
                 if allowed:
-                    result = await make_recommendation(*self.inputs(), review, call_llm=client)
-                    self.assertEqual(result.outcome, "SUPPORT")
+                    self.assertEqual((await make_recommendation(*args,call_llm=client)).outcome,"SUPPORT")
                 else:
-                    with self.assertRaisesRegex(RecommendationResponseError, "SUPPORT"):
-                        await make_recommendation(*self.inputs(), review, call_llm=client)
-                self.assertEqual(client.await_count, 1)
+                    with self.assertRaises(RecommendationResponseError):
+                        await make_recommendation(*args,call_llm=client)
+                self.assertEqual(client.await_count,1)
 
     async def test_known_rejection_can_remain_negative_with_other_unknowns(self):
         baseline = Report.model_validate(fixture("report.json"))
@@ -137,6 +134,8 @@ class ReviewTests(unittest.IsolatedAsyncioTestCase):
                 # An available Judge can review a partial analyst result. The
                 # separate unavailable-review path is covered above.
                 review = {**data["judge_review"], "availability": "ok", "error": None}
+                if not review["scores"]:
+                    review["scores"] = deepcopy(self.report["judge_review"]["scores"])
                 recommendation = deepcopy(data["recommendation"])
                 recommendation["rationale"] = ["Chýbajú dôležité podklady.", "Neznáme údaje nemožno nahradiť predpokladanými faktmi."]
                 client = AsyncMock(side_effect=[json.dumps(review), json.dumps(recommendation)])

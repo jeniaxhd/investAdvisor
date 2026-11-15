@@ -1,3 +1,13 @@
+## Cottage example added 14 November 2026
+
+`cottage-context.json` is a separate, manually selected Nová Sedlica pack. It adds
+12 sourced statistics and five manual comparables (three accommodation facilities,
+P+R Eurocamp and public toilets at Beliansky rybník); see
+[docs/scoring.md](../docs/scoring.md) for exact periods, limitations and selection.
+Web descriptions are undated and were checked on 14 November 2026. The annual
+report concerns 2024, not 2026. No costs, permits, occupancy rates or success
+outcomes are invented. The positive saved scenario is not part of live context.
+
 # Prepared Poloniny context
 
 The live assessment loader defaults to [poloniny-context.json](poloniny-context.json).

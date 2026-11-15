@@ -34,6 +34,9 @@ export type PreparedContext = {
   funding_notes: ContextNote[];
   similar_projects: SimilarProject[];
   sources: Source[];
+  statistics?: (ContextNote & {
+    label: string; value: number; unit: string; period: string; scope: string;
+  })[];
 };
 export type AnalystResult = {
   role: Role;
@@ -58,6 +61,19 @@ export type JudgeReview = {
   }[];
   summary: string;
   limitations: string[];
+  scores: CriterionScore[];
+  blockers: string[];
+};
+export type CriterionScore = {
+  criterion: string; score: number; reasoning: string;
+  evidence_kind: "observed" | "assumed" | "synthetic" | "unknown" | "assessment";
+  source_ids: string[];
+};
+export type ScoreSummary = {
+  average: number | null; threshold: 7;
+  group_averages: Record<string, number>; criterion_count: number;
+  decision: "ACCEPTED" | "NOT_RECOMMENDED" | "INSUFFICIENT_EVIDENCE";
+  reasons: string[];
 };
 export type Recommendation = {
   outcome: Outcome;
@@ -79,4 +95,18 @@ export type Report = {
   };
   mode: Mode;
   analysis_rounds: number;
+  scoring: ScoreSummary | null;
+};
+
+export type CandidateId = "parking" | "cottage" | "toilets";
+export type OpportunityRequest = {
+  location: string; description: string; available_budget: number | null;
+  currency: string; goals: string[];
+};
+export type CandidateReport = { id: CandidateId; title: string; cost_basis: string; report: Report };
+export type OpportunityReport = {
+  request: OpportunityRequest; candidates: CandidateReport[];
+  recommended_candidate_id: CandidateId | null;
+  decision: "RECOMMENDED" | "NO_RECOMMENDATION" | "INSUFFICIENT_EVIDENCE";
+  rationale: string[]; limitations: string[]; mode: Mode;
 };

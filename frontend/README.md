@@ -1,3 +1,24 @@
+# Current place-first UI
+
+The form asks for place, objective and available budget. It calls POST /recommend
+and shows three output candidates: parking, cottage and public toilets. The user
+does not choose a facility. Each output has 20 scores, analyst explanations and
+reasons for acceptance/rejection; a top result recommends the highest-scoring
+eligible option or says no option is currently recommended. Historical statistics
+and existing comparable facilities stay visible below.
+
+Saved scenario selection changes the evidence snapshot, not the desired facility.
+Switching from the hypothetical snapshot to live resets its hypothetical request.
+See [docs/scoring.md](../docs/scoring.md) for current contract and scoring policy.
+The single-project integration notes below describe the legacy /assess boundary.
+
+## Current scored report
+
+Earlier single-project fixture: cottage in Nová Sedlica (not the active form). One scored round replaces the
+older repeat loop. The report shows 20 criteria, group averages, threshold 7.00,
+reasons, dated statistics and real comparable facilities. A separate accepted
+saved cottage is explicitly hypothetical. See [docs/scoring.md](../docs/scoring.md).
+
 # InvestAdvisor frontend — issue #8
 
 Local React/TypeScript demo with a Slovak interface. The FastAPI assessment endpoint is integrated; real model execution requires backend credentials. The UI uses the shared contract in [docs/contracts.md](../docs/contracts.md).
@@ -37,6 +58,7 @@ All saved reports are **synthetic, prewritten examples**, not captured model res
 `src/lib/report.ts` contains the single request/validation boundary; `src/lib/types.ts` mirrors the fields rendered from `shared/contracts.py`. Tests read the actual upstream JSON examples to prevent contract drift. No API keys belong in the frontend.
 
 - One `POST /assess`, JSON body = `Proposal` (`description`, `location`, nullable `estimated_cost`/`available_budget`, `currency`, optional `goals`).
+- The form collects the available budget without a separate estimated-cost field. Live submissions send `estimated_cost: null`; saved examples retain their fixed supplied costs and financial figures.
 - `Accept-Language: sk-SK` requests Slovak report content. Backend/model prompts must honour it; the frontend does not translate model text.
 - Response = shared `Report`: `proposal`, `context`, `results`, `judge_review`, `recommendation`, `budget_figures`, `mode`, `analysis_rounds`.
 - Roles are lowercase `demand/location/economics/budget`. `availability: ok/unavailable` and nullable `error` are respected for both analysts and Judge.

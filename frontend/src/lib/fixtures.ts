@@ -2,6 +2,9 @@ import baselineJson from "../../../examples/report.json" with { type: "json" };
 import unavailableJson from "../../../examples/report-unavailable.json" with { type: "json" };
 import missingDataJson from "../../../examples/report-missing-data.json" with { type: "json" };
 import judgeWarningJson from "../../../examples/report-judge-warning.json" with { type: "json" };
+import cottageJson from "../../../examples/report-cottage.json" with { type: "json" };
+import acceptedCottageJson from "../../../examples/report-cottage-accepted.json" with { type: "json" };
+import { summarizeScores } from "./scoring.ts";
 import type { Report } from "./types.ts";
 
 // Use #3's actual wire examples directly, so schema changes break our checks.
@@ -30,8 +33,11 @@ lowBudget.recommendation.rationale = [
   "Chýbajúcich 90 000 EUR nie je pokrytých. Ďalšie financovanie nie je potvrdené.",
   "Dopyt, realizovateľnosť a prevádzkové náklady zostávajú nedoložené.",
 ];
+lowBudget.scoring = summarizeScores(lowBudget);
 
 export const scenarios = {
+  cottage: { label: "Chata v Novej Sedlici · reálne podklady", report: cottageJson as Report },
+  cottage_accepted: { label: "Chata · prijatý hypotetický scenár", report: acceptedCottageJson as Report },
   baseline: {
     label: "Parkovisko pri chodníku · základný príklad",
     report: baseline,
