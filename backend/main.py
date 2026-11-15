@@ -3,6 +3,7 @@
 from typing import Annotated, Literal
 
 from fastapi import Depends, FastAPI, HTTPException
+from fastapi.responses import Response
 
 from backend.assessment import (
     AssessmentError, ReviewStages, load_context, load_saved_report, run_assessment,
@@ -12,7 +13,7 @@ from investadvisor.analysts import CallLLM
 from investadvisor.review import make_recommendation, review_analyses
 from shared.contracts import CostEstimate, AnalystResult, BudgetFigures, JudgeReview, PreparedContext, Proposal, Report
 
-from backend.opportunities import OpportunityRequest, OpportunityReport, recommend_opportunities
+from backend.opportunities import CandidateId, OpportunityRequest, OpportunityReport, recommend_opportunities
 
 app = FastAPI(title="Invest Advisor")
 
@@ -71,3 +72,19 @@ async def recommend(
         return await recommend_opportunities(request,call_llm=llm)
     except AssessmentError as exc:
         raise HTTPException(status_code=exc.status_code,detail=str(exc)) from None
+
+
+@app.post("/reports/{candidate_id}.pdf", response_class=Response)
+def export_candidate_pdf(candidate_id: CandidateId, report: OpportunityReport) -> Response:
+    """Export the validated snapshot in a worker thread, without model calls."""
+    from backend.pdf_reports import render_candidate_pdf, pdf_filename
+
+    return Response(
+        render_candidate_pdf(report, candidate_id),
+        media_type="application/pdf",
+        headers={
+            "Content-Disposition": f'attachment; filename="{pdf_filename(candidate_id)}"',
+            "Cache-Control": "no-store",
+            "X-Content-Type-Options": "nosniff",
+        },
+    )

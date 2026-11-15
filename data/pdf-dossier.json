@@ -1,0 +1,85 @@
+{
+  "version": "2026-11-15.1",
+  "verified_on": "15.11.2026",
+  "scope": "Uložené prezentačné demo. Reálne verejné podklady, modelové analýzy a projektové predpoklady.",
+  "budgets": {
+    "cottage": [
+      ["Príprava a projekt", 12000, "Štúdia, geodézia, projekt, odborné preverenie a príprava obstarania."],
+      ["Základy a zemné práce", 20000, "Pracovný rámec pre jednoduchý terén; geológia a rozsah nie sú zistené."],
+      ["Budova a vnútorné technológie", 130000, "Približne 80 m²; obálka, dokončenie a vnútorné rozvody. Nie cenová ponuka."],
+      ["Prípojky a odpadové vody", 18000, "Modelový rámec pre vodu, energiu a zákonné riešenie odpadových vôd."],
+      ["Vybavenie", 18000, "Lôžka, kuchynka, nábytok, sušenie a úschova výstroja."],
+      ["Exteriér a prístup", 10000, "Malé úpravy, tienené osvetlenie a úschova bicyklov; bez novej lesnej cesty."],
+      ["Stavebná rezerva", 22000, "10,6 % z 208 000 EUR; na odchýlky rozsahu a ceny."],
+      ["Prevádzková hotovosť", 10000, "Oddelená likvidná rezerva na rozbeh a slabšiu sezónu."]
+    ],
+    "parking": [
+      ["Príprava a projekt", 5000, "Geodézia, návrh, dopravné riešenie a preverenie podmienok."],
+      ["Zemné práce", 8000, "Úprava už využívanej plochy; bez overenej geológie."],
+      ["Podklad a povrch", 30000, "Modelový rozsah približne 12 miest, nejde o jednotkovú ponuku."],
+      ["Odvodnenie", 8000, "Návrh a realizácia podľa budúceho miestneho posúdenia."],
+      ["Značenie a vybavenie", 4000, "Bezpečné vyznačenie a orientácia návštevníkov."],
+      ["Stavebná rezerva", 10000, "Modelová rezerva; pozemok a ročná údržba nie sú zahrnuté."]
+    ],
+    "toilets": [
+      ["Príprava a projekt", 4000, "Preverenie osadenia, sietí, obsluhy a povoľovacích podmienok."],
+      ["Hygienický modul", 22000, "Dve kabíny, jedna bezbariérová; model, nie dodávateľská ponuka."],
+      ["Základ a osadenie", 3000, "Jednoduchý pripravený podklad; rozsah treba overiť."],
+      ["Voda, energia a odpad", 7000, "Prípojky a riešenie odpadových vôd sú modelové."],
+      ["Prístup a úpravy", 3000, "Bezbariérové napojenie a menšie úpravy okolia."],
+      ["Stavebná rezerva", 6000, "Nezahŕňa kúpu pozemku ani priebežné čistenie."]
+    ]
+  },
+  "financial_model": {
+    "fixed_costs": [["Správa a pravidelný servis",3000],["Poistenie a administratíva",1000],["Základné energie",1500],["Hotovostná rezerva na obnovu",2000]],
+    "variable_cost_ratio": 0.25,
+    "scenarios": [["Slabý",65,180],["Základný",100,210],["Silný",135,240]],
+    "unit": "Predaná noc celého objektu, nie lôžkonoc.",
+    "limitations": "Syntetický citlivostný model, nie prognóza. Prevádzkový prebytok zahŕňa hotovostnú rezervu na obnovu; nejde o EBITDA ani čistý zisk. Bez dlhu, dane z príjmu, odpisov a rastu hodnoty. Model pracuje s hrubými plánovacími peňažnými sumami bez odpočtu DPH; režim prevádzkovateľa nie je určený. Poplatok za ubytovanie nie je modelovaný ako tržba."
+  },
+  "location_filters": [
+    ["Nová Sedlica, už využívaná časť obce", "Preferované územie", "Existujúca obecná obsluha a väzba na turistické nástupy. Žiadna konkrétna parcela nie je overená."],
+    ["Odľahlá horská poloha", "Odložiť v prvom kroku", "Vyššie nároky na prístup a siete. Prevádzkové príklady nie sú dôkazom zákazu novej stavby."],
+    ["Voľná plocha bez právneho prístupu", "Vyradiť do objasnenia", "Bez právne zabezpečeného prístupu nemožno odporučiť realizáciu."],
+    ["Pozemok bez riešenia vody a odpadu", "Vyradiť do objasnenia", "Návrh musí mať technicky, prevádzkovo a povoľovaco priechodné riešenie."]
+  ],
+  "risks": [
+    ["Dopyt pod modelom", "Vysoký", "Skutočný predaj nocí a dosiahnutá cena", "Predpredaj alebo skúška s existujúcim partnerom; menšia prvá etapa."],
+    ["Parcela alebo príprava nepriechodná", "Kritický", "Vlastníctvo, prístup, územie, stanoviská", "Bez preukázanej priechodnosti nezadávať realizačnú objednávku."],
+    ["Drahšie siete a základové pomery", "Vysoký", "Obhliadka, zameranie, vyjadrenia a ponuky", "Prerátať rozpočet; zmena rozsahu alebo iná lokalita v obci."],
+    ["Závislosť od víkendov a sezóny", "Vysoký", "Mesačné rezervácie a dostupné dni", "Otestovať slabšie mesiace; ponechať prevádzkovú hotovosť."],
+    ["Nedostupný miestny správca", "Stredný", "Zmluva, zastupiteľnosť a servisný čas", "Zabezpečiť správcu aj náhradu ešte pred otvorením."],
+    ["Rušenie okolia a prírody", "Vysoký", "Osvetlenie, odpad, hluk, režim hostí", "Tienené osvetlenie, tichá prevádzka, limit kapacity a pravidlá pobytu."]
+  ],
+  "validation": [
+    ["Konkrétna parcela", "Chýba", "Investor + obec", "Vlastníctvo, ťarchy, prístup a podmienky využitia územia."],
+    ["Dopyt a cena", "Chýba", "Budúci prevádzkovateľ", "Dokumentovaný test ochoty platiť; oddeliť víkendy a mimosezónu."],
+    ["Technické siete", "Chýba", "Projektant + správcovia", "Kapacita, trasy a oceniteľné riešenie vody, energie a odpadu."],
+    ["Investičný rozpočet", "Modelový", "Rozpočtár + dodávatelia", "2-3 ponuky na rovnaký rozsah vrátane daní, dopravy a výluk."],
+    ["Finančné krytie", "Hypotetické", "Investor", "Overené vlastné zdroje, samostatné krytie prevádzky a rezerv."],
+    ["Správca objektu", "Hypotetický", "Prevádzkovateľ", "Rozsah úloh, cena, zastupovanie a plán opráv."],
+    ["Vplyvy a povoľovanie", "Neoverené", "Projektant + príslušné orgány", "Preverenie podľa konkrétneho miesta a finálneho návrhu."],
+    ["Návrh pre 8 hostí", "Modelový", "Projektant", "Dispozícia, hygiena, bezpečnosť a praktická využiteľnosť 80 m²."]
+  ],
+  "roadmap": [
+    ["Dni 1-14", "Overiť produkt", "Investor + prevádzkovateľ", "Test cien, cieľových skupín a dopytu; návrh služby a rámec správy."],
+    ["Dni 15-30", "Vybrať parcelu", "Investor + projektant", "Krátky zoznam pozemkov, právny prístup, technické a územné preverenie."],
+    ["Dni 31-60", "Spresniť cenu", "Projektant + rozpočtár", "Rovnaký rozsah pre 2-3 dodávateľov; siete, dane, termíny a výluky."],
+    ["Dni 61-90", "Rozhodnúť o príprave", "Investor", "Aktualizované skóre, rozpočet, cash-flow, riziká a rozhodnutie pokračovať/upraviť/zastaviť."]
+  ],
+  "source_claims": {
+    "np-annual-2024": "Historické počty hostí, prenocovania a tržby troch zariadení v roku 2024; s. 40. Nie celý trh ani aktuálna komerčná obsadenosť.",
+    "np-info-sedlica": "Poloha v obci, turistické nástupy a kapacita existujúceho zariadenia. Nie technické podmienky nového pozemku.",
+    "np-kycera": "Kapacita a prístup konkrétnej horskej chaty. Nie všeobecné pravidlá pre všetky pozemky.",
+    "np-leopoldina": "Kapacita a technické riešenie konkrétneho zariadenia. Nie investičná cena ani povolenie nového objektu.",
+    "obec-sedlica": "Doplňujúci obecný opis existujúcej ponuky; nedatovaný a nie úplný aktuálny register.",
+    "psk-parking-2025": "Príklad kombinácie P+R a dopravy v Tatrách. Iné návštevné a dopravné podmienky než Poloniny.",
+    "bela-toilets-2026": "Reálne otvorenie hygienického zázemia 17.4.2026 a súvisiace prípojky. Bez celkovej ceny.",
+    "supplier-lila": "Zverejnené stupne rozostavanosti domu LILA. Na kľúč je cena na dohodu; nie cenová ponuka pre Novú Sedlicu.",
+    "supplier-scope": "Rozsah ceny a vedľajšie položky výstavby. Nevaliduje naše modelové jednotkové ceny.",
+    "np-dark-sky": "Poslanie ochrany nočného prostredia. Nie štúdia plateného dopytu ani povolenie stavby.",
+    "np-season": "Webová ponuka uvádza 1.5.-30.10.; historická správa hovorí o celoročnej prevádzke. Súčasný režim treba potvrdiť.",
+    "cottage-scenario": "Pôvodné ilustračné rozmery a kapacita chaty. Bez overenia parcely alebo ceny.",
+    "cottage-demo-brief": "Vlastné modelové vstupy, rozpočty, citlivostné scenáre, analytické texty a syntetické skóre pre prezentáciu. Nie externý dôkaz."
+  }
+}

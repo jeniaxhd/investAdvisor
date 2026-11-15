@@ -1,0 +1,2384 @@
+{
+  "request": {
+    "location": "Nová Sedlica, okres Snina, Poloniny",
+    "description": "Zvýšiť kvalitu pobytového cestovného ruchu v Novej Sedlici, predĺžiť pobyt hostí a zapojiť miestne služby pri šetrnom využití prírody.",
+    "available_budget": 240000.0,
+    "currency": "EUR",
+    "goals": [
+      "Pobyty na 2-3 noci",
+      "Príjem pre miestnych poskytovateľov",
+      "Malá kapacita a šetrná prevádzka"
+    ]
+  },
+  "candidates": [
+    {
+      "id": "parking",
+      "title": "Malé záchytné parkovisko",
+      "cost_basis": "Syntetický odhad 65 000 EUR pre demo porovnanie; nejde o cenovú ponuku ani potvrdený stavebný rozpočet. Rozpis je súčasťou PDF; v tomto scenári bez kúpy pozemku.",
+      "report": {
+        "proposal": {
+          "description": "Záchytné parkovisko približne pre 12 áut pri existujúcom nástupe na turistické trasy, so značením a riešením odvodnenia. Presný pozemok nie je vybraný.\nCieľ používateľa: Zvýšiť kvalitu pobytového cestovného ruchu v Novej Sedlici, predĺžiť pobyt hostí a zapojiť miestne služby pri šetrnom využití prírody.",
+          "location": "Nová Sedlica, okres Snina, Poloniny",
+          "estimated_cost": 65000.0,
+          "available_budget": 240000.0,
+          "currency": "EUR",
+          "goals": [
+            "Pobyty na 2-3 noci",
+            "Príjem pre miestnych poskytovateľov",
+            "Malá kapacita a šetrná prevádzka"
+          ]
+        },
+        "context": {
+          "region_summary": {
+            "text": "Pripravený územný kontext: obec Nová Sedlica, okres Snina, Prešovský kraj. Obec je východiskom trás na Kremenec a Riabu skalu. Posudzuje sa potreba turistických služieb, nie používateľom vybraný typ stavby. Konkrétna parcela nie je určená. Overené 14.11.2026; nedatované webové opisy nemusia zobrazovať aktuálnu prevádzku.",
+            "kind": "observed",
+            "source_ids": [
+              "np-info-sedlica"
+            ]
+          },
+          "demand_notes": [
+            {
+              "text": "Existujúce zariadenia majú doložené výsledky za rok 2024 (pozri statistics): Kyčera 4 hostia / 6 prenocovaní; Grófske chyžky 106 / 221; informačné stredisko 119 / 255. Údaje sa týkajú len týchto troch zariadení; nie celého trhu ani neuspokojeného dopytu.",
+              "kind": "observed",
+              "source_ids": [
+                "np-annual-2024"
+              ]
+            },
+            {
+              "text": "Miestny obecný prehľad uvádza Penzión Kremenec (pavilóny 14 a 21 miest) a Hostinec Beskyd (9 miest). Existujúca ponuka je konkurenciou aj možným partnerom. Obecný opis nie je úplný aktuálny register; nesčítavajte ho s inými exportmi.",
+              "kind": "observed",
+              "source_ids": [
+                "obec-sedlica"
+              ]
+            },
+            {
+              "text": "Chýba aktuálna obsadenosť komerčných chát podľa mesiacov, odmietnuté rezervácie, ceny a záujem o ďalších 8 lôžok. Prenocovania nie sú obsadené izbonoci. Bez počtu dostupných lôžkodní nemožno vypočítať obsadenosť.",
+              "kind": "assumed",
+              "source_ids": []
+            },
+            {
+              "text": "Pre parkovisko chýbajú údaje o obsadenosti, sezónnom pretlaku a príjazdoch áut. Pre hygienické zázemie chýba audit existujúcich verejných toaliet, ich dostupnosti a potrebnej kapacity. Z údajov o ubytovaní sa tieto potreby nesmú odvodiť automaticky.",
+              "kind": "assumed",
+              "source_ids": []
+            },
+            {
+              "text": "Iba v prezentačnom scenári sa predpokladá úspešné overenie trhu pre približne 100 predaných nocí celého objektu ročne pri priemernej cene 210 EUR. Neuskutočnili sa rozhovory ani rezervácie; ide o modelovú podmienku odporúčania.",
+              "kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            }
+          ],
+          "location_environment_notes": [
+            {
+              "text": "Informačné stredisko stojí v obci; poskytuje parkovanie a východisko trás na Kremenec a Riabu skalu. Jeho siete a prístup sa nesmú pripisovať navrhovanej parcele.",
+              "kind": "observed",
+              "source_ids": [
+                "np-info-sedlica"
+              ]
+            },
+            {
+              "text": "Kyčera má 4 lôžka, je približne 7,5 km od obce a 150 m od zelenej trasy. Bez elektrickej prípojky, voda zo studničky, prístup so sprievodom pracovníka parku. Odlúčenosť môže zvyšovať nároky na obsluhu; nejde o obmedzenie každej parcely v obci.",
+              "kind": "observed",
+              "source_ids": [
+                "np-kycera"
+              ]
+            },
+            {
+              "text": "Grófske chyžky majú 16 stálych lôžok; vodu zo studne, žumpu, agregát a kúrenie drevom. Vjazd vyžaduje povolenie správcu. Sú príkladom prevádzkových nárokov odľahlej chaty, nie vzorom automaticky povoleného riešenia.",
+              "kind": "observed",
+              "source_ids": [
+                "np-leopoldina"
+              ]
+            },
+            {
+              "text": "Pre nový objekt chýba parcela, vlastníctvo, územnoplánovací súlad, stanoviská ochrany prírody, voda, odpadové vody, energia a právne zabezpečený prístup. Dôkaz o zákaze ani povolení konkrétnej stavby nie je dodaný. Zámer preferuje už zastavanú časť obce; nejde o overenie jej hraníc.",
+              "kind": "assumed",
+              "source_ids": []
+            },
+            {
+              "text": "Pri Belianskom rybníku sú k hygienickému objektu doložené aj vodovodná a elektrická prípojka, prístupový chodník a žumpa. Pri návrhu toaliet nestačí cena samotného modulu; nový pozemok v Novej Sedlici nemá tieto podmienky overené.",
+              "kind": "observed",
+              "source_ids": [
+                "bela-toilets-2026"
+              ]
+            },
+            {
+              "text": "Iba v scenári predpokladáme vhodný už využívaný pozemok v zástavbe obce, právny prístup, technickú dostupnosť sietí a predbežnú priechodnosť prípravy. Žiadna parcela, vlastnícky list, súhlas ani povolenie nie sú v skutočnosti overené. Pôvodné medzery v reálnych podkladoch zostávajú platné.",
+              "kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "text": "Park tmavej oblohy Poloniny bol vyhlásený 3.12.2010. Šetrné nočné osvetlenie zodpovedá jeho poslaniu. Tento všeobecný kontext neurčuje stavebnú prípustnosť parcely.",
+              "kind": "observed",
+              "source_ids": [
+                "np-dark-sky"
+              ]
+            }
+          ],
+          "cost_notes": [
+            {
+              "text": "Modelový zámer: jedna približne 80 m² chata, 8 lôžok, samoobslužná kuchynka, kryté miesto na bicykle a tlmené tienené vonkajšie osvetlenie. Veľkosť a vybavenie sú návrh, nie existujúci objekt. Všetky aktuálne sumy berte z proposal a budget_figures.",
+              "kind": "synthetic",
+              "source_ids": [
+                "cottage-scenario"
+              ]
+            },
+            {
+              "text": "Historická ubytovacia tržba 2024: Kyčera 365,40 EUR, Grófske chyžky 4 502,50 EUR, informačné stredisko 3 383,70 EUR. Je to tržba, nie zisk; verejný správca a rozdielne podmienky obmedzujú prenos na súkromnú chatu. Prevádzkové náklady nie sú dodané.",
+              "kind": "observed",
+              "source_ids": [
+                "np-annual-2024"
+              ]
+            },
+            {
+              "text": "Chýba položkový stavebný rozpočet, kúpa pozemku, prípojky, vybavenie, dane, rezerva, údržba a správca. Náklady na výstavbu ani ROI sa nesmú odvodzovať z tržieb či počtu lôžok porovnateľných zariadení.",
+              "kind": "assumed",
+              "source_ids": []
+            },
+            {
+              "text": "Modelový rozpočet chaty 240 000 EUR tvorí: príprava 12 000; základy 20 000; budova a vnútorné technológie 130 000; prípojky 18 000; vybavenie 18 000; exteriér 10 000; stavebná rezerva 22 000; prevádzková hotovosť 10 000 EUR. Hrubé plánovacie peňažné sumy bez uplatnenia odpočtu DPH; cenu a daňový režim dodávateľ nepotvrdil. Kúpa pozemku nie je zahrnutá.",
+              "kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "text": "Dodávateľ pri LILA (82,5 m², rodinný dom pre 4 osoby) publikuje skelet 37 500 EUR, uzavretú hrubú stavbu 52 500 EUR a variant s izoláciou panelov 57 000 EUR; holodom a dom na kľúč bez dosky sú na dohodu. Ide o kontrolu rozsahu, nie ponuku 8-lôžkovej chaty ani dôkaz celkového rozpočtu.",
+              "kind": "observed",
+              "source_ids": [
+                "supplier-lila"
+              ]
+            }
+          ],
+          "funding_notes": [
+            {
+              "text": "Dostupný rozpočet v predvyplnenom zámere 240 000 EUR je modelový vstup; nejde o potvrdený úver, grant či obecné uznesenie. Použite vždy aktuálne proposal.available_budget. Odhad stavebných nákladov nie je dodaný; budget_gap preto môže zostať null.",
+              "kind": "synthetic",
+              "source_ids": [
+                "cottage-scenario"
+              ]
+            },
+            {
+              "text": "Pre túto chatu nie je doložená schválená dotácia ani oprávnenosť v otvorenej výzve. Rozpočtová dostupnosť a ekonomická životaschopnosť sú rôzne otázky.",
+              "kind": "assumed",
+              "source_ids": []
+            },
+            {
+              "text": "Len v scenári predpokladáme vlastné zdroje do 240 000 EUR, bez úveru a dotácie. Skutočný zostatok, uznesenie ani bankové potvrdenie neboli dodané. Náklady na pozemok sa modelovo neriešia, pretože sa predpokladá už dostupný pozemok.",
+              "kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            }
+          ],
+          "similar_projects": [
+            {
+              "text": "Malá 4-lôžková horská chata. Podobný typ pobytu, odlišný prístup a technické vybavenie. Existujúca prevádzka; rok výstavby a investičná suma nie sú doložené.",
+              "kind": "observed",
+              "source_ids": [
+                "np-kycera"
+              ],
+              "title": "Horská chata Kyčera",
+              "location": "Nová Sedlica, Poloniny",
+              "amount": null,
+              "amount_type": "unknown",
+              "currency": null
+            },
+            {
+              "text": "Existujúca 16-lôžková chata; väčšia kapacita a odľahlá prevádzka. Porovnajte prístup a správu objektu. Rok výstavby a investičná suma nie sú doložené.",
+              "kind": "observed",
+              "source_ids": [
+                "np-leopoldina"
+              ],
+              "title": "Grófske chyžky / Leopoldina poľovnícka chata",
+              "location": "k. ú. Zboj pri Novej Sedlici",
+              "amount": null,
+              "amount_type": "unknown",
+              "currency": null
+            },
+            {
+              "text": "Existujúce ubytovanie v obci: 15 stálych lôžok a 8 prísteliek; v lete jedna 2-lôžková izba slúži infocentru. Väčší verejný objekt so zmiešanou funkciou; investičná suma a rok výstavby neznáme.",
+              "kind": "observed",
+              "source_ids": [
+                "np-info-sedlica"
+              ],
+              "title": "Informačné stredisko Nová Sedlica",
+              "location": "Nová Sedlica",
+              "amount": null,
+              "amount_type": "unknown",
+              "currency": null
+            },
+            {
+              "text": "PSK 30.05.2025 oznámil opätovné spustenie bezplatného parkovania s nadväznou kyvadlovou dopravou. Porovnateľná funkcia obsluhy turistických nástupov, výrazne iný dopyt a dopravný systém. Kapitálová suma ani účinok na Poloniny nie sú doložené.",
+              "kind": "observed",
+              "source_ids": [
+                "psk-parking-2025"
+              ],
+              "title": "P+R Eurocamp a kyvadlová doprava",
+              "location": "Tatranská Lomnica, Prešovský kraj",
+              "amount": null,
+              "amount_type": "unknown",
+              "currency": null
+            },
+            {
+              "text": "Mesto uvádza otvorenie bezbariérového hygienického zázemia 17.04.2026. Súčasťou boli voda, elektrina, prístupový chodník a žumpa. Rovnaký typ turistickej služby, iná lokalita a technické podmienky. Zdroj neposkytuje úplnú investičnú cenu ani dôkaz potreby rovnakého objektu v Novej Sedlici.",
+              "kind": "observed",
+              "source_ids": [
+                "bela-toilets-2026"
+              ],
+              "title": "Kontajnerové WC pri Belianskom rybníku",
+              "location": "Spišská Belá, Prešovský kraj",
+              "amount": null,
+              "amount_type": "unknown",
+              "currency": null
+            }
+          ],
+          "sources": [
+            {
+              "id": "np-annual-2024",
+              "title": "NP Poloniny: výročná správa 2024, s. 40 (vyhotovená február 2025; webový súbor 2026)",
+              "url": "https://www.nppoloniny.sk/wp-content/uploads/2026/04/Vyrocna-sprava-NP-Poloniny-2024-1.pdf"
+            },
+            {
+              "id": "np-kycera",
+              "title": "NP Poloniny: Horská chata Kyčera, nedatovaný opis; overené 14.11.2026",
+              "url": "https://www.nppoloniny.sk/horska-chata-kycera/"
+            },
+            {
+              "id": "np-leopoldina",
+              "title": "NP Poloniny: Leopoldina poľovnícka chata, nedatovaný opis; overené 14.11.2026",
+              "url": "https://www.nppoloniny.sk/leopoldina-polovnicka-chata/"
+            },
+            {
+              "id": "np-info-sedlica",
+              "title": "NP Poloniny: Informačné stredisko Nová Sedlica, nedatovaný opis; overené 14.11.2026",
+              "url": "https://www.nppoloniny.sk/informacne-stredisko-nova-sedlica/"
+            },
+            {
+              "id": "obec-sedlica",
+              "title": "Obec Nová Sedlica: Súčasnosť, nedatovaný obecný opis; overené 14.11.2026",
+              "url": "https://www.obecnovasedlica.sk/sucasnost"
+            },
+            {
+              "id": "cottage-scenario",
+              "title": "Modelový zámer 8-lôžkovej chaty; rozsah a rozpočet sú ilustračné, parcela nevybraná",
+              "url": null
+            },
+            {
+              "id": "psk-parking-2025",
+              "title": "PSK, 30.05.2025: P+R Eurocamp a kyvadlová doprava",
+              "url": "https://psk.sk/zachytne-parkovisko-a-kyvadlova-doprava-v-tatrach-opat-v-prevadzke-2/"
+            },
+            {
+              "id": "bela-toilets-2026",
+              "title": "Mesto Spišská Belá, 17.04.2026: otvorené kontajnerové WC pri Belianskom rybníku",
+              "url": "https://spisskabela.sk/mesto/aktuality/kontajnerove-wc-pri-belianskom-rybniku-bolo-oficialne-uvedene-do-uzivania/"
+            },
+            {
+              "id": "supplier-lila",
+              "title": "Drevodom Zvolen: LILA, 82,5 m²; cenník stupňov rozostavanosti (nedatované, overené 15.11.2026)",
+              "url": "https://drevodomzvolen.sk/projekty-domov/lila/"
+            },
+            {
+              "id": "supplier-scope",
+              "title": "Drevodom Zvolen: čo obsahuje cena a čo treba pripočítať (overené 15.11.2026)",
+              "url": "https://drevodomzvolen.sk/drevostavby/cena/"
+            },
+            {
+              "id": "np-dark-sky",
+              "title": "NP Poloniny: Park tmavej oblohy, vyhlásenie 3.12.2010 (overené 15.11.2026)",
+              "url": "https://www.nppoloniny.sk/sprava-np-2/park-tmavej-oblohy-poloniny/"
+            },
+            {
+              "id": "np-season",
+              "title": "NP Poloniny: Ubytovanie; zverejnené obdobie 1.5.-30.10. (overené 15.11.2026)",
+              "url": "https://www.nppoloniny.sk/ubytovanie-2/"
+            },
+            {
+              "id": "cottage-demo-brief",
+              "title": "InvestAdvisor: modelové zadanie pre prezentačné demo, verzia 15.11.2026; hypotetické splnenie predpokladov, nie doklady z obce",
+              "url": null
+            }
+          ],
+          "statistics": [
+            {
+              "text": "Historické vykázané údaje jedného zariadenia; bez dôkazu zisku alebo celkovej obsadenosti.",
+              "kind": "observed",
+              "source_ids": [
+                "np-annual-2024"
+              ],
+              "label": "Ubytovaní hostia",
+              "value": 4.0,
+              "unit": "osôb",
+              "period": "2024",
+              "scope": "Kyčera"
+            },
+            {
+              "text": "Historické vykázané údaje jedného zariadenia; bez dôkazu zisku alebo celkovej obsadenosti.",
+              "kind": "observed",
+              "source_ids": [
+                "np-annual-2024"
+              ],
+              "label": "Prenocovania",
+              "value": 6.0,
+              "unit": "prenocovaní",
+              "period": "2024",
+              "scope": "Kyčera"
+            },
+            {
+              "text": "Historické vykázané údaje jedného zariadenia; bez dôkazu zisku alebo celkovej obsadenosti.",
+              "kind": "observed",
+              "source_ids": [
+                "np-annual-2024"
+              ],
+              "label": "Tržby za ubytovanie",
+              "value": 365.4,
+              "unit": "EUR",
+              "period": "2024",
+              "scope": "Kyčera"
+            },
+            {
+              "text": "Historické vykázané údaje jedného zariadenia; bez dôkazu zisku alebo celkovej obsadenosti.",
+              "kind": "observed",
+              "source_ids": [
+                "np-annual-2024"
+              ],
+              "label": "Ubytovaní hostia",
+              "value": 106.0,
+              "unit": "osôb",
+              "period": "2024",
+              "scope": "Grófske chyžky"
+            },
+            {
+              "text": "Historické vykázané údaje jedného zariadenia; bez dôkazu zisku alebo celkovej obsadenosti.",
+              "kind": "observed",
+              "source_ids": [
+                "np-annual-2024"
+              ],
+              "label": "Prenocovania",
+              "value": 221.0,
+              "unit": "prenocovaní",
+              "period": "2024",
+              "scope": "Grófske chyžky"
+            },
+            {
+              "text": "Historické vykázané údaje jedného zariadenia; bez dôkazu zisku alebo celkovej obsadenosti.",
+              "kind": "observed",
+              "source_ids": [
+                "np-annual-2024"
+              ],
+              "label": "Tržby za ubytovanie",
+              "value": 4502.5,
+              "unit": "EUR",
+              "period": "2024",
+              "scope": "Grófske chyžky"
+            },
+            {
+              "text": "Historické vykázané údaje jedného zariadenia; bez dôkazu zisku alebo celkovej obsadenosti.",
+              "kind": "observed",
+              "source_ids": [
+                "np-annual-2024"
+              ],
+              "label": "Ubytovaní hostia",
+              "value": 119.0,
+              "unit": "osôb",
+              "period": "2024",
+              "scope": "Informačné stredisko Nová Sedlica"
+            },
+            {
+              "text": "Historické vykázané údaje jedného zariadenia; bez dôkazu zisku alebo celkovej obsadenosti.",
+              "kind": "observed",
+              "source_ids": [
+                "np-annual-2024"
+              ],
+              "label": "Prenocovania",
+              "value": 255.0,
+              "unit": "prenocovaní",
+              "period": "2024",
+              "scope": "Informačné stredisko Nová Sedlica"
+            },
+            {
+              "text": "Historické vykázané údaje jedného zariadenia; bez dôkazu zisku alebo celkovej obsadenosti.",
+              "kind": "observed",
+              "source_ids": [
+                "np-annual-2024"
+              ],
+              "label": "Tržby za ubytovanie",
+              "value": 3383.7,
+              "unit": "EUR",
+              "period": "2024",
+              "scope": "Informačné stredisko Nová Sedlica"
+            },
+            {
+              "text": "Stále lôžka podľa nedatovaného opisu; aktuálnu dostupnosť treba potvrdiť.",
+              "kind": "observed",
+              "source_ids": [
+                "np-kycera"
+              ],
+              "label": "Stála lôžková kapacita",
+              "value": 4.0,
+              "unit": "lôžok",
+              "period": "Nedatovaný opis; overené 14.11.2026",
+              "scope": "Kyčera"
+            },
+            {
+              "text": "Stále lôžka podľa nedatovaného opisu; aktuálnu dostupnosť treba potvrdiť.",
+              "kind": "observed",
+              "source_ids": [
+                "np-leopoldina"
+              ],
+              "label": "Stála lôžková kapacita",
+              "value": 16.0,
+              "unit": "lôžok",
+              "period": "Nedatovaný opis; overené 14.11.2026",
+              "scope": "Grófske chyžky"
+            },
+            {
+              "text": "Stále lôžka podľa nedatovaného opisu; aktuálnu dostupnosť treba potvrdiť.",
+              "kind": "observed",
+              "source_ids": [
+                "np-info-sedlica"
+              ],
+              "label": "Stála lôžková kapacita",
+              "value": 15.0,
+              "unit": "lôžok",
+              "period": "Nedatovaný opis; overené 14.11.2026",
+              "scope": "Informačné stredisko Nová Sedlica"
+            }
+          ]
+        },
+        "results": [
+          {
+            "role": "demand",
+            "availability": "ok",
+            "error": null,
+            "summary": "Menej priamo podporuje viacdňový pobyt a potreba ďalších miest nebola zmeraná.",
+            "verdict": "positive",
+            "key_points": [
+              "Modelový rozsah: 12 parkovacích miest.",
+              "Prínos sa má preveriť auditom existujúcej služby a sezónnym sčítaním návštevníkov.",
+              "Ubytovacie štatistiky nie sú dôkazom potreby ďalších parkovacích miest ani WC.",
+              "V modelovom scenári predpokladáme primeranú potrebu a pripraveného správcu; reálny prieskum neprebehol."
+            ],
+            "assumptions": [
+              "Uložené demo: analytické závery a skóre sú pripravené, nejde o práve vykonaný LLM beh.",
+              "Vlastníctvo, siete a finančné krytie sú v tomto scenári splnené iba hypoteticky."
+            ],
+            "missing_data": [
+              "Sčítanie využitia počas silných aj slabých dní.",
+              "Audit aktuálnej ponuky a názory používateľov."
+            ],
+            "source_ids": [
+              "cottage-demo-brief"
+            ]
+          },
+          {
+            "role": "location",
+            "availability": "ok",
+            "error": null,
+            "summary": "V scenári sa uvažuje existujúci turistický nástup v obci, bez výberu skutočnej parcely.",
+            "verdict": "positive",
+            "key_points": [
+              "Preferovať už využívanú plochu a bezpečné prepojenie na turistický pohyb.",
+              "Overiť parcelu, prístup, odvodnenie alebo siete a povoľovacie podmienky.",
+              "Technická infraštruktúra porovnateľného projektu sa nesmie preniesť na nový pozemok."
+            ],
+            "assumptions": [
+              "Uložené demo: analytické závery a skóre sú pripravené, nejde o práve vykonaný LLM beh.",
+              "Vlastníctvo, siete a finančné krytie sú v tomto scenári splnené iba hypoteticky."
+            ],
+            "missing_data": [
+              "Parcela a vlastníctvo.",
+              "Technický návrh, príslušné vyjadrenia a náklady obsluhy."
+            ],
+            "source_ids": [
+              "psk-parking-2025",
+              "cottage-demo-brief"
+            ]
+          },
+          {
+            "role": "economics",
+            "availability": "ok",
+            "error": null,
+            "summary": "Hlavnou logikou je verejná služba, nie overený komerčný výnos.",
+            "verdict": "mixed",
+            "key_points": [
+              "Príjmy z poplatkov, využitie a cena údržby nie sú zistené.",
+              "Bez prevádzkového rozpočtu nemožno vypočítať čistý zisk ani návratnosť.",
+              "Porovnateľná realizácia ukazuje funkčný typ služby; nepreukazuje jej lokálnu nevyhnutnosť.",
+              "V scenári sa predpokladá správca a ročné prevádzkové krytie; nejde o skutočný záväzok obce."
+            ],
+            "assumptions": [
+              "Uložené demo: analytické závery a skóre sú pripravené, nejde o práve vykonaný LLM beh.",
+              "Vlastníctvo, siete a finančné krytie sú v tomto scenári splnené iba hypoteticky."
+            ],
+            "missing_data": [
+              "Cenová ponuka údržby a ročné krytie prevádzky.",
+              "Reálne využitie a prípadný cenník služby."
+            ],
+            "source_ids": [
+              "psk-parking-2025",
+              "cottage-demo-brief"
+            ]
+          },
+          {
+            "role": "budget",
+            "availability": "ok",
+            "error": null,
+            "summary": "Modelový kapitálový rámec 65 000 EUR je pod dostupným rozpočtom; všetky sumy sú ilustračné.",
+            "verdict": "positive",
+            "key_points": [
+              "Rozpočet je rozdelený na prípravu, hlavné práce, technické súčasti a rezervu.",
+              "Zostávajúca časť spoločného rozpočtu sa nesmie automaticky považovať za úsporu ani financovanie ďalšieho projektu.",
+              "Súčty rámca a finančnú medzeru vypočítal backend.",
+              "Náklady na pozemok nie sú zahrnuté; podmienkou scenára je jeho dostupnosť bez kúpy."
+            ],
+            "assumptions": [
+              "Uložené demo: analytické závery a skóre sú pripravené, nejde o práve vykonaný LLM beh.",
+              "Vlastníctvo, siete a finančné krytie sú v tomto scenári splnené iba hypoteticky."
+            ],
+            "missing_data": [
+              "Porovnateľné ponuky, režim DPH a cena pozemku.",
+              "Náklady celého životného cyklu."
+            ],
+            "source_ids": [
+              "cottage-demo-brief"
+            ]
+          }
+        ],
+        "judge_review": {
+          "availability": "ok",
+          "error": null,
+          "status": "WARN",
+          "project_outcome": "SUPPORT",
+          "issues": [
+            {
+              "role": "all",
+              "severity": "warning",
+              "message": "Projektové podmienky a vysoké skóre sú hypotetické; reálne doklady neboli overené."
+            }
+          ],
+          "summary": "Odporúčané na ďalšiu prípravu výhradne pri modelových predpokladoch. Skóre je pripravené pre demo.",
+          "limitations": [
+            "Bez modelových podmienok sa musí projekt hodnotiť znova.",
+            "Nejde o stavebné povolenie ani investičné schválenie."
+          ],
+          "scores": [
+            {
+              "criterion": "unmet_need",
+              "score": 7,
+              "reasoning": "V scenári predpokladáme overený záujem; skutočný test chýba.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "target_fit",
+              "score": 7,
+              "reasoning": "Navrhnutá služba zodpovedá cieľovej skupine modelového zadania.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "seasonality",
+              "score": 7,
+              "reasoning": "Mimosezónny predaj je hypotéza citlivostného modelu.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "differentiation",
+              "score": 7,
+              "reasoning": "Produkt má definované odlíšenie; trh ho musí overiť.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "access",
+              "score": 8,
+              "reasoning": "Právny a praktický prístup sú predpokladom scenára.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "utilities",
+              "score": 7,
+              "reasoning": "Technické riešenia sú modelovo dostupné, bez reálnej prípojnej zmluvy.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "environmental_fit",
+              "score": 7,
+              "reasoning": "Malá kapacita a šetrný návrh; posúdenie parcely chýba.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "site_feasibility",
+              "score": 7,
+              "reasoning": "Priechodná príprava je hypotetická; parcela nie je vybraná.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "investment_value",
+              "score": 7,
+              "reasoning": "Rozsah a položky sú konzistentné v modelovom rozpočte.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "operating_sustainability",
+              "score": 7,
+              "reasoning": "Scenár má správcu a nákladový rámec, nie skutočnú zmluvu.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "benefit_case",
+              "score": 7,
+              "reasoning": "Prínos je modelový a viazaný na cieľ zadania.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "downside_resilience",
+              "score": 7,
+              "reasoning": "Rezervy a slabý scenár odhaľujú prevádzkové riziko.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "capital_coverage",
+              "score": 9,
+              "reasoning": "Modelové vlastné zdroje pokrývajú modelovú investíciu.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "estimate_completeness",
+              "score": 7,
+              "reasoning": "Rozsah zahŕňa prípravu a rezervy; bez kúpy pozemku.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "funding_certainty",
+              "score": 7,
+              "reasoning": "Financovanie sa v scenári predpokladá, reálne potvrdenie chýba.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "contingency",
+              "score": 7,
+              "reasoning": "Samostatná stavebná rezerva a modelové prevádzkové krytie.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "evidence_strength",
+              "score": 6,
+              "reasoning": "Miestne verejné zdroje; projektové podmienky sú syntetické.",
+              "evidence_kind": "assessment",
+              "source_ids": []
+            },
+            {
+              "criterion": "cross_consistency",
+              "score": 8,
+              "reasoning": "Štyri pripravené analýzy používajú rovnaké vstupy a jednotky.",
+              "evidence_kind": "assessment",
+              "source_ids": []
+            },
+            {
+              "criterion": "delivery_readiness",
+              "score": 7,
+              "reasoning": "Definovaný rozsah, overovacie kroky a podmienky zastavenia.",
+              "evidence_kind": "assessment",
+              "source_ids": []
+            },
+            {
+              "criterion": "public_value",
+              "score": 7,
+              "reasoning": "Modelový prínos pre pobyt a miestne služby.",
+              "evidence_kind": "assessment",
+              "source_ids": []
+            }
+          ],
+          "blockers": []
+        },
+        "recommendation": {
+          "outcome": "SUPPORT",
+          "rationale": [
+            "Menej priamo podporuje viacdňový pobyt a potreba ďalších miest nebola zmeraná.",
+            "Modelový priemer 7.15/10 presahuje hranicu 7,00/10; predpoklady sú výslovne hypotetické.",
+            "Schváliť iba ďalšiu prípravu a overenie trhu, parcely a cien; nie výstavbu."
+          ],
+          "changes_or_next_steps": [
+            "Vybrať a preveriť parcelu a podmienky využitia.",
+            "Overiť dopyt a obstarať porovnateľné cenové ponuky.",
+            "Potvrdiť správcu, financovanie a prevádzkový rozpočet."
+          ],
+          "limitations": [
+            "Uložené demo: analytické závery a skóre sú pripravené, nejde o práve vykonaný LLM beh.",
+            "Vlastníctvo, siete a finančné krytie sú v tomto scenári splnené iba hypoteticky.",
+            "Pri nepotvrdení podmienok zaniká odporúčanie."
+          ]
+        },
+        "budget_figures": {
+          "estimated_cost": 65000.0,
+          "available_budget": 240000.0,
+          "budget_gap": 0.0,
+          "currency": "EUR"
+        },
+        "mode": "saved_demo",
+        "analysis_rounds": 1,
+        "scoring": {
+          "average": 7.15,
+          "threshold": 7.0,
+          "group_averages": {
+            "demand": 7.0,
+            "location": 7.25,
+            "economics": 7.0,
+            "budget": 7.5,
+            "judge": 7.0
+          },
+          "criterion_count": 20,
+          "decision": "ACCEPTED",
+          "reasons": [
+            "Priemer 7.15/10 z 20 rovnako vážených kritérií; hranica je 7.00/10.",
+            "Bodová hranica bola splnená bez kritickej prekážky: odporúča sa ďalšia príprava zámeru."
+          ]
+        }
+      }
+    },
+    {
+      "id": "cottage",
+      "title": "Malá turistická chata",
+      "cost_basis": "Syntetický odhad 240 000 EUR pre demo porovnanie; úplnosť pozemku, sietí, daní, vybavenia a rezervy sa musí overiť. Rozpis je súčasťou PDF; v tomto scenári bez kúpy pozemku.",
+      "report": {
+        "proposal": {
+          "description": "Jedna samoobslužná turistická chata približne 80 m² pre 8 hostí, s kuchynkou, úschovou bicyklov a tieneným osvetlením. Prednostne v existujúcej zástavbe, bez vybranej parcely.\nCieľ používateľa: Zvýšiť kvalitu pobytového cestovného ruchu v Novej Sedlici, predĺžiť pobyt hostí a zapojiť miestne služby pri šetrnom využití prírody.",
+          "location": "Nová Sedlica, okres Snina, Poloniny",
+          "estimated_cost": 240000.0,
+          "available_budget": 240000.0,
+          "currency": "EUR",
+          "goals": [
+            "Pobyty na 2-3 noci",
+            "Príjem pre miestnych poskytovateľov",
+            "Malá kapacita a šetrná prevádzka"
+          ]
+        },
+        "context": {
+          "region_summary": {
+            "text": "Pripravený územný kontext: obec Nová Sedlica, okres Snina, Prešovský kraj. Obec je východiskom trás na Kremenec a Riabu skalu. Posudzuje sa potreba turistických služieb, nie používateľom vybraný typ stavby. Konkrétna parcela nie je určená. Overené 14.11.2026; nedatované webové opisy nemusia zobrazovať aktuálnu prevádzku.",
+            "kind": "observed",
+            "source_ids": [
+              "np-info-sedlica"
+            ]
+          },
+          "demand_notes": [
+            {
+              "text": "Existujúce zariadenia majú doložené výsledky za rok 2024 (pozri statistics): Kyčera 4 hostia / 6 prenocovaní; Grófske chyžky 106 / 221; informačné stredisko 119 / 255. Údaje sa týkajú len týchto troch zariadení; nie celého trhu ani neuspokojeného dopytu.",
+              "kind": "observed",
+              "source_ids": [
+                "np-annual-2024"
+              ]
+            },
+            {
+              "text": "Miestny obecný prehľad uvádza Penzión Kremenec (pavilóny 14 a 21 miest) a Hostinec Beskyd (9 miest). Existujúca ponuka je konkurenciou aj možným partnerom. Obecný opis nie je úplný aktuálny register; nesčítavajte ho s inými exportmi.",
+              "kind": "observed",
+              "source_ids": [
+                "obec-sedlica"
+              ]
+            },
+            {
+              "text": "Chýba aktuálna obsadenosť komerčných chát podľa mesiacov, odmietnuté rezervácie, ceny a záujem o ďalších 8 lôžok. Prenocovania nie sú obsadené izbonoci. Bez počtu dostupných lôžkodní nemožno vypočítať obsadenosť.",
+              "kind": "assumed",
+              "source_ids": []
+            },
+            {
+              "text": "Pre parkovisko chýbajú údaje o obsadenosti, sezónnom pretlaku a príjazdoch áut. Pre hygienické zázemie chýba audit existujúcich verejných toaliet, ich dostupnosti a potrebnej kapacity. Z údajov o ubytovaní sa tieto potreby nesmú odvodiť automaticky.",
+              "kind": "assumed",
+              "source_ids": []
+            },
+            {
+              "text": "Iba v prezentačnom scenári sa predpokladá úspešné overenie trhu pre približne 100 predaných nocí celého objektu ročne pri priemernej cene 210 EUR. Neuskutočnili sa rozhovory ani rezervácie; ide o modelovú podmienku odporúčania.",
+              "kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            }
+          ],
+          "location_environment_notes": [
+            {
+              "text": "Informačné stredisko stojí v obci; poskytuje parkovanie a východisko trás na Kremenec a Riabu skalu. Jeho siete a prístup sa nesmú pripisovať navrhovanej parcele.",
+              "kind": "observed",
+              "source_ids": [
+                "np-info-sedlica"
+              ]
+            },
+            {
+              "text": "Kyčera má 4 lôžka, je približne 7,5 km od obce a 150 m od zelenej trasy. Bez elektrickej prípojky, voda zo studničky, prístup so sprievodom pracovníka parku. Odlúčenosť môže zvyšovať nároky na obsluhu; nejde o obmedzenie každej parcely v obci.",
+              "kind": "observed",
+              "source_ids": [
+                "np-kycera"
+              ]
+            },
+            {
+              "text": "Grófske chyžky majú 16 stálych lôžok; vodu zo studne, žumpu, agregát a kúrenie drevom. Vjazd vyžaduje povolenie správcu. Sú príkladom prevádzkových nárokov odľahlej chaty, nie vzorom automaticky povoleného riešenia.",
+              "kind": "observed",
+              "source_ids": [
+                "np-leopoldina"
+              ]
+            },
+            {
+              "text": "Pre nový objekt chýba parcela, vlastníctvo, územnoplánovací súlad, stanoviská ochrany prírody, voda, odpadové vody, energia a právne zabezpečený prístup. Dôkaz o zákaze ani povolení konkrétnej stavby nie je dodaný. Zámer preferuje už zastavanú časť obce; nejde o overenie jej hraníc.",
+              "kind": "assumed",
+              "source_ids": []
+            },
+            {
+              "text": "Pri Belianskom rybníku sú k hygienickému objektu doložené aj vodovodná a elektrická prípojka, prístupový chodník a žumpa. Pri návrhu toaliet nestačí cena samotného modulu; nový pozemok v Novej Sedlici nemá tieto podmienky overené.",
+              "kind": "observed",
+              "source_ids": [
+                "bela-toilets-2026"
+              ]
+            },
+            {
+              "text": "Iba v scenári predpokladáme vhodný už využívaný pozemok v zástavbe obce, právny prístup, technickú dostupnosť sietí a predbežnú priechodnosť prípravy. Žiadna parcela, vlastnícky list, súhlas ani povolenie nie sú v skutočnosti overené. Pôvodné medzery v reálnych podkladoch zostávajú platné.",
+              "kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "text": "Park tmavej oblohy Poloniny bol vyhlásený 3.12.2010. Šetrné nočné osvetlenie zodpovedá jeho poslaniu. Tento všeobecný kontext neurčuje stavebnú prípustnosť parcely.",
+              "kind": "observed",
+              "source_ids": [
+                "np-dark-sky"
+              ]
+            }
+          ],
+          "cost_notes": [
+            {
+              "text": "Modelový zámer: jedna približne 80 m² chata, 8 lôžok, samoobslužná kuchynka, kryté miesto na bicykle a tlmené tienené vonkajšie osvetlenie. Veľkosť a vybavenie sú návrh, nie existujúci objekt. Všetky aktuálne sumy berte z proposal a budget_figures.",
+              "kind": "synthetic",
+              "source_ids": [
+                "cottage-scenario"
+              ]
+            },
+            {
+              "text": "Historická ubytovacia tržba 2024: Kyčera 365,40 EUR, Grófske chyžky 4 502,50 EUR, informačné stredisko 3 383,70 EUR. Je to tržba, nie zisk; verejný správca a rozdielne podmienky obmedzujú prenos na súkromnú chatu. Prevádzkové náklady nie sú dodané.",
+              "kind": "observed",
+              "source_ids": [
+                "np-annual-2024"
+              ]
+            },
+            {
+              "text": "Chýba položkový stavebný rozpočet, kúpa pozemku, prípojky, vybavenie, dane, rezerva, údržba a správca. Náklady na výstavbu ani ROI sa nesmú odvodzovať z tržieb či počtu lôžok porovnateľných zariadení.",
+              "kind": "assumed",
+              "source_ids": []
+            },
+            {
+              "text": "Modelový rozpočet chaty 240 000 EUR tvorí: príprava 12 000; základy 20 000; budova a vnútorné technológie 130 000; prípojky 18 000; vybavenie 18 000; exteriér 10 000; stavebná rezerva 22 000; prevádzková hotovosť 10 000 EUR. Hrubé plánovacie peňažné sumy bez uplatnenia odpočtu DPH; cenu a daňový režim dodávateľ nepotvrdil. Kúpa pozemku nie je zahrnutá.",
+              "kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "text": "Dodávateľ pri LILA (82,5 m², rodinný dom pre 4 osoby) publikuje skelet 37 500 EUR, uzavretú hrubú stavbu 52 500 EUR a variant s izoláciou panelov 57 000 EUR; holodom a dom na kľúč bez dosky sú na dohodu. Ide o kontrolu rozsahu, nie ponuku 8-lôžkovej chaty ani dôkaz celkového rozpočtu.",
+              "kind": "observed",
+              "source_ids": [
+                "supplier-lila"
+              ]
+            }
+          ],
+          "funding_notes": [
+            {
+              "text": "Dostupný rozpočet v predvyplnenom zámere 240 000 EUR je modelový vstup; nejde o potvrdený úver, grant či obecné uznesenie. Použite vždy aktuálne proposal.available_budget. Odhad stavebných nákladov nie je dodaný; budget_gap preto môže zostať null.",
+              "kind": "synthetic",
+              "source_ids": [
+                "cottage-scenario"
+              ]
+            },
+            {
+              "text": "Pre túto chatu nie je doložená schválená dotácia ani oprávnenosť v otvorenej výzve. Rozpočtová dostupnosť a ekonomická životaschopnosť sú rôzne otázky.",
+              "kind": "assumed",
+              "source_ids": []
+            },
+            {
+              "text": "Len v scenári predpokladáme vlastné zdroje do 240 000 EUR, bez úveru a dotácie. Skutočný zostatok, uznesenie ani bankové potvrdenie neboli dodané. Náklady na pozemok sa modelovo neriešia, pretože sa predpokladá už dostupný pozemok.",
+              "kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            }
+          ],
+          "similar_projects": [
+            {
+              "text": "Malá 4-lôžková horská chata. Podobný typ pobytu, odlišný prístup a technické vybavenie. Existujúca prevádzka; rok výstavby a investičná suma nie sú doložené.",
+              "kind": "observed",
+              "source_ids": [
+                "np-kycera"
+              ],
+              "title": "Horská chata Kyčera",
+              "location": "Nová Sedlica, Poloniny",
+              "amount": null,
+              "amount_type": "unknown",
+              "currency": null
+            },
+            {
+              "text": "Existujúca 16-lôžková chata; väčšia kapacita a odľahlá prevádzka. Porovnajte prístup a správu objektu. Rok výstavby a investičná suma nie sú doložené.",
+              "kind": "observed",
+              "source_ids": [
+                "np-leopoldina"
+              ],
+              "title": "Grófske chyžky / Leopoldina poľovnícka chata",
+              "location": "k. ú. Zboj pri Novej Sedlici",
+              "amount": null,
+              "amount_type": "unknown",
+              "currency": null
+            },
+            {
+              "text": "Existujúce ubytovanie v obci: 15 stálych lôžok a 8 prísteliek; v lete jedna 2-lôžková izba slúži infocentru. Väčší verejný objekt so zmiešanou funkciou; investičná suma a rok výstavby neznáme.",
+              "kind": "observed",
+              "source_ids": [
+                "np-info-sedlica"
+              ],
+              "title": "Informačné stredisko Nová Sedlica",
+              "location": "Nová Sedlica",
+              "amount": null,
+              "amount_type": "unknown",
+              "currency": null
+            },
+            {
+              "text": "PSK 30.05.2025 oznámil opätovné spustenie bezplatného parkovania s nadväznou kyvadlovou dopravou. Porovnateľná funkcia obsluhy turistických nástupov, výrazne iný dopyt a dopravný systém. Kapitálová suma ani účinok na Poloniny nie sú doložené.",
+              "kind": "observed",
+              "source_ids": [
+                "psk-parking-2025"
+              ],
+              "title": "P+R Eurocamp a kyvadlová doprava",
+              "location": "Tatranská Lomnica, Prešovský kraj",
+              "amount": null,
+              "amount_type": "unknown",
+              "currency": null
+            },
+            {
+              "text": "Mesto uvádza otvorenie bezbariérového hygienického zázemia 17.04.2026. Súčasťou boli voda, elektrina, prístupový chodník a žumpa. Rovnaký typ turistickej služby, iná lokalita a technické podmienky. Zdroj neposkytuje úplnú investičnú cenu ani dôkaz potreby rovnakého objektu v Novej Sedlici.",
+              "kind": "observed",
+              "source_ids": [
+                "bela-toilets-2026"
+              ],
+              "title": "Kontajnerové WC pri Belianskom rybníku",
+              "location": "Spišská Belá, Prešovský kraj",
+              "amount": null,
+              "amount_type": "unknown",
+              "currency": null
+            }
+          ],
+          "sources": [
+            {
+              "id": "np-annual-2024",
+              "title": "NP Poloniny: výročná správa 2024, s. 40 (vyhotovená február 2025; webový súbor 2026)",
+              "url": "https://www.nppoloniny.sk/wp-content/uploads/2026/04/Vyrocna-sprava-NP-Poloniny-2024-1.pdf"
+            },
+            {
+              "id": "np-kycera",
+              "title": "NP Poloniny: Horská chata Kyčera, nedatovaný opis; overené 14.11.2026",
+              "url": "https://www.nppoloniny.sk/horska-chata-kycera/"
+            },
+            {
+              "id": "np-leopoldina",
+              "title": "NP Poloniny: Leopoldina poľovnícka chata, nedatovaný opis; overené 14.11.2026",
+              "url": "https://www.nppoloniny.sk/leopoldina-polovnicka-chata/"
+            },
+            {
+              "id": "np-info-sedlica",
+              "title": "NP Poloniny: Informačné stredisko Nová Sedlica, nedatovaný opis; overené 14.11.2026",
+              "url": "https://www.nppoloniny.sk/informacne-stredisko-nova-sedlica/"
+            },
+            {
+              "id": "obec-sedlica",
+              "title": "Obec Nová Sedlica: Súčasnosť, nedatovaný obecný opis; overené 14.11.2026",
+              "url": "https://www.obecnovasedlica.sk/sucasnost"
+            },
+            {
+              "id": "cottage-scenario",
+              "title": "Modelový zámer 8-lôžkovej chaty; rozsah a rozpočet sú ilustračné, parcela nevybraná",
+              "url": null
+            },
+            {
+              "id": "psk-parking-2025",
+              "title": "PSK, 30.05.2025: P+R Eurocamp a kyvadlová doprava",
+              "url": "https://psk.sk/zachytne-parkovisko-a-kyvadlova-doprava-v-tatrach-opat-v-prevadzke-2/"
+            },
+            {
+              "id": "bela-toilets-2026",
+              "title": "Mesto Spišská Belá, 17.04.2026: otvorené kontajnerové WC pri Belianskom rybníku",
+              "url": "https://spisskabela.sk/mesto/aktuality/kontajnerove-wc-pri-belianskom-rybniku-bolo-oficialne-uvedene-do-uzivania/"
+            },
+            {
+              "id": "supplier-lila",
+              "title": "Drevodom Zvolen: LILA, 82,5 m²; cenník stupňov rozostavanosti (nedatované, overené 15.11.2026)",
+              "url": "https://drevodomzvolen.sk/projekty-domov/lila/"
+            },
+            {
+              "id": "supplier-scope",
+              "title": "Drevodom Zvolen: čo obsahuje cena a čo treba pripočítať (overené 15.11.2026)",
+              "url": "https://drevodomzvolen.sk/drevostavby/cena/"
+            },
+            {
+              "id": "np-dark-sky",
+              "title": "NP Poloniny: Park tmavej oblohy, vyhlásenie 3.12.2010 (overené 15.11.2026)",
+              "url": "https://www.nppoloniny.sk/sprava-np-2/park-tmavej-oblohy-poloniny/"
+            },
+            {
+              "id": "np-season",
+              "title": "NP Poloniny: Ubytovanie; zverejnené obdobie 1.5.-30.10. (overené 15.11.2026)",
+              "url": "https://www.nppoloniny.sk/ubytovanie-2/"
+            },
+            {
+              "id": "cottage-demo-brief",
+              "title": "InvestAdvisor: modelové zadanie pre prezentačné demo, verzia 15.11.2026; hypotetické splnenie predpokladov, nie doklady z obce",
+              "url": null
+            }
+          ],
+          "statistics": [
+            {
+              "text": "Historické vykázané údaje jedného zariadenia; bez dôkazu zisku alebo celkovej obsadenosti.",
+              "kind": "observed",
+              "source_ids": [
+                "np-annual-2024"
+              ],
+              "label": "Ubytovaní hostia",
+              "value": 4.0,
+              "unit": "osôb",
+              "period": "2024",
+              "scope": "Kyčera"
+            },
+            {
+              "text": "Historické vykázané údaje jedného zariadenia; bez dôkazu zisku alebo celkovej obsadenosti.",
+              "kind": "observed",
+              "source_ids": [
+                "np-annual-2024"
+              ],
+              "label": "Prenocovania",
+              "value": 6.0,
+              "unit": "prenocovaní",
+              "period": "2024",
+              "scope": "Kyčera"
+            },
+            {
+              "text": "Historické vykázané údaje jedného zariadenia; bez dôkazu zisku alebo celkovej obsadenosti.",
+              "kind": "observed",
+              "source_ids": [
+                "np-annual-2024"
+              ],
+              "label": "Tržby za ubytovanie",
+              "value": 365.4,
+              "unit": "EUR",
+              "period": "2024",
+              "scope": "Kyčera"
+            },
+            {
+              "text": "Historické vykázané údaje jedného zariadenia; bez dôkazu zisku alebo celkovej obsadenosti.",
+              "kind": "observed",
+              "source_ids": [
+                "np-annual-2024"
+              ],
+              "label": "Ubytovaní hostia",
+              "value": 106.0,
+              "unit": "osôb",
+              "period": "2024",
+              "scope": "Grófske chyžky"
+            },
+            {
+              "text": "Historické vykázané údaje jedného zariadenia; bez dôkazu zisku alebo celkovej obsadenosti.",
+              "kind": "observed",
+              "source_ids": [
+                "np-annual-2024"
+              ],
+              "label": "Prenocovania",
+              "value": 221.0,
+              "unit": "prenocovaní",
+              "period": "2024",
+              "scope": "Grófske chyžky"
+            },
+            {
+              "text": "Historické vykázané údaje jedného zariadenia; bez dôkazu zisku alebo celkovej obsadenosti.",
+              "kind": "observed",
+              "source_ids": [
+                "np-annual-2024"
+              ],
+              "label": "Tržby za ubytovanie",
+              "value": 4502.5,
+              "unit": "EUR",
+              "period": "2024",
+              "scope": "Grófske chyžky"
+            },
+            {
+              "text": "Historické vykázané údaje jedného zariadenia; bez dôkazu zisku alebo celkovej obsadenosti.",
+              "kind": "observed",
+              "source_ids": [
+                "np-annual-2024"
+              ],
+              "label": "Ubytovaní hostia",
+              "value": 119.0,
+              "unit": "osôb",
+              "period": "2024",
+              "scope": "Informačné stredisko Nová Sedlica"
+            },
+            {
+              "text": "Historické vykázané údaje jedného zariadenia; bez dôkazu zisku alebo celkovej obsadenosti.",
+              "kind": "observed",
+              "source_ids": [
+                "np-annual-2024"
+              ],
+              "label": "Prenocovania",
+              "value": 255.0,
+              "unit": "prenocovaní",
+              "period": "2024",
+              "scope": "Informačné stredisko Nová Sedlica"
+            },
+            {
+              "text": "Historické vykázané údaje jedného zariadenia; bez dôkazu zisku alebo celkovej obsadenosti.",
+              "kind": "observed",
+              "source_ids": [
+                "np-annual-2024"
+              ],
+              "label": "Tržby za ubytovanie",
+              "value": 3383.7,
+              "unit": "EUR",
+              "period": "2024",
+              "scope": "Informačné stredisko Nová Sedlica"
+            },
+            {
+              "text": "Stále lôžka podľa nedatovaného opisu; aktuálnu dostupnosť treba potvrdiť.",
+              "kind": "observed",
+              "source_ids": [
+                "np-kycera"
+              ],
+              "label": "Stála lôžková kapacita",
+              "value": 4.0,
+              "unit": "lôžok",
+              "period": "Nedatovaný opis; overené 14.11.2026",
+              "scope": "Kyčera"
+            },
+            {
+              "text": "Stále lôžka podľa nedatovaného opisu; aktuálnu dostupnosť treba potvrdiť.",
+              "kind": "observed",
+              "source_ids": [
+                "np-leopoldina"
+              ],
+              "label": "Stála lôžková kapacita",
+              "value": 16.0,
+              "unit": "lôžok",
+              "period": "Nedatovaný opis; overené 14.11.2026",
+              "scope": "Grófske chyžky"
+            },
+            {
+              "text": "Stále lôžka podľa nedatovaného opisu; aktuálnu dostupnosť treba potvrdiť.",
+              "kind": "observed",
+              "source_ids": [
+                "np-info-sedlica"
+              ],
+              "label": "Stála lôžková kapacita",
+              "value": 15.0,
+              "unit": "lôžok",
+              "period": "Nedatovaný opis; overené 14.11.2026",
+              "scope": "Informačné stredisko Nová Sedlica"
+            }
+          ]
+        },
+        "results": [
+          {
+            "role": "demand",
+            "availability": "ok",
+            "error": null,
+            "summary": "Malá chata je v modelovom scenári najsilnejším variantom pre viacdňový pobyt, nie dôsledkom preukázaného nedostatku lôžok.",
+            "verdict": "positive",
+            "key_points": [
+              "Odporúčaný produkt: jedna približne 80 m² chata pre najviac 8 hostí, prenajímaná ako celok na 2-3 noci; kapacita a dispozícia sú návrh a musí ich potvrdiť projektant.",
+              "Cieľové skupiny sú turistické skupiny, rodiny a menšie cyklistické partie. Hypotéza: samostatná kuchynka, sušenie výstroja a uzamykateľné bicykle zvyšujú užitočnosť pobytu.",
+              "Existencia miestnych zariadení potvrdzuje poskytovanie ubytovania. Historické výsledky verejného správcu však samy osebe nepotvrdzujú rast ani neuspokojený komerčný dopyt.",
+              "Odlíšenie produktu má byť v prenájme celého objektu a lokálnych službách, nie v pretekoch o najnižšiu cenu. Bez merania rezervácií zostáva odlíšenie hypotézou.",
+              "V modelovom základnom scenári 100 predaných nocí objektu znamená 27,4 % z 365 dní. Nejde o obsadenosť lôžok ani o predikciu z historických dát.",
+              "Najprv otestovať dve ceny, pobyty mimo víkendov a záujem o mimosezónu; až potom navrhnúť kapacitu a investovať."
+            ],
+            "assumptions": [
+              "Uložené demo: analytické závery a skóre sú pripravené, nejde o práve vykonaný LLM beh.",
+              "Vlastníctvo, siete a finančné krytie sú v tomto scenári splnené iba hypoteticky.",
+              "Scenár predpokladá úspešný test predaja približne 100 nocí pri 210 EUR za celý objekt; tento test sa nekonal.",
+              "Celoročná dostupnosť novej chaty je predpoklad. Zverejnená ponuka NP uvádza sezónu 1.5.-30.10.; výročná správa 2024 naopak hovorí o celoročnej prevádzke. Rozpor treba potvrdiť u prevádzkovateľa."
+            ],
+            "missing_data": [
+              "Aktuálne komerčné ceny a mesačné obsadenosti.",
+              "Odmietnuté rezervácie, veľkosť skupín a ochota zaplatiť.",
+              "Overenie predaja aspoň jednej slabej sezóny a rozsahu dostupných dní."
+            ],
+            "source_ids": [
+              "np-annual-2024",
+              "np-info-sedlica",
+              "np-season",
+              "cottage-demo-brief"
+            ]
+          },
+          {
+            "role": "location",
+            "availability": "ok",
+            "error": null,
+            "summary": "Preferujeme už využívanú časť Novej Sedlice s praktickým prístupom; konkrétne stavebné miesto nie je vybrané.",
+            "verdict": "positive",
+            "key_points": [
+              "Reálna väzba na obec a nástupy na Kremenec a Riabu skalu robí Novú Sedlicu relevantným kandidátnym územím. Nejde o vyhodnotenie konkrétnej parcely.",
+              "Posudzovaný koncept je v existujúcej zástavbe, s krátkou obsluhou a bez novej lesnej prístupovej cesty. Presnú pešiu vzdialenosť ani trasu systém nemeral.",
+              "Voda, odpadové vody, energia, odvoz odpadu a servis musia byť riešené v jednom projekte. Infraštruktúra existujúceho infocentra nie je dôkazom dostupnosti na novom pozemku.",
+              "Pred výstavbou: preveriť vlastníctvo a ťarchy, súlad zámeru s územným plánovaním, prístup aj v zime a požiadavky príslušných orgánov. Zoznam je plán preverenia, nie právne stanovisko.",
+              "Odporúčané projektové opatrenia: tienené teplé osvetlenie, tichá prevádzka, minimum nových spevnených plôch a zabezpečený odpad. Vhodnosť musí potvrdiť miestne posúdenie.",
+              "Horská poloha mimo obce je menej vhodná pre prvý malý projekt: Kyčera a Grófske chyžky ilustrujú logistiku a technické obmedzenia odľahlých zariadení."
+            ],
+            "assumptions": [
+              "Uložené demo: analytické závery a skóre sú pripravené, nejde o práve vykonaný LLM beh.",
+              "Vlastníctvo, siete a finančné krytie sú v tomto scenári splnené iba hypoteticky.",
+              "V scenári sú právny prístup a základné technické riešenia dostupné; nie sú doložené skutočnými listinami."
+            ],
+            "missing_data": [
+              "Parcelné číslo, vlastníctvo a ťarchy.",
+              "Kapacita a náklady sietí, voda a odpadové vody.",
+              "Vyjadrenia ochrany prírody, zimná dostupnosť, terén a geológia."
+            ],
+            "source_ids": [
+              "np-info-sedlica",
+              "np-kycera",
+              "np-leopoldina",
+              "np-dark-sky",
+              "cottage-demo-brief"
+            ]
+          },
+          {
+            "role": "economics",
+            "availability": "ok",
+            "error": null,
+            "summary": "Pri modelovej cene 210 EUR a 100 predaných nociach má chata kladný prevádzkový prebytok; slabý scenár ukazuje tenkú rezervu.",
+            "verdict": "positive",
+            "key_points": [
+              "Jednotkou predaja je noc celého objektu. Model nezamieňa hostí, prenocovania osôb, izbonoci a predané noci chaty.",
+              "Základný scenár: 100 nocí × 210 EUR = 21 000 EUR ročne. Premenné náklady 25 % tržieb a fixné náklady 7 500 EUR dávajú 8 250 EUR pred dlhom, daňou a odpismi.",
+              "Slabý scenár: 65 nocí × 180 EUR = 11 700 EUR, prevádzkový prebytok 1 275 EUR. Silný scenár: 135 × 240 EUR = 32 400 EUR, prebytok 16 800 EUR.",
+              "Fixné náklady 7 500 EUR obsahujú správu 3 000, poistenie/administratívu 1 000, energie 1 500 a ročnú hotovostnú rezervu na obnovu 2 000 EUR. Nie je to EBITDA ani čistý zisk.",
+              "Bod pokrytia prevádzky pri základnej cene je 48 predaných nocí: 7 500 / (210 × 0,75), zaokrúhlené nahor. Nekryje návratnosť vloženého kapitálu.",
+              "Pomer 8 250 / 240 000 = 3,44 % a jednoduchá návratnosť približne 29,1 roka sú len mechanikou scenára; rast hodnoty, zostatková cena a financovanie sa nemodelujú.",
+              "Miestny prínos: zadávať upratovanie, údržbu a doplnkové služby miestnym. Počet pracovných miest ani prírastok HDP nie sú odhadnuté."
+            ],
+            "assumptions": [
+              "Uložené demo: analytické závery a skóre sú pripravené, nejde o práve vykonaný LLM beh.",
+              "Vlastníctvo, siete a finančné krytie sú v tomto scenári splnené iba hypoteticky.",
+              "ADR 180/210/240 EUR, počet nocí 65/100/135 a nákladové sadzby sú modelové, nie zistené ceny alebo predaj.",
+              "Model bez úveru a bez dotácie; turistický poplatok sa nezapočítava do tržby."
+            ],
+            "missing_data": [
+              "Skutočné ceny energií, práce a upratovania.",
+              "Daňový režim prevádzkovateľa a prípadné financovanie.",
+              "Dopyt pod základným scenárom a rozsah veľkých opráv."
+            ],
+            "source_ids": [
+              "np-annual-2024",
+              "cottage-demo-brief"
+            ]
+          },
+          {
+            "role": "budget",
+            "availability": "ok",
+            "error": null,
+            "summary": "Modelový rámec 240 000 EUR zahŕňa prípravu, vybavenie a dve odlišné rezervy; pozemok musí byť dostupný bez kúpy.",
+            "verdict": "positive",
+            "key_points": [
+              "Zdola nahor zostavené náklady: príprava 12 000 + základy 20 000 + budova 130 000 + prípojky 18 000 + vybavenie 18 000 + exteriér 10 000 = 208 000 EUR.",
+              "Stavebná rezerva 22 000 EUR predstavuje 10,6 % z 208 000 EUR. Ďalších 10 000 EUR je prevádzková hotovosť, nie druhá stavebná rezerva. Spolu 240 000 EUR.",
+              "Pri dostupnom rozpočte 240 000 EUR je aritmetická finančná medzera nula. Po odložení rezerv nezostáva voľný rámec na kúpu pozemku.",
+              "Jednotkový odhad samotnej budovy je 130 000 / 80 = 1 625 EUR/m²; celkový peňažný rámec je 3 000 EUR/m². Výpočty vychádzajú z modelových súm, nie z potvrdeného cenníka.",
+              "Dodávateľský katalóg LILA pomáha odlíšiť skelet od hotového objektu. Jeho cenu hrubej stavby nemožno vydávať za celkovú cenu chaty.",
+              "Všetky položky sú hrubé plánovacie peňažné sumy bez odpočtu DPH. Daňový režim, doprava, záručné podmienky a limity dodávky musia byť v reálnej ponuke potvrdené.",
+              "Po vyčerpaní rezervy nemožno pokračovať automaticky; zmenšiť rozsah, navýšiť potvrdené zdroje alebo projekt zastaviť."
+            ],
+            "assumptions": [
+              "Uložené demo: analytické závery a skóre sú pripravené, nejde o práve vykonaný LLM beh.",
+              "Vlastníctvo, siete a finančné krytie sú v tomto scenári splnené iba hypoteticky.",
+              "Pozemok sa nekupuje, zdroje sú vlastné a model nepoužíva grant. Nie je to overenie bankového krytia."
+            ],
+            "missing_data": [
+              "Dve až tri porovnateľné cenové ponuky na rovnaký rozsah.",
+              "Pozemok, základové podmienky, presné dĺžky prípojok a daňový režim.",
+              "Potvrdenie dostupných peňazí a mesačný cash-flow prípravy."
+            ],
+            "source_ids": [
+              "supplier-lila",
+              "supplier-scope",
+              "cottage-demo-brief"
+            ]
+          }
+        ],
+        "judge_review": {
+          "availability": "ok",
+          "error": null,
+          "status": "WARN",
+          "project_outcome": "SUPPORT",
+          "issues": [
+            {
+              "role": "all",
+              "severity": "warning",
+              "message": "Projektové podmienky a vysoké skóre sú hypotetické; reálne doklady neboli overené."
+            }
+          ],
+          "summary": "Odporúčané na ďalšiu prípravu výhradne pri modelových predpokladoch. Skóre je pripravené pre demo.",
+          "limitations": [
+            "Bez modelových podmienok sa musí projekt hodnotiť znova.",
+            "Nejde o stavebné povolenie ani investičné schválenie."
+          ],
+          "scores": [
+            {
+              "criterion": "unmet_need",
+              "score": 8,
+              "reasoning": "V scenári predpokladáme overený záujem; skutočný test chýba.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "target_fit",
+              "score": 9,
+              "reasoning": "Navrhnutá služba zodpovedá cieľovej skupine modelového zadania.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "seasonality",
+              "score": 8,
+              "reasoning": "Mimosezónny predaj je hypotéza citlivostného modelu.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "differentiation",
+              "score": 9,
+              "reasoning": "Produkt má definované odlíšenie; trh ho musí overiť.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "access",
+              "score": 9,
+              "reasoning": "Právny a praktický prístup sú predpokladom scenára.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "utilities",
+              "score": 8,
+              "reasoning": "Technické riešenia sú modelovo dostupné, bez reálnej prípojnej zmluvy.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "environmental_fit",
+              "score": 8,
+              "reasoning": "Malá kapacita a šetrný návrh; posúdenie parcely chýba.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "site_feasibility",
+              "score": 8,
+              "reasoning": "Priechodná príprava je hypotetická; parcela nie je vybraná.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "investment_value",
+              "score": 9,
+              "reasoning": "Rozsah a položky sú konzistentné v modelovom rozpočte.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "operating_sustainability",
+              "score": 9,
+              "reasoning": "Scenár má správcu a nákladový rámec, nie skutočnú zmluvu.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "benefit_case",
+              "score": 8,
+              "reasoning": "Prínos je modelový a viazaný na cieľ zadania.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "downside_resilience",
+              "score": 8,
+              "reasoning": "Rezervy a slabý scenár odhaľujú prevádzkové riziko.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "capital_coverage",
+              "score": 10,
+              "reasoning": "Modelové vlastné zdroje pokrývajú modelovú investíciu.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "estimate_completeness",
+              "score": 9,
+              "reasoning": "Rozsah zahŕňa prípravu a rezervy; bez kúpy pozemku.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "funding_certainty",
+              "score": 9,
+              "reasoning": "Financovanie sa v scenári predpokladá, reálne potvrdenie chýba.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "contingency",
+              "score": 9,
+              "reasoning": "Samostatná stavebná rezerva a modelové prevádzkové krytie.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "evidence_strength",
+              "score": 7,
+              "reasoning": "Miestne verejné zdroje; projektové podmienky sú syntetické.",
+              "evidence_kind": "assessment",
+              "source_ids": []
+            },
+            {
+              "criterion": "cross_consistency",
+              "score": 9,
+              "reasoning": "Štyri pripravené analýzy používajú rovnaké vstupy a jednotky.",
+              "evidence_kind": "assessment",
+              "source_ids": []
+            },
+            {
+              "criterion": "delivery_readiness",
+              "score": 9,
+              "reasoning": "Definovaný rozsah, overovacie kroky a podmienky zastavenia.",
+              "evidence_kind": "assessment",
+              "source_ids": []
+            },
+            {
+              "criterion": "public_value",
+              "score": 8,
+              "reasoning": "Modelový prínos pre pobyt a miestne služby.",
+              "evidence_kind": "assessment",
+              "source_ids": []
+            }
+          ],
+          "blockers": []
+        },
+        "recommendation": {
+          "outcome": "SUPPORT",
+          "rationale": [
+            "Najlepší súlad s cieľom viacdňového pobytu a miestnej spotreby.",
+            "Modelový priemer 8.55/10 presahuje hranicu 7,00/10; predpoklady sú výslovne hypotetické.",
+            "Schváliť iba ďalšiu prípravu a overenie trhu, parcely a cien; nie výstavbu."
+          ],
+          "changes_or_next_steps": [
+            "Vybrať a preveriť parcelu a podmienky využitia.",
+            "Overiť dopyt a obstarať porovnateľné cenové ponuky.",
+            "Potvrdiť správcu, financovanie a prevádzkový rozpočet."
+          ],
+          "limitations": [
+            "Uložené demo: analytické závery a skóre sú pripravené, nejde o práve vykonaný LLM beh.",
+            "Vlastníctvo, siete a finančné krytie sú v tomto scenári splnené iba hypoteticky.",
+            "Pri nepotvrdení podmienok zaniká odporúčanie."
+          ]
+        },
+        "budget_figures": {
+          "estimated_cost": 240000.0,
+          "available_budget": 240000.0,
+          "budget_gap": 0.0,
+          "currency": "EUR"
+        },
+        "mode": "saved_demo",
+        "analysis_rounds": 1,
+        "scoring": {
+          "average": 8.55,
+          "threshold": 7.0,
+          "group_averages": {
+            "demand": 8.5,
+            "location": 8.25,
+            "economics": 8.5,
+            "budget": 9.25,
+            "judge": 8.25
+          },
+          "criterion_count": 20,
+          "decision": "ACCEPTED",
+          "reasons": [
+            "Priemer 8.55/10 z 20 rovnako vážených kritérií; hranica je 7.00/10.",
+            "Bodová hranica bola splnená bez kritickej prekážky: odporúča sa ďalšia príprava zámeru."
+          ]
+        }
+      }
+    },
+    {
+      "id": "toilets",
+      "title": "Verejné hygienické zázemie",
+      "cost_basis": "Syntetický odhad 45 000 EUR pre demo porovnanie; nejde o ponuku dodávateľa ani overené náklady na prípojky a prevádzku. Rozpis je súčasťou PDF; v tomto scenári bez kúpy pozemku.",
+      "report": {
+        "proposal": {
+          "description": "Malé hygienické zázemie pri existujúcom turistickom nástupe: dve kabíny, z toho jedna bezbariérová, umývanie rúk a plán čistenia. Konkrétne riešenie vody a odpadových vôd nie je potvrdené.\nCieľ používateľa: Zvýšiť kvalitu pobytového cestovného ruchu v Novej Sedlici, predĺžiť pobyt hostí a zapojiť miestne služby pri šetrnom využití prírody.",
+          "location": "Nová Sedlica, okres Snina, Poloniny",
+          "estimated_cost": 45000.0,
+          "available_budget": 240000.0,
+          "currency": "EUR",
+          "goals": [
+            "Pobyty na 2-3 noci",
+            "Príjem pre miestnych poskytovateľov",
+            "Malá kapacita a šetrná prevádzka"
+          ]
+        },
+        "context": {
+          "region_summary": {
+            "text": "Pripravený územný kontext: obec Nová Sedlica, okres Snina, Prešovský kraj. Obec je východiskom trás na Kremenec a Riabu skalu. Posudzuje sa potreba turistických služieb, nie používateľom vybraný typ stavby. Konkrétna parcela nie je určená. Overené 14.11.2026; nedatované webové opisy nemusia zobrazovať aktuálnu prevádzku.",
+            "kind": "observed",
+            "source_ids": [
+              "np-info-sedlica"
+            ]
+          },
+          "demand_notes": [
+            {
+              "text": "Existujúce zariadenia majú doložené výsledky za rok 2024 (pozri statistics): Kyčera 4 hostia / 6 prenocovaní; Grófske chyžky 106 / 221; informačné stredisko 119 / 255. Údaje sa týkajú len týchto troch zariadení; nie celého trhu ani neuspokojeného dopytu.",
+              "kind": "observed",
+              "source_ids": [
+                "np-annual-2024"
+              ]
+            },
+            {
+              "text": "Miestny obecný prehľad uvádza Penzión Kremenec (pavilóny 14 a 21 miest) a Hostinec Beskyd (9 miest). Existujúca ponuka je konkurenciou aj možným partnerom. Obecný opis nie je úplný aktuálny register; nesčítavajte ho s inými exportmi.",
+              "kind": "observed",
+              "source_ids": [
+                "obec-sedlica"
+              ]
+            },
+            {
+              "text": "Chýba aktuálna obsadenosť komerčných chát podľa mesiacov, odmietnuté rezervácie, ceny a záujem o ďalších 8 lôžok. Prenocovania nie sú obsadené izbonoci. Bez počtu dostupných lôžkodní nemožno vypočítať obsadenosť.",
+              "kind": "assumed",
+              "source_ids": []
+            },
+            {
+              "text": "Pre parkovisko chýbajú údaje o obsadenosti, sezónnom pretlaku a príjazdoch áut. Pre hygienické zázemie chýba audit existujúcich verejných toaliet, ich dostupnosti a potrebnej kapacity. Z údajov o ubytovaní sa tieto potreby nesmú odvodiť automaticky.",
+              "kind": "assumed",
+              "source_ids": []
+            },
+            {
+              "text": "Iba v prezentačnom scenári sa predpokladá úspešné overenie trhu pre približne 100 predaných nocí celého objektu ročne pri priemernej cene 210 EUR. Neuskutočnili sa rozhovory ani rezervácie; ide o modelovú podmienku odporúčania.",
+              "kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            }
+          ],
+          "location_environment_notes": [
+            {
+              "text": "Informačné stredisko stojí v obci; poskytuje parkovanie a východisko trás na Kremenec a Riabu skalu. Jeho siete a prístup sa nesmú pripisovať navrhovanej parcele.",
+              "kind": "observed",
+              "source_ids": [
+                "np-info-sedlica"
+              ]
+            },
+            {
+              "text": "Kyčera má 4 lôžka, je približne 7,5 km od obce a 150 m od zelenej trasy. Bez elektrickej prípojky, voda zo studničky, prístup so sprievodom pracovníka parku. Odlúčenosť môže zvyšovať nároky na obsluhu; nejde o obmedzenie každej parcely v obci.",
+              "kind": "observed",
+              "source_ids": [
+                "np-kycera"
+              ]
+            },
+            {
+              "text": "Grófske chyžky majú 16 stálych lôžok; vodu zo studne, žumpu, agregát a kúrenie drevom. Vjazd vyžaduje povolenie správcu. Sú príkladom prevádzkových nárokov odľahlej chaty, nie vzorom automaticky povoleného riešenia.",
+              "kind": "observed",
+              "source_ids": [
+                "np-leopoldina"
+              ]
+            },
+            {
+              "text": "Pre nový objekt chýba parcela, vlastníctvo, územnoplánovací súlad, stanoviská ochrany prírody, voda, odpadové vody, energia a právne zabezpečený prístup. Dôkaz o zákaze ani povolení konkrétnej stavby nie je dodaný. Zámer preferuje už zastavanú časť obce; nejde o overenie jej hraníc.",
+              "kind": "assumed",
+              "source_ids": []
+            },
+            {
+              "text": "Pri Belianskom rybníku sú k hygienickému objektu doložené aj vodovodná a elektrická prípojka, prístupový chodník a žumpa. Pri návrhu toaliet nestačí cena samotného modulu; nový pozemok v Novej Sedlici nemá tieto podmienky overené.",
+              "kind": "observed",
+              "source_ids": [
+                "bela-toilets-2026"
+              ]
+            },
+            {
+              "text": "Iba v scenári predpokladáme vhodný už využívaný pozemok v zástavbe obce, právny prístup, technickú dostupnosť sietí a predbežnú priechodnosť prípravy. Žiadna parcela, vlastnícky list, súhlas ani povolenie nie sú v skutočnosti overené. Pôvodné medzery v reálnych podkladoch zostávajú platné.",
+              "kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "text": "Park tmavej oblohy Poloniny bol vyhlásený 3.12.2010. Šetrné nočné osvetlenie zodpovedá jeho poslaniu. Tento všeobecný kontext neurčuje stavebnú prípustnosť parcely.",
+              "kind": "observed",
+              "source_ids": [
+                "np-dark-sky"
+              ]
+            }
+          ],
+          "cost_notes": [
+            {
+              "text": "Modelový zámer: jedna približne 80 m² chata, 8 lôžok, samoobslužná kuchynka, kryté miesto na bicykle a tlmené tienené vonkajšie osvetlenie. Veľkosť a vybavenie sú návrh, nie existujúci objekt. Všetky aktuálne sumy berte z proposal a budget_figures.",
+              "kind": "synthetic",
+              "source_ids": [
+                "cottage-scenario"
+              ]
+            },
+            {
+              "text": "Historická ubytovacia tržba 2024: Kyčera 365,40 EUR, Grófske chyžky 4 502,50 EUR, informačné stredisko 3 383,70 EUR. Je to tržba, nie zisk; verejný správca a rozdielne podmienky obmedzujú prenos na súkromnú chatu. Prevádzkové náklady nie sú dodané.",
+              "kind": "observed",
+              "source_ids": [
+                "np-annual-2024"
+              ]
+            },
+            {
+              "text": "Chýba položkový stavebný rozpočet, kúpa pozemku, prípojky, vybavenie, dane, rezerva, údržba a správca. Náklady na výstavbu ani ROI sa nesmú odvodzovať z tržieb či počtu lôžok porovnateľných zariadení.",
+              "kind": "assumed",
+              "source_ids": []
+            },
+            {
+              "text": "Modelový rozpočet chaty 240 000 EUR tvorí: príprava 12 000; základy 20 000; budova a vnútorné technológie 130 000; prípojky 18 000; vybavenie 18 000; exteriér 10 000; stavebná rezerva 22 000; prevádzková hotovosť 10 000 EUR. Hrubé plánovacie peňažné sumy bez uplatnenia odpočtu DPH; cenu a daňový režim dodávateľ nepotvrdil. Kúpa pozemku nie je zahrnutá.",
+              "kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "text": "Dodávateľ pri LILA (82,5 m², rodinný dom pre 4 osoby) publikuje skelet 37 500 EUR, uzavretú hrubú stavbu 52 500 EUR a variant s izoláciou panelov 57 000 EUR; holodom a dom na kľúč bez dosky sú na dohodu. Ide o kontrolu rozsahu, nie ponuku 8-lôžkovej chaty ani dôkaz celkového rozpočtu.",
+              "kind": "observed",
+              "source_ids": [
+                "supplier-lila"
+              ]
+            }
+          ],
+          "funding_notes": [
+            {
+              "text": "Dostupný rozpočet v predvyplnenom zámere 240 000 EUR je modelový vstup; nejde o potvrdený úver, grant či obecné uznesenie. Použite vždy aktuálne proposal.available_budget. Odhad stavebných nákladov nie je dodaný; budget_gap preto môže zostať null.",
+              "kind": "synthetic",
+              "source_ids": [
+                "cottage-scenario"
+              ]
+            },
+            {
+              "text": "Pre túto chatu nie je doložená schválená dotácia ani oprávnenosť v otvorenej výzve. Rozpočtová dostupnosť a ekonomická životaschopnosť sú rôzne otázky.",
+              "kind": "assumed",
+              "source_ids": []
+            },
+            {
+              "text": "Len v scenári predpokladáme vlastné zdroje do 240 000 EUR, bez úveru a dotácie. Skutočný zostatok, uznesenie ani bankové potvrdenie neboli dodané. Náklady na pozemok sa modelovo neriešia, pretože sa predpokladá už dostupný pozemok.",
+              "kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            }
+          ],
+          "similar_projects": [
+            {
+              "text": "Malá 4-lôžková horská chata. Podobný typ pobytu, odlišný prístup a technické vybavenie. Existujúca prevádzka; rok výstavby a investičná suma nie sú doložené.",
+              "kind": "observed",
+              "source_ids": [
+                "np-kycera"
+              ],
+              "title": "Horská chata Kyčera",
+              "location": "Nová Sedlica, Poloniny",
+              "amount": null,
+              "amount_type": "unknown",
+              "currency": null
+            },
+            {
+              "text": "Existujúca 16-lôžková chata; väčšia kapacita a odľahlá prevádzka. Porovnajte prístup a správu objektu. Rok výstavby a investičná suma nie sú doložené.",
+              "kind": "observed",
+              "source_ids": [
+                "np-leopoldina"
+              ],
+              "title": "Grófske chyžky / Leopoldina poľovnícka chata",
+              "location": "k. ú. Zboj pri Novej Sedlici",
+              "amount": null,
+              "amount_type": "unknown",
+              "currency": null
+            },
+            {
+              "text": "Existujúce ubytovanie v obci: 15 stálych lôžok a 8 prísteliek; v lete jedna 2-lôžková izba slúži infocentru. Väčší verejný objekt so zmiešanou funkciou; investičná suma a rok výstavby neznáme.",
+              "kind": "observed",
+              "source_ids": [
+                "np-info-sedlica"
+              ],
+              "title": "Informačné stredisko Nová Sedlica",
+              "location": "Nová Sedlica",
+              "amount": null,
+              "amount_type": "unknown",
+              "currency": null
+            },
+            {
+              "text": "PSK 30.05.2025 oznámil opätovné spustenie bezplatného parkovania s nadväznou kyvadlovou dopravou. Porovnateľná funkcia obsluhy turistických nástupov, výrazne iný dopyt a dopravný systém. Kapitálová suma ani účinok na Poloniny nie sú doložené.",
+              "kind": "observed",
+              "source_ids": [
+                "psk-parking-2025"
+              ],
+              "title": "P+R Eurocamp a kyvadlová doprava",
+              "location": "Tatranská Lomnica, Prešovský kraj",
+              "amount": null,
+              "amount_type": "unknown",
+              "currency": null
+            },
+            {
+              "text": "Mesto uvádza otvorenie bezbariérového hygienického zázemia 17.04.2026. Súčasťou boli voda, elektrina, prístupový chodník a žumpa. Rovnaký typ turistickej služby, iná lokalita a technické podmienky. Zdroj neposkytuje úplnú investičnú cenu ani dôkaz potreby rovnakého objektu v Novej Sedlici.",
+              "kind": "observed",
+              "source_ids": [
+                "bela-toilets-2026"
+              ],
+              "title": "Kontajnerové WC pri Belianskom rybníku",
+              "location": "Spišská Belá, Prešovský kraj",
+              "amount": null,
+              "amount_type": "unknown",
+              "currency": null
+            }
+          ],
+          "sources": [
+            {
+              "id": "np-annual-2024",
+              "title": "NP Poloniny: výročná správa 2024, s. 40 (vyhotovená február 2025; webový súbor 2026)",
+              "url": "https://www.nppoloniny.sk/wp-content/uploads/2026/04/Vyrocna-sprava-NP-Poloniny-2024-1.pdf"
+            },
+            {
+              "id": "np-kycera",
+              "title": "NP Poloniny: Horská chata Kyčera, nedatovaný opis; overené 14.11.2026",
+              "url": "https://www.nppoloniny.sk/horska-chata-kycera/"
+            },
+            {
+              "id": "np-leopoldina",
+              "title": "NP Poloniny: Leopoldina poľovnícka chata, nedatovaný opis; overené 14.11.2026",
+              "url": "https://www.nppoloniny.sk/leopoldina-polovnicka-chata/"
+            },
+            {
+              "id": "np-info-sedlica",
+              "title": "NP Poloniny: Informačné stredisko Nová Sedlica, nedatovaný opis; overené 14.11.2026",
+              "url": "https://www.nppoloniny.sk/informacne-stredisko-nova-sedlica/"
+            },
+            {
+              "id": "obec-sedlica",
+              "title": "Obec Nová Sedlica: Súčasnosť, nedatovaný obecný opis; overené 14.11.2026",
+              "url": "https://www.obecnovasedlica.sk/sucasnost"
+            },
+            {
+              "id": "cottage-scenario",
+              "title": "Modelový zámer 8-lôžkovej chaty; rozsah a rozpočet sú ilustračné, parcela nevybraná",
+              "url": null
+            },
+            {
+              "id": "psk-parking-2025",
+              "title": "PSK, 30.05.2025: P+R Eurocamp a kyvadlová doprava",
+              "url": "https://psk.sk/zachytne-parkovisko-a-kyvadlova-doprava-v-tatrach-opat-v-prevadzke-2/"
+            },
+            {
+              "id": "bela-toilets-2026",
+              "title": "Mesto Spišská Belá, 17.04.2026: otvorené kontajnerové WC pri Belianskom rybníku",
+              "url": "https://spisskabela.sk/mesto/aktuality/kontajnerove-wc-pri-belianskom-rybniku-bolo-oficialne-uvedene-do-uzivania/"
+            },
+            {
+              "id": "supplier-lila",
+              "title": "Drevodom Zvolen: LILA, 82,5 m²; cenník stupňov rozostavanosti (nedatované, overené 15.11.2026)",
+              "url": "https://drevodomzvolen.sk/projekty-domov/lila/"
+            },
+            {
+              "id": "supplier-scope",
+              "title": "Drevodom Zvolen: čo obsahuje cena a čo treba pripočítať (overené 15.11.2026)",
+              "url": "https://drevodomzvolen.sk/drevostavby/cena/"
+            },
+            {
+              "id": "np-dark-sky",
+              "title": "NP Poloniny: Park tmavej oblohy, vyhlásenie 3.12.2010 (overené 15.11.2026)",
+              "url": "https://www.nppoloniny.sk/sprava-np-2/park-tmavej-oblohy-poloniny/"
+            },
+            {
+              "id": "np-season",
+              "title": "NP Poloniny: Ubytovanie; zverejnené obdobie 1.5.-30.10. (overené 15.11.2026)",
+              "url": "https://www.nppoloniny.sk/ubytovanie-2/"
+            },
+            {
+              "id": "cottage-demo-brief",
+              "title": "InvestAdvisor: modelové zadanie pre prezentačné demo, verzia 15.11.2026; hypotetické splnenie predpokladov, nie doklady z obce",
+              "url": null
+            }
+          ],
+          "statistics": [
+            {
+              "text": "Historické vykázané údaje jedného zariadenia; bez dôkazu zisku alebo celkovej obsadenosti.",
+              "kind": "observed",
+              "source_ids": [
+                "np-annual-2024"
+              ],
+              "label": "Ubytovaní hostia",
+              "value": 4.0,
+              "unit": "osôb",
+              "period": "2024",
+              "scope": "Kyčera"
+            },
+            {
+              "text": "Historické vykázané údaje jedného zariadenia; bez dôkazu zisku alebo celkovej obsadenosti.",
+              "kind": "observed",
+              "source_ids": [
+                "np-annual-2024"
+              ],
+              "label": "Prenocovania",
+              "value": 6.0,
+              "unit": "prenocovaní",
+              "period": "2024",
+              "scope": "Kyčera"
+            },
+            {
+              "text": "Historické vykázané údaje jedného zariadenia; bez dôkazu zisku alebo celkovej obsadenosti.",
+              "kind": "observed",
+              "source_ids": [
+                "np-annual-2024"
+              ],
+              "label": "Tržby za ubytovanie",
+              "value": 365.4,
+              "unit": "EUR",
+              "period": "2024",
+              "scope": "Kyčera"
+            },
+            {
+              "text": "Historické vykázané údaje jedného zariadenia; bez dôkazu zisku alebo celkovej obsadenosti.",
+              "kind": "observed",
+              "source_ids": [
+                "np-annual-2024"
+              ],
+              "label": "Ubytovaní hostia",
+              "value": 106.0,
+              "unit": "osôb",
+              "period": "2024",
+              "scope": "Grófske chyžky"
+            },
+            {
+              "text": "Historické vykázané údaje jedného zariadenia; bez dôkazu zisku alebo celkovej obsadenosti.",
+              "kind": "observed",
+              "source_ids": [
+                "np-annual-2024"
+              ],
+              "label": "Prenocovania",
+              "value": 221.0,
+              "unit": "prenocovaní",
+              "period": "2024",
+              "scope": "Grófske chyžky"
+            },
+            {
+              "text": "Historické vykázané údaje jedného zariadenia; bez dôkazu zisku alebo celkovej obsadenosti.",
+              "kind": "observed",
+              "source_ids": [
+                "np-annual-2024"
+              ],
+              "label": "Tržby za ubytovanie",
+              "value": 4502.5,
+              "unit": "EUR",
+              "period": "2024",
+              "scope": "Grófske chyžky"
+            },
+            {
+              "text": "Historické vykázané údaje jedného zariadenia; bez dôkazu zisku alebo celkovej obsadenosti.",
+              "kind": "observed",
+              "source_ids": [
+                "np-annual-2024"
+              ],
+              "label": "Ubytovaní hostia",
+              "value": 119.0,
+              "unit": "osôb",
+              "period": "2024",
+              "scope": "Informačné stredisko Nová Sedlica"
+            },
+            {
+              "text": "Historické vykázané údaje jedného zariadenia; bez dôkazu zisku alebo celkovej obsadenosti.",
+              "kind": "observed",
+              "source_ids": [
+                "np-annual-2024"
+              ],
+              "label": "Prenocovania",
+              "value": 255.0,
+              "unit": "prenocovaní",
+              "period": "2024",
+              "scope": "Informačné stredisko Nová Sedlica"
+            },
+            {
+              "text": "Historické vykázané údaje jedného zariadenia; bez dôkazu zisku alebo celkovej obsadenosti.",
+              "kind": "observed",
+              "source_ids": [
+                "np-annual-2024"
+              ],
+              "label": "Tržby za ubytovanie",
+              "value": 3383.7,
+              "unit": "EUR",
+              "period": "2024",
+              "scope": "Informačné stredisko Nová Sedlica"
+            },
+            {
+              "text": "Stále lôžka podľa nedatovaného opisu; aktuálnu dostupnosť treba potvrdiť.",
+              "kind": "observed",
+              "source_ids": [
+                "np-kycera"
+              ],
+              "label": "Stála lôžková kapacita",
+              "value": 4.0,
+              "unit": "lôžok",
+              "period": "Nedatovaný opis; overené 14.11.2026",
+              "scope": "Kyčera"
+            },
+            {
+              "text": "Stále lôžka podľa nedatovaného opisu; aktuálnu dostupnosť treba potvrdiť.",
+              "kind": "observed",
+              "source_ids": [
+                "np-leopoldina"
+              ],
+              "label": "Stála lôžková kapacita",
+              "value": 16.0,
+              "unit": "lôžok",
+              "period": "Nedatovaný opis; overené 14.11.2026",
+              "scope": "Grófske chyžky"
+            },
+            {
+              "text": "Stále lôžka podľa nedatovaného opisu; aktuálnu dostupnosť treba potvrdiť.",
+              "kind": "observed",
+              "source_ids": [
+                "np-info-sedlica"
+              ],
+              "label": "Stála lôžková kapacita",
+              "value": 15.0,
+              "unit": "lôžok",
+              "period": "Nedatovaný opis; overené 14.11.2026",
+              "scope": "Informačné stredisko Nová Sedlica"
+            }
+          ]
+        },
+        "results": [
+          {
+            "role": "demand",
+            "availability": "ok",
+            "error": null,
+            "summary": "Zlepšuje základný komfort; samotné hygienické zázemie má menší priamy vplyv na dĺžku pobytu.",
+            "verdict": "positive",
+            "key_points": [
+              "Modelový rozsah: dve kabíny, jedna bezbariérová.",
+              "Prínos sa má preveriť auditom existujúcej služby a sezónnym sčítaním návštevníkov.",
+              "Ubytovacie štatistiky nie sú dôkazom potreby ďalších parkovacích miest ani WC.",
+              "V modelovom scenári predpokladáme primeranú potrebu a pripraveného správcu; reálny prieskum neprebehol."
+            ],
+            "assumptions": [
+              "Uložené demo: analytické závery a skóre sú pripravené, nejde o práve vykonaný LLM beh.",
+              "Vlastníctvo, siete a finančné krytie sú v tomto scenári splnené iba hypoteticky."
+            ],
+            "missing_data": [
+              "Sčítanie využitia počas silných aj slabých dní.",
+              "Audit aktuálnej ponuky a názory používateľov."
+            ],
+            "source_ids": [
+              "cottage-demo-brief"
+            ]
+          },
+          {
+            "role": "location",
+            "availability": "ok",
+            "error": null,
+            "summary": "V scenári sa uvažuje existujúci turistický nástup v obci, bez výberu skutočnej parcely.",
+            "verdict": "positive",
+            "key_points": [
+              "Preferovať už využívanú plochu a bezpečné prepojenie na turistický pohyb.",
+              "Overiť parcelu, prístup, odvodnenie alebo siete a povoľovacie podmienky.",
+              "Technická infraštruktúra porovnateľného projektu sa nesmie preniesť na nový pozemok."
+            ],
+            "assumptions": [
+              "Uložené demo: analytické závery a skóre sú pripravené, nejde o práve vykonaný LLM beh.",
+              "Vlastníctvo, siete a finančné krytie sú v tomto scenári splnené iba hypoteticky."
+            ],
+            "missing_data": [
+              "Parcela a vlastníctvo.",
+              "Technický návrh, príslušné vyjadrenia a náklady obsluhy."
+            ],
+            "source_ids": [
+              "bela-toilets-2026",
+              "cottage-demo-brief"
+            ]
+          },
+          {
+            "role": "economics",
+            "availability": "ok",
+            "error": null,
+            "summary": "Hlavnou logikou je verejná služba, nie overený komerčný výnos.",
+            "verdict": "mixed",
+            "key_points": [
+              "Príjmy z poplatkov, využitie a cena údržby nie sú zistené.",
+              "Bez prevádzkového rozpočtu nemožno vypočítať čistý zisk ani návratnosť.",
+              "Porovnateľná realizácia ukazuje funkčný typ služby; nepreukazuje jej lokálnu nevyhnutnosť.",
+              "V scenári sa predpokladá správca a ročné prevádzkové krytie; nejde o skutočný záväzok obce."
+            ],
+            "assumptions": [
+              "Uložené demo: analytické závery a skóre sú pripravené, nejde o práve vykonaný LLM beh.",
+              "Vlastníctvo, siete a finančné krytie sú v tomto scenári splnené iba hypoteticky."
+            ],
+            "missing_data": [
+              "Cenová ponuka údržby a ročné krytie prevádzky.",
+              "Reálne využitie a prípadný cenník služby."
+            ],
+            "source_ids": [
+              "bela-toilets-2026",
+              "cottage-demo-brief"
+            ]
+          },
+          {
+            "role": "budget",
+            "availability": "ok",
+            "error": null,
+            "summary": "Modelový kapitálový rámec 45 000 EUR je pod dostupným rozpočtom; všetky sumy sú ilustračné.",
+            "verdict": "positive",
+            "key_points": [
+              "Rozpočet je rozdelený na prípravu, hlavné práce, technické súčasti a rezervu.",
+              "Zostávajúca časť spoločného rozpočtu sa nesmie automaticky považovať za úsporu ani financovanie ďalšieho projektu.",
+              "Súčty rámca a finančnú medzeru vypočítal backend.",
+              "Náklady na pozemok nie sú zahrnuté; podmienkou scenára je jeho dostupnosť bez kúpy."
+            ],
+            "assumptions": [
+              "Uložené demo: analytické závery a skóre sú pripravené, nejde o práve vykonaný LLM beh.",
+              "Vlastníctvo, siete a finančné krytie sú v tomto scenári splnené iba hypoteticky."
+            ],
+            "missing_data": [
+              "Porovnateľné ponuky, režim DPH a cena pozemku.",
+              "Náklady celého životného cyklu."
+            ],
+            "source_ids": [
+              "cottage-demo-brief"
+            ]
+          }
+        ],
+        "judge_review": {
+          "availability": "ok",
+          "error": null,
+          "status": "WARN",
+          "project_outcome": "SUPPORT",
+          "issues": [
+            {
+              "role": "all",
+              "severity": "warning",
+              "message": "Projektové podmienky a vysoké skóre sú hypotetické; reálne doklady neboli overené."
+            }
+          ],
+          "summary": "Odporúčané na ďalšiu prípravu výhradne pri modelových predpokladoch. Skóre je pripravené pre demo.",
+          "limitations": [
+            "Bez modelových podmienok sa musí projekt hodnotiť znova.",
+            "Nejde o stavebné povolenie ani investičné schválenie."
+          ],
+          "scores": [
+            {
+              "criterion": "unmet_need",
+              "score": 7,
+              "reasoning": "V scenári predpokladáme overený záujem; skutočný test chýba.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "target_fit",
+              "score": 8,
+              "reasoning": "Navrhnutá služba zodpovedá cieľovej skupine modelového zadania.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "seasonality",
+              "score": 7,
+              "reasoning": "Mimosezónny predaj je hypotéza citlivostného modelu.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "differentiation",
+              "score": 7,
+              "reasoning": "Produkt má definované odlíšenie; trh ho musí overiť.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "access",
+              "score": 8,
+              "reasoning": "Právny a praktický prístup sú predpokladom scenára.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "utilities",
+              "score": 7,
+              "reasoning": "Technické riešenia sú modelovo dostupné, bez reálnej prípojnej zmluvy.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "environmental_fit",
+              "score": 8,
+              "reasoning": "Malá kapacita a šetrný návrh; posúdenie parcely chýba.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "site_feasibility",
+              "score": 7,
+              "reasoning": "Priechodná príprava je hypotetická; parcela nie je vybraná.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "investment_value",
+              "score": 7,
+              "reasoning": "Rozsah a položky sú konzistentné v modelovom rozpočte.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "operating_sustainability",
+              "score": 7,
+              "reasoning": "Scenár má správcu a nákladový rámec, nie skutočnú zmluvu.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "benefit_case",
+              "score": 8,
+              "reasoning": "Prínos je modelový a viazaný na cieľ zadania.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "downside_resilience",
+              "score": 7,
+              "reasoning": "Rezervy a slabý scenár odhaľujú prevádzkové riziko.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "capital_coverage",
+              "score": 9,
+              "reasoning": "Modelové vlastné zdroje pokrývajú modelovú investíciu.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "estimate_completeness",
+              "score": 8,
+              "reasoning": "Rozsah zahŕňa prípravu a rezervy; bez kúpy pozemku.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "funding_certainty",
+              "score": 8,
+              "reasoning": "Financovanie sa v scenári predpokladá, reálne potvrdenie chýba.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "contingency",
+              "score": 8,
+              "reasoning": "Samostatná stavebná rezerva a modelové prevádzkové krytie.",
+              "evidence_kind": "synthetic",
+              "source_ids": [
+                "cottage-demo-brief"
+              ]
+            },
+            {
+              "criterion": "evidence_strength",
+              "score": 6,
+              "reasoning": "Miestne verejné zdroje; projektové podmienky sú syntetické.",
+              "evidence_kind": "assessment",
+              "source_ids": []
+            },
+            {
+              "criterion": "cross_consistency",
+              "score": 8,
+              "reasoning": "Štyri pripravené analýzy používajú rovnaké vstupy a jednotky.",
+              "evidence_kind": "assessment",
+              "source_ids": []
+            },
+            {
+              "criterion": "delivery_readiness",
+              "score": 8,
+              "reasoning": "Definovaný rozsah, overovacie kroky a podmienky zastavenia.",
+              "evidence_kind": "assessment",
+              "source_ids": []
+            },
+            {
+              "criterion": "public_value",
+              "score": 8,
+              "reasoning": "Modelový prínos pre pobyt a miestne služby.",
+              "evidence_kind": "assessment",
+              "source_ids": []
+            }
+          ],
+          "blockers": []
+        },
+        "recommendation": {
+          "outcome": "SUPPORT",
+          "rationale": [
+            "Zlepšuje základný komfort; samotné hygienické zázemie má menší priamy vplyv na dĺžku pobytu.",
+            "Modelový priemer 7.55/10 presahuje hranicu 7,00/10; predpoklady sú výslovne hypotetické.",
+            "Schváliť iba ďalšiu prípravu a overenie trhu, parcely a cien; nie výstavbu."
+          ],
+          "changes_or_next_steps": [
+            "Vybrať a preveriť parcelu a podmienky využitia.",
+            "Overiť dopyt a obstarať porovnateľné cenové ponuky.",
+            "Potvrdiť správcu, financovanie a prevádzkový rozpočet."
+          ],
+          "limitations": [
+            "Uložené demo: analytické závery a skóre sú pripravené, nejde o práve vykonaný LLM beh.",
+            "Vlastníctvo, siete a finančné krytie sú v tomto scenári splnené iba hypoteticky.",
+            "Pri nepotvrdení podmienok zaniká odporúčanie."
+          ]
+        },
+        "budget_figures": {
+          "estimated_cost": 45000.0,
+          "available_budget": 240000.0,
+          "budget_gap": 0.0,
+          "currency": "EUR"
+        },
+        "mode": "saved_demo",
+        "analysis_rounds": 1,
+        "scoring": {
+          "average": 7.55,
+          "threshold": 7.0,
+          "group_averages": {
+            "demand": 7.25,
+            "location": 7.5,
+            "economics": 7.25,
+            "budget": 8.25,
+            "judge": 7.5
+          },
+          "criterion_count": 20,
+          "decision": "ACCEPTED",
+          "reasons": [
+            "Priemer 7.55/10 z 20 rovnako vážených kritérií; hranica je 7.00/10.",
+            "Bodová hranica bola splnená bez kritickej prekážky: odporúča sa ďalšia príprava zámeru."
+          ]
+        }
+      }
+    }
+  ],
+  "recommended_candidate_id": "cottage",
+  "decision": "RECOMMENDED",
+  "rationale": [
+    "Odporúčaná je malá turistická chata: v modelovom scenári dosahuje najvyššie skóre a najlepšie plní cieľ viacdňového pobytu.",
+    "Parkovanie a hygienické zázemie zostávajú vhodnými podpornými variantmi; menší investičný náklad sám osebe neznamená vyšší prínos pre pobyt.",
+    "Všetky tri možnosti sú odporúčané iba na ďalšiu prípravu v hypotetickom scenári. Reálne zdroje poskytujú miestny kontext; nenahrádzajú projektové doklady."
+  ],
+  "limitations": [
+    "Uložené demo: analytické závery a skóre sú pripravené, nejde o práve vykonaný LLM beh.",
+    "Vlastníctvo, siete a finančné krytie sú v tomto scenári splnené iba hypoteticky."
+  ],
+  "mode": "saved_demo"
+}

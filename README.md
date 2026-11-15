@@ -1,6 +1,6 @@
 # InvestAdvisor — small hackathon demo
 
-Updated: 14 November 2026. This is the agreed **demo-only plan**. The local UI and assessment API are integrated. Saved demo works without credentials; a real Claude baseline rehearsal has passed through the running UI and API.
+Updated: 15 November 2026. This is the agreed **demo-only plan**. The local UI and assessment API are integrated. Saved demo works without credentials; a real Claude baseline rehearsal has passed through the running UI and API.
 
 A municipality enters a place, goals/problem and available budget. The system compares three prepared demo concepts — parking, a cottage and public toilets — and recommends the highest-scoring eligible option, or explains why none qualifies. The user never chooses the facility type.
 
@@ -40,6 +40,7 @@ flowchart TD
     Judge --> Gate["Backend: mean, threshold and blockers"]
     Gate --> Explain["Recommendation: reasons and next steps"]
     Explain --> Report["Decision, scores, statistics and comparables"]
+    Report --> PDF["Three downloadable PDF dossiers"]
 ```
 
 All scores are judgments about documented readiness, not probabilities or measured
@@ -169,6 +170,42 @@ Use **Uložené demo** for the no-key walkthrough. Live errors remain errors and
 never silently select a saved report. Backend explanations are displayed in the UI.
 The browser waits up to ten minutes by default; adjust `VITE_ASSESS_TIMEOUT_MS`
 when increasing the provider timeout.
+
+## PDF dossiers in the updated interface
+
+The default saved scenario **Chata v Novej Sedlici · prezentačné demo** recommends
+cottage at **8.55/10**, ahead of toilets (7.55) and parking (7.15). Prepared project
+conditions and scores are explicitly hypothetical; real public sources provide
+regional evidence. Live scoring and existing historical scenarios stay unchanged.
+Switching to live mode resets hypothetical inputs to the ordinary Nová Sedlica
+example.
+
+Each of the three candidate cards uses the shared Button and semantic theme tokens
+for **Stiahnuť podrobný report PDF**. All saved scenarios have offline PDF assets;
+only an exact complete snapshot can reuse them. Static paths under
+`/reports/<scenario>/` are served by Vite, while **POST /reports/{candidate_id}.pdf**
+exports validated changed/live comparisons through the backend. The proxy matches
+only that API shape, so it cannot intercept saved files and cause HTTP 404.
+
+The cottage dossier has 18 pages: budget and location basis, four full analyses,
+20 scores, historical statistics, financial sensitivity, budget stress, unknowns,
+risks, real comparables, a 90-day preparation plan and clickable sources. The two
+other presentation PDFs have 13 pages each. Only the exact canonical saved cottage
+scenario receives its hypothetical financial appendices. Export makes no model
+calls and cannot change the decision or force a cottage winner in live mode.
+
+See [docs/pdf-reports.md](docs/pdf-reports.md) for evidence scope and calculations.
+Rebuild static assets after editing report content or fixtures:
+
+```sh
+.venv/bin/python scripts/build_cottage_demo.py
+.venv/bin/python scripts/build_pdf_reports.py
+```
+
+Demo walkthrough: keep **Uložené demo**, choose the cottage presentation scenario,
+click **Nájsť odporúčanie**, then use each card's PDF button. This works without
+backend credentials. The existing shared-budget details and optional legacy cost
+estimates/improvement fields are preserved.
 
 ## Rehearse without a key
 

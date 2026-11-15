@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "./components/Button.tsx";
+import { PdfDownload } from "./components/PdfDownload.tsx";
 import cottageImage from "./assets/cottage.webp";
 import parkingImage from "./assets/parking.webp";
 import type { FormEvent, ReactNode } from "react";
@@ -410,6 +411,7 @@ function ComparisonView({ report }: { report: OpportunityReport }) {
         <p>Modelový odhad: {money(detail.proposal.estimated_cost, detail.proposal.currency)} · medzera {money(detail.budget_figures.budget_gap,detail.proposal.currency)}</p>
         <p className="figures-note">{candidate.cost_basis}</p>
         <TextList items={detail.recommendation.rationale} />
+        <PdfDownload report={report} candidateId={candidate.id} title={candidate.title} />
         <details><summary>20 kritérií, analýzy a ďalšie kroky <span>+</span></summary><ReportView report={detail} showContext={false} /></details>
       </article>;
     })}</div>
@@ -609,9 +611,9 @@ function EmptyReport({ loading, mode }: { loading: boolean; mode: Mode }) {
 
 export default function App() {
   const [mode, setMode] = useState<Mode>("saved_demo");
-  const [scenario, setScenario] = useState<ScenarioId>("real_context");
+  const [scenario, setScenario] = useState<ScenarioId>("cottage_demo");
   const [proposal, setProposal] = useState<OpportunityRequest>(
-    () => getSavedComparison("real_context").request,
+    () => getSavedComparison("cottage_demo").request,
   );
   const [report, setReport] = useState<OpportunityReport | null>(null);
   const [loading, setLoading] = useState(false);
@@ -628,7 +630,7 @@ export default function App() {
   }
   function changeMode(next: Mode) {
     setMode(next);
-    if (next === "live" && scenario === "hypothetical") {
+    if (next === "live" && scenario !== "real_context") {
       setScenario("real_context"); setProposal(getSavedComparison("real_context").request);
     }
     setReport(null);
