@@ -22,3 +22,5 @@ Read README.md and your current issue before work. The latest scope is a small h
 - Return additive numeric score fields with evidence-based reasons; missing ratings remain null and the frontend must not map verdict labels to constants.
 
 - Budget comparisons use deterministic arithmetic on validated cost estimates; improvement costs are independent alternatives tied to a cost line, never cumulative savings or assumed funding.
+
+- PDF export: each candidate has its own downloadable dossier. Saved scenarios use prebuilt offline PDFs; live or changed snapshots POST to /reports/{candidate_id}.pdf. Keep static /reports/<scenario>/ assets out of the API proxy. Only the exact canonical cottage presentation snapshot may receive its hypothetical financial appendices. Rebuild scripts/build_pdf_reports.py after changing report content or fixtures. See docs/pdf-reports.md.

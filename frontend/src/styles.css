@@ -326,3 +326,11 @@ details p { margin-top: 9px; font-size: 11px; line-height: 1.8; color: var(--mut
 .scorecard, .candidate-option { border-radius: 7px; }
 .scorecard h2 { font-size: 22px; }
 .amount-fields { grid-template-columns: minmax(0, 1fr); }
+
+.pdf-export { margin: 22px 0 8px; display: grid; justify-items: start; gap: 8px; }
+.pdf-button { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; padding: 11px 15px; border: 1px solid var(--accent-border); border-radius: 6px; background: var(--accent); color: var(--primary-foreground); font-size: 12px; font-weight: 650; }
+.pdf-button:hover { background: var(--accent-hover); }
+.pdf-button:disabled { opacity: .6; cursor: wait; }
+.pdf-button span { margin-left: 6px; font-size: 18px; }
+.pdf-export > small { font-size: 11px; color: var(--muted); }
+.candidate-option .pdf-error { color: var(--negative); font-size: 12px; }

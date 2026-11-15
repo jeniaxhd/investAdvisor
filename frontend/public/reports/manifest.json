@@ -1,0 +1,26 @@
+{
+  "cottage_demo": {
+    "snapshot_id": "bab8112b5a70",
+    "files": {
+      "parking": "/reports/cottage_demo/parking.pdf",
+      "cottage": "/reports/cottage_demo/cottage.pdf",
+      "toilets": "/reports/cottage_demo/toilets.pdf"
+    }
+  },
+  "real_context": {
+    "snapshot_id": "b709115b66f0",
+    "files": {
+      "parking": "/reports/real_context/parking.pdf",
+      "cottage": "/reports/real_context/cottage.pdf",
+      "toilets": "/reports/real_context/toilets.pdf"
+    }
+  },
+  "hypothetical": {
+    "snapshot_id": "56183fbb9852",
+    "files": {
+      "parking": "/reports/hypothetical/parking.pdf",
+      "cottage": "/reports/hypothetical/cottage.pdf",
+      "toilets": "/reports/hypothetical/toilets.pdf"
+    }
+  }
+}
