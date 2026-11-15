@@ -4,6 +4,7 @@ from decimal import Decimal
 from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl, model_validator
+from .rubric import CRITERIA
 
 Role = Literal["demand", "location", "economics", "budget"]
 Outcome = Literal["SUPPORT", "MODIFY", "REJECT", "INSUFFICIENT_EVIDENCE"]
@@ -57,6 +58,14 @@ class SimilarProject(ContextNote):
         return self
 
 
+class Statistic(ContextNote):
+    label: Text
+    value: Annotated[float, Field(allow_inf_nan=False, strict=True)]
+    unit: Text
+    period: Text
+    scope: Text
+
+
 class PreparedContext(Contract):
     region_summary: ContextNote
     demand_notes: list[ContextNote]
@@ -65,6 +74,7 @@ class PreparedContext(Contract):
     funding_notes: list[ContextNote]
     similar_projects: list[SimilarProject]
     sources: list[Source]
+    statistics: list[Statistic] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def check_sources(self):
@@ -73,7 +83,7 @@ class PreparedContext(Contract):
             raise ValueError("Source IDs must be unique")
         notes = [self.region_summary, *self.demand_notes,
                  *self.location_environment_notes, *self.cost_notes,
-                 *self.funding_notes, *self.similar_projects]
+                 *self.funding_notes, *self.similar_projects, *self.statistics]
         for note in notes:
             unknown = set(note.source_ids) - set(ids)
             if unknown:
@@ -172,6 +182,27 @@ class JudgeIssue(Contract):
     message: Text
 
 
+class CriterionScore(Contract):
+    criterion: Text
+    score: Annotated[int, Field(ge=1, le=10, strict=True)]
+    reasoning: Text
+    evidence_kind: Literal["observed", "assumed", "synthetic", "unknown", "assessment"]
+    source_ids: list[Text]
+
+    @model_validator(mode="after")
+    def check_criterion(self):
+        if self.criterion not in CRITERIA:
+            raise ValueError("Unknown scoring criterion")
+        # Consistency is observed in the supplied analyst replies, not an external source.
+        if self.criterion == "cross_consistency" and self.evidence_kind == "observed" and not self.source_ids:
+            self.evidence_kind = "assessment"
+        if self.evidence_kind == "assessment" and self.criterion != "cross_consistency":
+            raise ValueError("Internal assessment provenance is reserved for cross-consistency")
+        if self.evidence_kind == "observed" and not self.source_ids:
+            raise ValueError("Observed scoring evidence needs a source")
+        return self
+
+
 class JudgeReview(Contract):
     availability: Literal["ok", "unavailable"] = "ok"
     error: Text | None = None
@@ -180,6 +211,8 @@ class JudgeReview(Contract):
     issues: list[JudgeIssue]
     summary: Text
     limitations: list[Text]
+    scores: list[CriterionScore] = Field(default_factory=list)
+    blockers: list[Text] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def check_availability(self):
@@ -191,6 +224,11 @@ class JudgeReview(Contract):
             raise ValueError("Successful Judge must not have an error")
         if self.status == "PASS" and self.issues:
             raise ValueError("A PASS review must not contain quality issues")
+        if self.availability == "unavailable" and (self.scores or self.blockers):
+            raise ValueError("Unavailable Judge cannot score a project")
+        if self.scores and (len(self.scores) != len(CRITERIA) or
+                            {s.criterion for s in self.scores} != set(CRITERIA)):
+            raise ValueError("Judge must score each of the 20 criteria exactly once")
         return self
 
 
@@ -219,6 +257,13 @@ class BudgetAnalysis(Contract):
     coverage_percent: Money | None
     low_cost_gap: Money | None
     high_cost_gap: Money | None
+class ScoreSummary(Contract):
+    average: float | None
+    threshold: Literal[7.0] = 7.0
+    group_averages: dict[str, float]
+    criterion_count: int
+    decision: Literal["ACCEPTED", "NOT_RECOMMENDED", "INSUFFICIENT_EVIDENCE"]
+    reasons: list[Text]
 
 
 class Recommendation(Contract):
@@ -255,6 +300,7 @@ class Report(Contract):
     budget_figures: BudgetFigures
     mode: Literal["live", "saved_demo"]
     analysis_rounds: int = Field(default=1, ge=1, le=3, strict=True)
+    scoring: ScoreSummary | None = None
 
     @model_validator(mode="after")
     def check_report(self):
@@ -263,6 +309,10 @@ class Report(Contract):
             raise ValueError("Report needs exactly one result per analyst role")
         for result in self.results:
             validate_source_ids(result, self.context)
+        source_ids = {s.id for s in self.context.sources}
+        for score in self.judge_review.scores:
+            if set(score.source_ids) - source_ids:
+                raise ValueError("Unknown score source IDs")
         for field in ("available_budget", "currency"):
             if getattr(self.proposal, field) != getattr(self.budget_figures, field):
                 raise ValueError(f"Report budget {field} differs from original proposal")
@@ -284,4 +334,11 @@ class Report(Contract):
         if (self.judge_review.availability == "unavailable"
                 and self.recommendation.outcome != "INSUFFICIENT_EVIDENCE"):
             raise ValueError("Unavailable Judge requires INSUFFICIENT_EVIDENCE")
+        if self.scoring is not None:
+            from .scoring import summarize_scores, outcome_for
+            expected = summarize_scores(self.judge_review, self.budget_figures, self.results)
+            if self.scoring != expected:
+                raise ValueError("Scoring summary differs from the deterministic decision")
+            if self.recommendation.outcome != outcome_for(expected):
+                raise ValueError("Recommendation contradicts the score threshold or blockers")
         return self

@@ -26,7 +26,7 @@ Every breakdown line needs label, quantity, unit, unit_cost and total. total mus
 equal quantity times unit_cost; estimated_cost must equal the sum of line totals.
 Keep the user's currency; do not mix currencies or comparable scopes. If evidence
 cannot support a rate, leave the estimate unknown rather than invent a precise cost.
-Return only JSON matching the schema below; every user-facing string is English.
+Return only JSON matching the schema below; every user-facing string is Slovak.
 """ + "\nJSON schema:\n" + json.dumps(CostEstimate.model_json_schema())
 
 

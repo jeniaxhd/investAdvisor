@@ -287,3 +287,42 @@ details p { margin-top: 9px; font-size: 11px; line-height: 1.8; color: var(--mut
 .ba-improvement dd { margin: 2px 0 0; font-size: 16px; font-variant-numeric: tabular-nums; }
 .rv-budget-head { flex-wrap: wrap; gap: 8px; }
 @media (max-width: 500px) { .ba-improvement dl { grid-template-columns: 1fr; gap: 8px; } .ba-scenarios { gap: 8px; } .ba-summary strong { font-size: 18px; } .ba-scenarios strong { font-size: 14px; } }
+
+.scorecard { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 28px; margin: 24px 0; }
+.scorecard.accepted { border-top: 4px solid var(--positive); }
+.scorecard.not_recommended { border-top: 4px solid var(--accent); }
+.scorecard-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.scorecard h2 { font-size: 26px; line-height: 1.2; max-width: 570px; }
+.total-score { color: var(--accent); font-size: 42px; white-space: nowrap; }
+.total-score small { font-size: 18px; font-weight: 400; }
+.group-scores { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin: 22px 0; }
+.group-scores > div { background: var(--surface-raised); border-radius: 8px; padding: 12px; display: grid; gap: 8px; }
+.group-scores span, .group-scores small { font-size: 12px; }
+.group-scores strong { font-size: 22px; }
+.group-scores meter { width: 100%; accent-color: var(--positive); }
+.score-table-wrap { overflow-x: auto; margin: 16px 0; }
+.score-table { border-collapse: collapse; width: 100%; font-size: 14px; text-align: left; }
+.score-table th, .score-table td { padding: 14px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.score-table th { color: var(--muted); font-size: 12px; }
+.score-table td:first-child { min-width: 170px; }
+.score-table small { display: block; color: var(--muted); font-size: 11px; line-height: 1.5; margin: 4px 0; }
+.score-table strong { font-weight: 600; }
+.score-low { color: var(--accent); font-weight: 700; white-space: nowrap; }
+.score-good { color: var(--positive); font-weight: 700; white-space: nowrap; }
+.statistics { margin: 28px 0; }
+@media (max-width: 600px) { .scorecard { padding: 18px; } .scorecard-header { align-items: flex-start; flex-direction: column-reverse; gap: 4px; } .total-score { font-size: 34px; } }
+.candidate-list { display: grid; gap: 22px; margin: 26px 0; }
+.candidate-option { padding: 26px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+.candidate-option.chosen { border: 2px solid var(--positive); background: var(--positive-soft); }
+.candidate-option h3 { font-size: 23px; margin: 8px 0; }
+.candidate-option > details { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 16px; }
+@media (max-width:600px) { .candidate-option { padding: 18px; } }
+
+.demo-pill { color: var(--muted); font-size: 11px; }
+.candidate-title { display: flex; align-items: center; gap: 12px; }
+.candidate-title img { object-fit: contain; filter: invert(1) grayscale(1); mix-blend-mode: multiply; }
+.candidate-option p { margin: 10px 0; font-size: 13px; line-height: 1.8; }
+.candidate-option > details > .report-content { padding-top: 20px; }
+.scorecard, .candidate-option { border-radius: 7px; }
+.scorecard h2 { font-size: 22px; }
+.amount-fields { grid-template-columns: minmax(0, 1fr); }

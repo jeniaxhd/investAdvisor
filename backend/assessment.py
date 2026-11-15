@@ -1,9 +1,10 @@
-"""Parallel assessment with one technical retry and at most two full repeats."""
+"""Four parallel analysts, one scored Judge and one final explanation."""
 
 import asyncio
 from collections.abc import Awaitable, Callable
 from decimal import Decimal
 import os
+import unicodedata
 from pathlib import Path
 from typing import Any
 
@@ -14,6 +15,7 @@ from backend.cost_estimation import estimate_cost
 from backend.budget_analysis import calculate_budget_analysis
 from investadvisor.analysts import ANALYSTS, CallLLM
 from investadvisor.review import unavailable_judge_review
+from shared.scoring import summarize_scores, outcome_for
 from shared.contracts import (
     AnalystResult, BudgetFigures, JudgeReview, PreparedContext, Proposal,
     Recommendation, Report, validate_source_ids,
@@ -52,13 +54,17 @@ def calculate_budget(proposal: Proposal) -> BudgetFigures:
 
 
 def _local_path(variable: str, default: str) -> Path:
-    path = Path(os.getenv(variable, default))
+    path = Path(os.getenv(variable) or default)
     return path if path.is_absolute() else ROOT / path
 
 
-def load_context() -> PreparedContext:
+def load_context(proposal: Proposal | None = None) -> PreparedContext:
     try:
-        text = _local_path("ASSESS_CONTEXT_PATH", "data/poloniny-context.json").read_text(encoding="utf-8")
+        # A fixed, manually prepared pack; no retrieval, model tools or GIS.
+        location = unicodedata.normalize("NFKD", proposal.location if proposal else "")
+        location = "".join(c for c in location if not unicodedata.combining(c)).lower()
+        default = "data/cottage-context.json" if "nova sedlica" in location else "data/poloniny-context.json"
+        text = _local_path("ASSESS_CONTEXT_PATH", default).read_text(encoding="utf-8")
         return PreparedContext.model_validate_json(text)
     except (OSError, UnicodeError, ValueError):
         raise AssessmentError("Pripravený kontext chýba alebo má neplatný formát.", 503) from None
@@ -125,7 +131,7 @@ async def run_assessment(
     proposal: Proposal, context: PreparedContext, *, call_llm: CallLLM,
     review_stages: ReviewStages,
 ) -> Report:
-    """Keep original inputs fixed; MODIFY/REJECT repeat all analysts and Judge."""
+    """Estimate cost once, then keep inputs fixed for one scored round."""
     # Ignore the legacy user cost field; estimate once before all analyst rounds.
     proposal = proposal.model_copy(update={"estimated_cost": None})
     estimate = await estimate_cost(proposal, context, call_llm=call_llm)
@@ -142,21 +148,22 @@ async def run_assessment(
         }
 
     judge_call, recommendation_call = review_stages
-    judge = None
-    for round_number in range(1, 4):
-        results = await run_analysts(
-            proposal, context, figures, call_llm=call_llm, judge_feedback=judge,
-        )
-        try:
-            judge = JudgeReview.model_validate(await judge_call(payload()))
-        except asyncio.CancelledError:
-            raise
-        except LLMConfigurationError:
-            raise AssessmentError("Konfigurácia LLM nie je platná. Skontrolujte nastavenia backendu.", 503) from None
-        except Exception:
-            judge = unavailable_judge_review()
-        if judge.availability == "unavailable" or judge.project_outcome not in {"MODIFY", "REJECT"}:
-            break
+    results = await run_analysts(proposal, context, figures, call_llm=call_llm)
+    try:
+        judge = JudgeReview.model_validate(await judge_call(payload()))
+        if judge.availability == "ok" and len(judge.scores) != 20:
+            raise ValueError("Incomplete scorecard")
+        known_sources = {source.id for source in context.sources}
+        if any(set(score.source_ids) - known_sources for score in judge.scores):
+            raise ValueError("Unknown score source")
+    except asyncio.CancelledError:
+        raise
+    except LLMConfigurationError:
+        raise AssessmentError("Konfigurácia LLM nie je platná. Skontrolujte nastavenia backendu.", 503) from None
+    except Exception:
+        judge = unavailable_judge_review()
+    scoring = summarize_scores(judge, figures, results)
+    judge = judge.model_copy(update={"project_outcome": outcome_for(scoring)})
 
     if judge.availability == "unavailable":
         recommendation = Recommendation(
@@ -180,7 +187,7 @@ async def run_assessment(
     try:
         return Report(
             proposal=proposal, context=context, results=results, judge_review=judge,
-            recommendation=recommendation, cost_estimate=estimate, budget_analysis=calculate_budget_analysis(estimate, figures.available_budget), budget_figures=figures, mode="live", analysis_rounds=round_number,
+            recommendation=recommendation, cost_estimate=estimate, budget_analysis=calculate_budget_analysis(estimate, figures.available_budget), budget_figures=figures, mode="live", analysis_rounds=1, scoring=scoring,
         )
     except ValidationError:
         raise AssessmentError("Výsledný report nezodpovedá spoločnému formátu.") from None

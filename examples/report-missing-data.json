@@ -81,7 +81,8 @@
         "title": "Syntetické vstupy pripravené výlučne pre demo; nejde o externý zdroj.",
         "url": null
       }
-    ]
+    ],
+    "statistics": []
   },
   "results": [
     {
@@ -168,12 +169,156 @@
     "summary": "Chýba rozpočet a kľúčové podklady; finančný rozdiel je neznámy.",
     "limitations": [
       "Chýba dostupný rozpočet, dopyt a podklady k lokalite."
-    ]
+    ],
+    "scores": [
+      {
+        "criterion": "unmet_need",
+        "score": 7,
+        "reasoning": "Syntetická ukážka hodnotenia pripravenosti; chýbajú rozhodujúce podklady.",
+        "evidence_kind": "synthetic",
+        "source_ids": []
+      },
+      {
+        "criterion": "target_fit",
+        "score": 7,
+        "reasoning": "Syntetická ukážka hodnotenia pripravenosti; chýbajú rozhodujúce podklady.",
+        "evidence_kind": "synthetic",
+        "source_ids": []
+      },
+      {
+        "criterion": "seasonality",
+        "score": 7,
+        "reasoning": "Syntetická ukážka hodnotenia pripravenosti; chýbajú rozhodujúce podklady.",
+        "evidence_kind": "synthetic",
+        "source_ids": []
+      },
+      {
+        "criterion": "differentiation",
+        "score": 7,
+        "reasoning": "Syntetická ukážka hodnotenia pripravenosti; chýbajú rozhodujúce podklady.",
+        "evidence_kind": "synthetic",
+        "source_ids": []
+      },
+      {
+        "criterion": "access",
+        "score": 7,
+        "reasoning": "Syntetická ukážka hodnotenia pripravenosti; chýbajú rozhodujúce podklady.",
+        "evidence_kind": "synthetic",
+        "source_ids": []
+      },
+      {
+        "criterion": "utilities",
+        "score": 7,
+        "reasoning": "Syntetická ukážka hodnotenia pripravenosti; chýbajú rozhodujúce podklady.",
+        "evidence_kind": "synthetic",
+        "source_ids": []
+      },
+      {
+        "criterion": "environmental_fit",
+        "score": 7,
+        "reasoning": "Syntetická ukážka hodnotenia pripravenosti; chýbajú rozhodujúce podklady.",
+        "evidence_kind": "synthetic",
+        "source_ids": []
+      },
+      {
+        "criterion": "site_feasibility",
+        "score": 7,
+        "reasoning": "Syntetická ukážka hodnotenia pripravenosti; chýbajú rozhodujúce podklady.",
+        "evidence_kind": "synthetic",
+        "source_ids": []
+      },
+      {
+        "criterion": "investment_value",
+        "score": 7,
+        "reasoning": "Syntetická ukážka hodnotenia pripravenosti; chýbajú rozhodujúce podklady.",
+        "evidence_kind": "synthetic",
+        "source_ids": []
+      },
+      {
+        "criterion": "operating_sustainability",
+        "score": 7,
+        "reasoning": "Syntetická ukážka hodnotenia pripravenosti; chýbajú rozhodujúce podklady.",
+        "evidence_kind": "synthetic",
+        "source_ids": []
+      },
+      {
+        "criterion": "benefit_case",
+        "score": 7,
+        "reasoning": "Syntetická ukážka hodnotenia pripravenosti; chýbajú rozhodujúce podklady.",
+        "evidence_kind": "synthetic",
+        "source_ids": []
+      },
+      {
+        "criterion": "downside_resilience",
+        "score": 7,
+        "reasoning": "Syntetická ukážka hodnotenia pripravenosti; chýbajú rozhodujúce podklady.",
+        "evidence_kind": "synthetic",
+        "source_ids": []
+      },
+      {
+        "criterion": "capital_coverage",
+        "score": 7,
+        "reasoning": "Syntetická ukážka hodnotenia pripravenosti; chýbajú rozhodujúce podklady.",
+        "evidence_kind": "synthetic",
+        "source_ids": []
+      },
+      {
+        "criterion": "estimate_completeness",
+        "score": 7,
+        "reasoning": "Syntetická ukážka hodnotenia pripravenosti; chýbajú rozhodujúce podklady.",
+        "evidence_kind": "synthetic",
+        "source_ids": []
+      },
+      {
+        "criterion": "funding_certainty",
+        "score": 7,
+        "reasoning": "Syntetická ukážka hodnotenia pripravenosti; chýbajú rozhodujúce podklady.",
+        "evidence_kind": "synthetic",
+        "source_ids": []
+      },
+      {
+        "criterion": "contingency",
+        "score": 7,
+        "reasoning": "Syntetická ukážka hodnotenia pripravenosti; chýbajú rozhodujúce podklady.",
+        "evidence_kind": "synthetic",
+        "source_ids": []
+      },
+      {
+        "criterion": "evidence_strength",
+        "score": 7,
+        "reasoning": "Syntetická ukážka hodnotenia pripravenosti; chýbajú rozhodujúce podklady.",
+        "evidence_kind": "synthetic",
+        "source_ids": []
+      },
+      {
+        "criterion": "cross_consistency",
+        "score": 7,
+        "reasoning": "Syntetická ukážka hodnotenia pripravenosti; chýbajú rozhodujúce podklady.",
+        "evidence_kind": "synthetic",
+        "source_ids": []
+      },
+      {
+        "criterion": "delivery_readiness",
+        "score": 7,
+        "reasoning": "Syntetická ukážka hodnotenia pripravenosti; chýbajú rozhodujúce podklady.",
+        "evidence_kind": "synthetic",
+        "source_ids": []
+      },
+      {
+        "criterion": "public_value",
+        "score": 7,
+        "reasoning": "Syntetická ukážka hodnotenia pripravenosti; chýbajú rozhodujúce podklady.",
+        "evidence_kind": "synthetic",
+        "source_ids": []
+      }
+    ],
+    "blockers": []
   },
   "recommendation": {
     "outcome": "INSUFFICIENT_EVIDENCE",
     "rationale": [
-      "Dostupný rozpočet a finančný rozdiel sú neznáme."
+      "Návrh v tejto podobe zatiaľ neodporúčame; ide o syntetické uložené hodnotenie.",
+      "Priemer a kritické prekážky sú uvedené v bodovom hodnotení; chýbajúce podklady nemožno nahradiť opakovaním analýzy."
     ],
     "changes_or_next_steps": [
       "Doplniť dostupný rozpočet a kľúčové podklady."
@@ -189,5 +334,22 @@
     "currency": "EUR"
   },
   "mode": "saved_demo",
-  "analysis_rounds": 1
+  "analysis_rounds": 1,
+  "scoring": {
+    "average": 7.0,
+    "threshold": 7.0,
+    "group_averages": {
+      "demand": 7.0,
+      "location": 7.0,
+      "economics": 7.0,
+      "budget": 7.0,
+      "judge": 7.0
+    },
+    "criterion_count": 20,
+    "decision": "INSUFFICIENT_EVIDENCE",
+    "reasons": [
+      "Priemer 7.00/10 z 20 rovnako vážených kritérií; hranica je 7.00/10.",
+      "Bodová hranica bola splnená, ale chýbajú rozhodujúce podklady alebo vstupné náklady/rozpočet."
+    ]
+  }
 }

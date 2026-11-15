@@ -1,0 +1,22 @@
+[
+  {"id":"unmet_need","group":"demand","label":"Preukázaná potreba","question":"Existuje doložený neuspokojený dopyt po navrhnutej kapacite?"},
+  {"id":"target_fit","group":"demand","label":"Vhodnosť pre cieľových hostí","question":"Rieši návrh potreby určených návštevníkov?"},
+  {"id":"seasonality","group":"demand","label":"Využitie počas roka","question":"Je doložené využitie aj mimo špičky?"},
+  {"id":"differentiation","group":"demand","label":"Odlišnosť od existujúcej ponuky","question":"Dopĺňa projekt existujúcu ponuku bez nepodloženej duplicity?"},
+  {"id":"access","group":"location","label":"Dostupnosť a bezpečný prístup","question":"Je doložený praktický a bezpečný prístup?"},
+  {"id":"utilities","group":"location","label":"Siete a technická infraštruktúra","question":"Sú vyriešené voda, odpad, energia a potrebné služby?"},
+  {"id":"environmental_fit","group":"location","label":"Súlad s ochranou prírody","question":"Je návrh primeraný citlivosti územia a doloženým obmedzeniam?"},
+  {"id":"site_feasibility","group":"location","label":"Pozemok a povoľovanie","question":"Sú doložené vlastníctvo, vhodnosť parcely a potrebné súhlasy?"},
+  {"id":"investment_value","group":"economics","label":"Primeranosť investičných nákladov","question":"Je investícia odôvodnená rozsahom a porovnateľnými podkladmi?"},
+  {"id":"operating_sustainability","group":"economics","label":"Udržateľnosť prevádzky","question":"Sú prevádzka, údržba a správca realisticky zabezpečené?"},
+  {"id":"benefit_case","group":"economics","label":"Ekonomický a miestny prínos","question":"Sú výnosy alebo verejný prínos podložené, nie iba sľúbené?"},
+  {"id":"downside_resilience","group":"economics","label":"Odolnosť pri slabšom dopyte","question":"Zvládne prevádzka slabšiu sezónu a významné riziká?"},
+  {"id":"capital_coverage","group":"budget","label":"Pokrytie investície","question":"Pokrýva dostupný rozpočet dodaný odhad nákladov?"},
+  {"id":"estimate_completeness","group":"budget","label":"Úplnosť rozpočtu","question":"Obsahuje odhad celý rozsah vrátane prípravy, vybavenia a daní?"},
+  {"id":"funding_certainty","group":"budget","label":"Istota financovania","question":"Sú zdroje a podmienky financovania doložené?"},
+  {"id":"contingency","group":"budget","label":"Rezerva a prevádzkové krytie","question":"Je doložená rezerva a financovanie začiatku prevádzky?"},
+  {"id":"evidence_strength","group":"judge","label":"Sila a relevantnosť podkladov","question":"Sú závery podložené aktuálnymi a miestne relevantnými dôkazmi?"},
+  {"id":"cross_consistency","group":"judge","label":"Súlad štyroch analýz","question":"Sú závery vzájomne zlučiteľné a bez nevyriešených rozporov?"},
+  {"id":"delivery_readiness","group":"judge","label":"Pripravenosť na ďalší krok","question":"Má projekt jasný rozsah, zodpovednosť a uskutočniteľný ďalší krok?"},
+  {"id":"public_value","group":"judge","label":"Celkový prínos a primeranosť rizika","question":"Prevažuje doložený prínos pre hostí a miestnych nad rizikami?"}
+]

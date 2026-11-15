@@ -127,7 +127,7 @@ class ContractTests(unittest.TestCase):
                 schema = json.loads(prompt.split("JSON schema:\n", 1)[1])
                 self.assertEqual(schema["title"], "AnalystResult")
                 self.assertIn(f"Set role to {role}.", prompt)
-                self.assertIn("English", prompt)
+                self.assertIn("Slovak", prompt)
                 self.assertIn("same proposal", prompt.lower())
 
 

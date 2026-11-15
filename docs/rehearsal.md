@@ -1,3 +1,5 @@
+> Current behavior: [Scored recommendation](scoring.md) supersedes the earlier full-repeat and unscored outcome rules below. Historical rehearsal results do not validate the new scoring flow.
+
 # Short demo rehearsal
 
 ## Ready without credentials
@@ -14,7 +16,7 @@ through the real SDK with mocked provider HTTP. It proves concurrency, order,
 request construction, retries, budget gaps and bounded repeats. The UI tests check
 saved mode and visible error/fallback behavior. No provider account is required.
 
-## Once Claude workspace configuration is complete
+## Real-model walkthrough
 
 1. Put `ANTHROPIC_API_KEY` and an available `INVESTADVISOR_MODEL` in `backend/.env`;
    set `ANTHROPIC_WORKSPACE_ID` too if the key is not workspace-scoped; keep `LLM_FAKE=0`. Restart backend and open the local UI via Vite.
@@ -35,6 +37,24 @@ saved mode and visible error/fallback behavior. No provider account is required.
    Unavailable Judge must imply insufficient evidence. Select **Uložené demo**
    explicitly, restore the baseline and continue the presentation.
 
-No real-model rehearsal has been completed yet. Record the model/date, observed
-round count and any invalid/unsupported output after these checks. Keep a negative
-result negative; do not change facts or retry until the tool approves the project.
+## Completed check — 14 November 2026
+
+- Started Vite on `127.0.0.1:5173` and Uvicorn on `127.0.0.1:8000`; health and the
+  frontend's saved-mode API proxy returned HTTP 200.
+- Submitted the prefilled baseline from Chrome in **Naživo** mode using the real
+  `claude-sonnet-4-6` model and native backend SDK transport. No responses were mocked.
+- `/assess` returned HTTP 200. The browser displayed four available Slovak analyst
+  cards, an available Judge with WARN / REJECT, the final REJECT recommendation,
+  three completed rounds and the unchanged €120,000 / €90,000 / €30,000 figures.
+- Missing parking-demand measurements, parcel/permission checks and operating
+  inputs were visibly called out. No numerical ROI was presented. This verifies
+  the workflow, not every model claim or a real project's feasibility.
+- Lower/unknown budgets, the unsupported-claim fixture, failures and retry limits
+  are covered by automated tests; their additional live manual checks remain optional.
+- The replacement key is workspace-scoped and worked without a workspace header.
+  Leave `ANTHROPIC_WORKSPACE_ID` empty for a scoped key. An incorrect explicit ID
+  returns 404; unscoped keys still require their correct workspace ID.
+- Credentials remain in ignored `backend/.env`; none are stored in this record.
+
+Keep a negative result negative; do not change facts or retry until the tool
+approves the project.

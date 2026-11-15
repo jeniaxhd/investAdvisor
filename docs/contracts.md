@@ -1,3 +1,5 @@
+> Current behavior: [Scored recommendation](scoring.md) supersedes the earlier full-repeat and unscored outcome rules below. Historical rehearsal results do not validate the new scoring flow.
+
 # Shared contracts and four analyst prompts — issue #3
 
 This is the implementation handoff for #6 (analysts), #8 (UI), #11 (Judge and

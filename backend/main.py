@@ -12,6 +12,8 @@ from investadvisor.analysts import CallLLM
 from investadvisor.review import make_recommendation, review_analyses
 from shared.contracts import CostEstimate, AnalystResult, BudgetFigures, JudgeReview, PreparedContext, Proposal, Report
 
+from backend.opportunities import OpportunityRequest, OpportunityReport, recommend_opportunities
+
 app = FastAPI(title="Invest Advisor")
 
 
@@ -55,6 +57,17 @@ async def assess(
     try:
         if mode == "saved_demo":
             return load_saved_report(proposal)
-        return await run_assessment(proposal, load_context(), call_llm=llm, review_stages=review_stages)
+        return await run_assessment(proposal, load_context(proposal), call_llm=llm, review_stages=review_stages)
     except AssessmentError as exc:
         raise HTTPException(status_code=exc.status_code, detail=str(exc)) from None
+
+
+@app.post("/recommend", response_model=OpportunityReport)
+async def recommend(
+    request: OpportunityRequest,
+    llm: Annotated[CallLLM, Depends(get_llm_client)],
+) -> OpportunityReport:
+    try:
+        return await recommend_opportunities(request,call_llm=llm)
+    except AssessmentError as exc:
+        raise HTTPException(status_code=exc.status_code,detail=str(exc)) from None

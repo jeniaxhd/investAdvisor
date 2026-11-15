@@ -56,7 +56,6 @@ def sample():
 @pytest.fixture
 def stages(sample):
     """Stage injection isolates runner behavior from review-output constraints."""
-    sample["judge_review"]["project_outcome"] = "INSUFFICIENT_EVIDENCE"
     calls = []
     completed = set()
     started = set()
@@ -92,7 +91,7 @@ def stages(sample):
         assert state["judge_completed"] is True
         if state["recommendation_error"]:
             raise state["recommendation_error"]
-        return json.dumps(sample["recommendation"])
+        return json.dumps({**sample["recommendation"], "outcome": payload["judge_review"]["project_outcome"]})
 
     async def judge(payload):
         result = JudgeReview.model_validate_json(await llm("TEST_ONLY_JUDGE", payload))
@@ -144,10 +143,10 @@ def test_full_mocked_flow_concurrent_then_judge_then_recommendation(sample, stag
 
 
 @pytest.mark.parametrize("outcome", ["MODIFY", "REJECT", "SUPPORT", "INSUFFICIENT_EVIDENCE"])
-def test_project_outcome_controls_bounded_repeats(sample, stages, outcome):
+def test_provisional_outcome_cannot_override_scoring_or_trigger_repeats(sample, stages, outcome):
     stages["sample"]["judge_review"]["project_outcome"] = outcome
     assert request(sample["proposal"]).status_code == 200
-    rounds = 3 if outcome in {"MODIFY", "REJECT"} else 1
+    rounds = 1
     assert len(stages["calls"]) == rounds * 5 + 1
     assert request(sample["proposal"]).json()["analysis_rounds"] == rounds
 

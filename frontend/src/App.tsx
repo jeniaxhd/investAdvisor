@@ -1,28 +1,24 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "./components/Button.tsx";
 import cottageImage from "./assets/cottage.webp";
 import parkingImage from "./assets/parking.webp";
-import towerImage from "./assets/tower.webp";
 import type { FormEvent, ReactNode } from "react";
-import { getSavedReport, scenarios } from "./lib/fixtures.ts";
-import type { ScenarioId } from "./lib/fixtures.ts";
+import { getSavedComparison, scenarios } from "./lib/opportunity-fixtures.ts";
+import type { ScenarioId } from "./lib/opportunity-fixtures.ts";
+import { matchesSavedRequest, requestOpportunities } from "./lib/opportunities.ts";
 import {
   ASSESS_TIMEOUT_MS,
-  matchesSavedProposal,
   money,
-  requestAssessment,
   safeSourceUrl,
 } from "./lib/report.ts";
 import { roles } from "./lib/types.ts";
-import { modelOutput } from "./lib/models.ts";
-import { assessmentScore } from "./lib/scoring.ts";
+import { rubric, groupLabels, decisionLabels } from "./lib/scoring.ts";
 import { budgetAnalysis } from "./lib/budget.ts";
-import type { ModelOutput } from "./lib/models.ts";
-import { AssessmentServiceError, presentAssessmentError } from "./lib/assessment-errors.ts";
 import type {
   AnalystResult,
   Mode,
-  Proposal,
+  OpportunityRequest,
+  OpportunityReport,
   Report,
   Role,
   ContextNote,
@@ -112,33 +108,40 @@ const roleIcons: Record<Role, IconName> = {
   budget: "wallet",
 };
 const roleLabels: Record<Role, string> = {
-  demand: "Demand",
-  location: "Location",
-  economics: "Economics",
-  budget: "Budget",
+  demand: "Dopyt",
+  location: "Lokalita",
+  economics: "Ekonomika",
+  budget: "Rozpočet",
 };
 const sourceLabels = {
-  observed: "Observed",
-  assumed: "Assumed",
-  synthetic: "Prepared",
+  observed: "Pozorované",
+  assessment: "Posúdenie analýz",
+  assumed: "Predpoklad",
+  synthetic: "Syntetické",
 };
 const outcomeLabels = {
-  SUPPORT: "Support",
-  MODIFY: "Modify",
-  REJECT: "Reject",
-  INSUFFICIENT_EVIDENCE: "Insufficient evidence",
+  SUPPORT: "Podporiť",
+  MODIFY: "Upraviť",
+  REJECT: "Zamietnuť",
+  INSUFFICIENT_EVIDENCE: "Nedostatok podkladov",
+};
+const roleDescriptions: Record<Role, string> = {
+  demand: "Návštevnosť a sezónnosť",
+  location: "Prístup a životné prostredie",
+  economics: "Náklady a súvislosti",
+  budget: "Dostupnosť a financovanie",
 };
 const verdicts = {
-  positive: "Favourable",
-  mixed: "Mixed",
-  negative: "Risk",
-  unknown: "Unknown",
+  positive: "Priaznivé",
+  mixed: "Zmiešané",
+  negative: "Riziko",
+  unknown: "Neznáme",
 };
 const outcomes = {
-  SUPPORT: "Proceed with the proposal",
-  MODIFY: "Revise before deciding",
-  REJECT: "Do not proceed as proposed",
-  INSUFFICIENT_EVIDENCE: "Insufficient evidence to decide",
+  SUPPORT: "Odporúčané na ďalšiu prípravu",
+  MODIFY: "Pred rozhodnutím návrh upravte",
+  REJECT: "Zámer sa v tejto podobe neodporúča",
+  INSUFFICIENT_EVIDENCE: "Na rozhodnutie chýbajú podklady",
 };
 
 function TextList({ items }: { items: string[] }) {
@@ -170,32 +173,32 @@ function AnalystCard({
         <h3>{roleLabels[result.role]}</h3>
         <span className={`badge ${result.verdict}`}>
           {result.availability === "unavailable"
-            ? "Unavailable"
+            ? "Nedostupné"
             : verdicts[result.verdict]}
         </span>
       </div>
       <p className="analyst-summary">{result.summary}</p>
       <TextList items={result.key_points} />
-      {result.error && <p className="availability-error">{presentAssessmentError(result.error)}</p>}
+      {result.error && <p className="availability-error">{result.error}</p>}
       <details>
         <summary>
-          Assumptions and missing evidence <span>+</span>
+          Predpoklady a chýbajúce podklady <span>+</span>
         </summary>
-        <h4>Assumptions</h4>
+        <h4>Predpoklady</h4>
         {result.assumptions.length ? (
           <TextList items={result.assumptions} />
         ) : (
-          <p>Not provided.</p>
+          <p>Neuvedené.</p>
         )}
-        <h4>Missing evidence</h4>
+        <h4>Chýbajúce podklady</h4>
         {result.missing_data.length ? (
           <TextList items={result.missing_data} />
         ) : (
-          <p>None listed.</p>
+          <p>Žiadne uvedené.</p>
         )}
       </details>
       <div className="source-refs">
-        Sources:{" "}
+        Zdroje:{" "}
         {result.source_ids.length ? (
           result.source_ids.map((id) => (
             <a key={id} href="#sources">
@@ -203,233 +206,251 @@ function AnalystCard({
             </a>
           ))
         ) : (
-          <span>Not provided</span>
+          <span>Neuvedené</span>
         )}
       </div>
     </article>
   );
 }
 
-const outcomeTone = { SUPPORT: "positive", MODIFY: "mixed", REJECT: "negative", INSUFFICIENT_EVIDENCE: "unknown" } as const;
-const shortOutcome = { SUPPORT: "Invest", MODIFY: "Caution", REJECT: "Don't invest", INSUFFICIENT_EVIDENCE: "Unclear" };
-
-function SourceLinks({ ids, sources }: { ids: string[]; sources: Report["context"]["sources"] }) {
-  if (!ids.length) return null;
-  return (
-    <div className="am-sources">
-      <span className="rv-label">Sources</span>
-      {ids.map((id) => {
-        const src = sources.find((s) => s.id === id);
-        const url = safeSourceUrl(src?.url);
-        return url ? (
-          <a key={id} href={url} target="_blank" rel="noopener noreferrer">{src?.title ?? id} ↗</a>
-        ) : (
-          <span key={id} className="am-nolink">{src?.title ?? id}</span>
-        );
-      })}
-    </div>
-  );
-}
-
-function ModelPanel({ out }: { out: ModelOutput | null }) {
-  if (!out) return null;
-  return (
-    <div className="mo">
-      <div className="mo-head">
-        <code>{out.model}</code>
-        <span className="mo-conf">confidence <strong>{out.confidence.toFixed(2)}</strong></span>
-      </div>
-      <table className="mo-table"><tbody>
-        {out.metrics.map((m) => (
-          <tr key={m.label}><th>{m.label}</th><td>{m.value}{m.note && <small> {m.note}</small>}</td></tr>
-        ))}
-      </tbody></table>
-      <span className="rv-label">Feature importance</span>
-      <div className="mo-feats">
-        {out.features.map((f) => (
-          <div key={f.name} className="mo-feat">
-            <span>{f.name}</span>
-            <div className="mo-bar"><div style={{ width: `${f.weight * 100}%` }} /></div>
-            <code>{f.weight.toFixed(2)}</code>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function Modal({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: ReactNode }) {
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open, onClose]);
-  if (!open) return null;
-  return (
-    <div className="ia-overlay" onClick={onClose}>
-      <div className="ia-modal" role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()}>
-        <div className="ia-modal-head">
-          <h2>{title}</h2>
-          <button type="button" className="ia-close" aria-label="Close" onClick={onClose}>×</button>
-        </div>
-        <div className="ia-modal-body">{children}</div>
-      </div>
-    </div>
-  );
-}
-
-function ReportView({ report }: { report: Report }) {
-  const { budget_figures: budget, judge_review: judge, recommendation } = report;
-  const [openRole, setOpenRole] = useState<Role | null>(null);
-  const [details, setDetails] = useState(false);
-  const score = assessmentScore(report);
+function ReportView({ report, showContext = true }: { report: Report; showContext?: boolean }) {
+  const reportId = useId();
+  const {
+    budget_figures: budget,
+    judge_review: judge,
+    recommendation,
+  } = report;
+  const unavailable = judge.availability === "unavailable";
   const analysis = budgetAnalysis(report);
-  const tone = outcomeTone[recommendation.outcome];
-  const cost = budget.estimated_cost, avail = budget.available_budget;
-  const max = Math.max(cost ?? 0, avail ?? 0) || 1;
-  const over = cost !== null && avail !== null && cost > avail;
-  const gap = cost !== null && avail !== null ? Math.max(0, cost - avail) : null;
-  const active = report.results.find((r) => r.role === openRole);
   return (
-    <div className="report-content rv">
-      <section className={`rv-verdict ${tone}`}>
+    <div className="report-content">
+      <div className="report-title">
         <div>
-          <span className="rv-label">Verdict</span>
-          <h2>{shortOutcome[recommendation.outcome]}</h2>
-          <p>{recommendation.score_reason ?? recommendation.rationale[0] ?? outcomes[recommendation.outcome]}</p>
+          <span className="eyebrow">VÝSLEDOK POSÚDENIA</span>
+          <h2>Štyri pohľady. Jasnejší obraz.</h2>
         </div>
-        <div className="rv-score" aria-label="Overall score">
-          <strong>{score ?? "—"}</strong><span>/ 100</span>
+        <span className={`mode-badge ${report.mode}`}>
+          <span />
+          {report.mode === "saved_demo" ? "Uložené demo" : "Živý výsledok"}
+        </span>
+      </div>
+      {report.mode === "saved_demo" && (
+        <div className="notice">
+          <Icon name="file" size={18} />
+          <p>
+            <strong>Uložený príklad.</strong> Vopred pripravený report, nie nová
+            odpoveď modelu. Vstupy aj závery sú pevne dané.
+          </p>
         </div>
-      </section>
-
-      <section className="rv-budget" aria-label="Budget vs cost">
-        <div className="rv-budget-head">
-          <span>Budget <strong>{money(avail, budget.currency)}</strong></span>
-          <span>Estimated cost <strong className={over ? "bad" : ""}>{money(cost, budget.currency)}</strong></span>
+      )}
+      <details className="report-proposal">
+        <summary>
+          Posudzovaný návrh <span>+</span>
+        </summary>
+        <p>
+          <strong>{report.proposal.location}</strong>
+        </p>
+        <p>{report.proposal.description}</p>
+      </details>
+      <div className="budget-strip" aria-label="Dodaný prehľad financovania">
+        <div>
+          <span>Odhad nákladov</span>
+          <strong>{money(budget.estimated_cost, budget.currency)}</strong>
         </div>
-        <div className="rv-bar">
-          {avail !== null && <div className="rv-bar-budget" style={{ width: `${(Math.min(avail, cost ?? avail) / max) * 100}%` }} />}
-          {over && gap !== null && <div className="rv-bar-over" style={{ width: `${(gap / max) * 100}%` }} />}
+        <div>
+          <span>Dostupný rozpočet</span>
+          <strong>{money(budget.available_budget, budget.currency)}</strong>
         </div>
-        <div className="ba-summary">
-          <div><span>{over ? "Funding gap" : "Remaining budget"}</span><strong className={over ? "ba-negative" : "ba-positive"}>{money(over ? analysis.gap : analysis.remaining, budget.currency)}</strong></div>
-          <div><span>Budget coverage</span><strong>{analysis.coverage === null ? "—" : `${analysis.coverage}%`}</strong></div>
+        <div className="gap">
+          <span>Chýbajúce financie</span>
+          <strong>{money(budget.budget_gap, budget.currency)}</strong>
         </div>
-        {report.cost_estimate && <div className="ba-scenarios">
-          {analysis.range.map((item) => <div key={item.label}><span>{item.label} estimate</span><strong>{money(item.cost, budget.currency)}</strong><small>{item.gap === null ? "Affordability unknown" : item.gap > 0 ? `${money(item.gap, budget.currency)} short` : `${money(item.remaining, budget.currency)} remaining`}</small></div>)}
-        </div>}
-      </section>
-
-      {analysis.alternatives.length > 0 && <section className="ba-improvements" aria-label="Possible improvements">
-        <h3>Possible improvements</h3>
+      </div>
+      <div className="ba-summary">
+        <div><span>Zostávajúci rozpočet</span><strong>{money(analysis.remaining, budget.currency)}</strong></div>
+        <div><span>Pokrytie nákladov rozpočtom</span><strong>{analysis.coverage === null ? "—" : `${analysis.coverage}%`}</strong></div>
+      </div>
+      {report.cost_estimate && <section className="ba-scenarios" aria-label="Rozsah odhadu nákladov">
+        {analysis.range.map((item, index) => <div key={item.label}><span>{["Nízky odhad", "Základný odhad", "Vysoký odhad"][index]}</span><strong>{money(item.cost, budget.currency)}</strong><small>Chýbajúce financie: {money(item.gap, budget.currency)}</small></div>)}
+      </section>}
+      {analysis.alternatives.length > 0 && <section className="ba-improvements" aria-label="Možné zlepšenia">
+        <h3>Možné zlepšenia</h3>
         {analysis.alternatives.map((item, index) => <article className="ba-improvement" key={index}>
           <h4>{item.title}</h4><p>{item.rationale}</p>
-          {item.saving !== null && <dl><div><dt>{item.saving >= 0 ? "Estimated saving" : "Additional cost"}</dt><dd>{money(Math.abs(item.saving), budget.currency)}</dd></div><div><dt>Revised total</dt><dd>{money(item.cost, budget.currency)}</dd></div><div><dt>{item.gap !== null && item.gap > 0 ? "Remaining gap" : "Remaining budget"}</dt><dd>{money(item.gap !== null && item.gap > 0 ? item.gap : item.remaining, budget.currency)}</dd></div></dl>}
-          <p><strong>Trade-off:</strong> {item.tradeoff}</p><p className="ba-basis">{item.cost_basis}</p>
-          <SourceLinks ids={item.source_ids} sources={report.context.sources} />
+          {item.saving !== null && <p>Upravený odhad: {money(item.cost, budget.currency)} · medzera: {money(item.gap, budget.currency)}</p>}
+          <p><strong>Dôsledky:</strong> {item.tradeoff}</p><p className="ba-basis">{item.cost_basis}</p>
+          {!!item.source_ids.length && <p>Zdroje: {item.source_ids.join(", ")}</p>}
         </article>)}
-        <p className="ba-basis">Independent alternatives; savings are not cumulative. Revised costs remain conditional estimates.</p>
+        <p className="ba-basis">Samostatné alternatívy; úspory sa nesčítavajú. Upravené náklady zostávajú podmienenými odhadmi.</p>
       </section>}
-
-      <section className="rv-chips">
-        {roles.map((role) => {
-          const r = report.results.find((x) => x.role === role);
-          if (!r) return null;
-          return (
-            <button type="button" key={role} className="rv-chip" onClick={() => setOpenRole(role)}>
-              <Icon name={roleIcons[role]} size={18} />
-              <span>{roleLabels[role]}</span>
-              <span className={`badge ${r.verdict}`}>{r.availability === "unavailable" ? "N/A" : verdicts[r.verdict]}</span>
-            </button>
-          );
-        })}
-      </section>
-
-      <Button type="button" className="rv-details" onClick={() => setDetails(true)}>Details</Button>
-
-      <Modal open={!!active} onClose={() => setOpenRole(null)} title={active ? roleLabels[active.role] : ""}>
-        {active && (
-          <div className="am">
-            <div className="am-head">
-              <span className="am-icon"><Icon name={roleIcons[active.role]} size={22} /></span>
-              <span className={`badge ${active.verdict}`}>{active.availability === "unavailable" ? "Unavailable" : verdicts[active.verdict]}</span>
-              {active.availability === "ok" && active.score !== undefined && active.score !== null && <strong>{active.score} / 100</strong>}
-            </div>
-            {active.availability === "ok" && active.score_reason && <p className="am-summary">{active.score_reason}</p>}
-            <ModelPanel out={modelOutput(report, active.role)} />
-            <p className="am-summary">{active.summary}</p>
-            {active.error && <p className="availability-error">{presentAssessmentError(active.error)}</p>}
-            {active.key_points.length > 0 && (
-              <div className="am-points">{active.key_points.map((t, i) => <div key={i} className="am-point">{t}</div>)}</div>
-            )}
-            <div className="am-cols">
-              <div><span className="rv-label">Assumptions</span>{active.assumptions.length ? <TextList items={active.assumptions} /> : <p className="am-empty">None</p>}</div>
-              <div><span className="rv-label">Missing evidence</span>{active.missing_data.length ? <TextList items={active.missing_data} /> : <p className="am-empty">None</p>}</div>
-            </div>
-            <SourceLinks ids={active.source_ids} sources={report.context.sources} />
+      <Scorecard report={report} />
+      <p className="round-count">
+        Jedno kolo analýzy · pri nízkom skóre sa hodnotenie ukončí
+      </p>
+      <p className="figures-note">
+        Dodané vstupy · rozdiel zo vstupného reportu · neznáme sumy zostávajú
+        neznáme
+      </p>
+      <div className="analyst-grid">
+        {roles.map((role, index) => (
+          <AnalystCard
+            key={role}
+            index={index}
+            result={report.results.find((result) => result.role === role)!}
+          />
+        ))}
+      </div>
+      <section
+        className={`judge-panel ${judge.status === "PASS" ? "passed" : ""}`}
+        aria-labelledby={`${reportId}-judge`}
+      >
+        <div className="judge-heading">
+          <span className="judge-symbol">
+            <Icon name={judge.status === "PASS" ? "check" : "alert"} />
+          </span>
+          <div>
+            <span className="eyebrow">NEZÁVISLÁ KONTROLA</span>
+            <h3 id={`${reportId}-judge`}>Kontrola Judge</h3>
+          </div>
+          <span
+            className={`badge ${judge.status === "PASS" ? "positive" : "mixed"}`}
+          >
+            {unavailable
+              ? "Nedostupná"
+              : judge.status === "PASS"
+                ? "Bez výhrad"
+                : judge.status === "WARN"
+                  ? "Vyžaduje pozornosť"
+                  : "Nedostatok podkladov"}
+          </span>
+        </div>
+        <p>{judge.summary}</p>
+        {judge.blockers.length > 0 && <><h4>Kritické prekážky</h4><TextList items={judge.blockers} /></>}
+        {judge.error && <p className="availability-error">{judge.error}</p>}
+        <p>
+          <strong>Posúdenie projektu:</strong>{" "}
+          {outcomeLabels[judge.project_outcome]}
+        </p>
+        {judge.issues.map((issue, index) => (
+          <div className="judge-issue" key={index}>
+            <strong>
+              {issue.role === "all" ? "Všetky oblasti" : roleLabels[issue.role]}{" "}
+              <span>
+                ·{" "}
+                {issue.severity === "warning"
+                  ? "upozornenie"
+                  : issue.severity === "error"
+                    ? "chyba"
+                    : issue.severity}
+              </span>
+            </strong>
+            <p>{issue.message}</p>
+          </div>
+        ))}
+        {judge.limitations.length > 0 && (
+          <div className="review-limits">
+            <TextList items={judge.limitations} />
           </div>
         )}
-      </Modal>
-
-      <Modal open={details} onClose={() => setDetails(false)} title="Details">
-        {report.cost_estimate && <>
-          <span className="rv-label">Cost estimate</span>
-          <p>{report.cost_estimate.basis}</p>
-          <p>{money(report.cost_estimate.low, budget.currency)} – {money(report.cost_estimate.high, budget.currency)}</p>
-          <table className="mo-table"><thead><tr><th>Item</th><th>Quantity</th><th>Unit cost</th><th>Total</th></tr></thead>
-            <tbody>{report.cost_estimate.breakdown.map((line, index) => <tr key={index}><th>{line.label}</th><td>{line.quantity} {line.unit}</td><td>{money(line.unit_cost, budget.currency)}</td><td>{money(line.total, budget.currency)}</td></tr>)}</tbody>
-          </table>
-          <TextList items={report.cost_estimate.assumptions} />
-          <TextList items={report.cost_estimate.missing_data} />
-          <SourceLinks ids={report.cost_estimate.source_ids} sources={report.context.sources} />
-        </>}
-        <span className="rv-label">Model runs</span>
-        <table className="mo-table">
-          <thead><tr><th>Area</th><th>Verdict</th><th>Score / 100</th><th>Basis</th></tr></thead>
-          <tbody>
-            {report.results.map((r) => (
-              <tr key={r.role}><th>{roleLabels[r.role]}</th><td>{verdicts[r.verdict]}</td><td>{r.availability === "ok" ? r.score ?? "—" : "—"}</td><td>{r.availability === "ok" ? r.score_reason ?? r.summary : "Unavailable"}</td></tr>
-            ))}
-          </tbody>
-        </table>
-        <span className="rv-label">Judge checks · {judge.status} · {outcomeLabels[judge.project_outcome]}</span>
-        {judge.error && <p className="availability-error">{presentAssessmentError(judge.error)}</p>}
-        {judge.issues.length ? (
-          <table className="mo-table">
-            <thead><tr><th>Area</th><th>Severity</th><th>Finding</th></tr></thead>
-            <tbody>{judge.issues.map((i, k) => <tr key={k}><th>{i.role === "all" ? "All" : roleLabels[i.role]}</th><td className={i.severity}>{i.severity}</td><td>{i.message}</td></tr>)}</tbody>
-          </table>
-        ) : <p className="am-empty">No issues</p>}
-        <span className="rv-label">Comparable projects</span>
-        <table className="mo-table">
-          <thead><tr><th>Project</th><th>Location</th><th>Amount</th><th>Δ vs proposal</th></tr></thead>
-          <tbody>{report.context.similar_projects.map((c, k) => {
-            const cost = budget.estimated_cost;
-            const d = c.amount !== null && c.amount > 0 && cost !== null && c.amount_type === "total_cost" && c.currency === budget.currency ? (cost - c.amount) / c.amount : null;
-            return <tr key={k}><th>{c.title}</th><td>{c.location}</td><td>{c.amount === null ? "—" : money(c.amount, c.currency ?? "EUR")}{c.amount_type === "grant" && <small> grant</small>}</td><td>{d === null ? "—" : `${d > 0 ? "+" : ""}${(d * 100).toFixed(0)}%`}</td></tr>;
-          })}</tbody>
-        </table>
-        {recommendation.changes_or_next_steps.length > 0 && (<><span className="rv-label">Next steps</span><TextList items={recommendation.changes_or_next_steps} /></>)}
-        <span className="rv-label">Run</span>
-        <table className="mo-table"><tbody>
-          <tr><th>Analysis rounds</th><td>{report.analysis_rounds} / 3</td></tr>
-          <tr><th>Proposal</th><td>{report.proposal.description} · {report.proposal.location}</td></tr>
-        </tbody></table>
-        <ContextView context={report.context} />
-      </Modal>
+      </section>
+      <section
+        className={`recommendation ${recommendation.outcome.toLowerCase()}`}
+        aria-labelledby={`${reportId}-recommendation`}
+      >
+        <div className="recommendation-top">
+          <span className="eyebrow">ZÁVEREČNÉ ODPORÚČANIE</span>
+          <span className="outcome-code">
+            {outcomeLabels[recommendation.outcome]}
+          </span>
+        </div>
+        <h2 id={`${reportId}-recommendation`}>{outcomes[recommendation.outcome]}</h2>
+        <TextList items={recommendation.rationale} />
+        {recommendation.changes_or_next_steps.length > 0 && (
+          <>
+            <h4>Ďalšie kroky</h4>
+            <ol className="next-steps">
+              {recommendation.changes_or_next_steps.map((step, i) => (
+                <li key={i}>
+                  <span>{String(i + 1).padStart(2, "0")}</span>
+                  {step}
+                </li>
+              ))}
+            </ol>
+          </>
+        )}
+        {recommendation.limitations.length > 0 && (
+          <div className="recommendation-limits">
+            <h4>Na čo nezabudnúť</h4>
+            <TextList items={recommendation.limitations} />
+          </div>
+        )}
+      </section>
+      {showContext && <ContextView context={report.context} />}
     </div>
   );
+}
+
+function ComparisonView({ report }: { report: OpportunityReport }) {
+  const selected = report.candidates.find(c => c.id === report.recommended_candidate_id);
+  return <div className="report-content">
+    <div className="report-title"><div><span className="eyebrow">ODPORÚČANIE PRE MIESTO</span>
+      <h2>{selected ? selected.title : report.decision === "INSUFFICIENT_EVIDENCE" ? "Na odporúčanie chýbajú podklady" : "Zatiaľ bez odporúčanej investície"}</h2></div>
+      <span className={`mode-badge ${report.mode}`}>{report.mode === "saved_demo" ? "Uložené demo" : "Živý výsledok"}</span></div>
+    {report.mode === "saved_demo" && <div className="notice"><p>Vopred pripravené porovnanie. Analýzy a skóre sú syntetické; historické podklady sú označené samostatne.</p></div>}
+    <p><strong>{report.request.location}</strong> · dostupný rozpočet {money(report.request.available_budget,report.request.currency)}</p>
+    <TextList items={report.rationale} />
+    <p>Posudzujeme tri pripravené demo možnosti. Systém odporúča variant s najvyšším priemerom zo spôsobilých možností; každá musí splniť hranicu 7,00/10 a nemať kritickú prekážku.</p>
+    <div className="candidate-list">{report.candidates.map(candidate => {
+      const {report: detail} = candidate;const score=detail.scoring!;
+      const chosen = candidate.id === report.recommended_candidate_id;
+      return <article className={`candidate-option ${chosen ? "chosen" : ""}`} key={candidate.id}>
+        <div className="scorecard-header"><div><span className="eyebrow">{chosen ? "ODPORÚČANÁ MOŽNOSŤ" : "POSUDZOVANÁ MOŽNOSŤ"}</span>
+          <h3 className="candidate-title">{candidate.id !== "toilets" && <img src={candidate.id === "cottage" ? cottageImage : parkingImage} alt="" width={48} height={48} />}{candidate.title}</h3></div><strong className="total-score">{score.average?.toFixed(2) ?? "—"}<small> / 10</small></strong></div>
+        <p><strong>{decisionLabels[score.decision]}</strong></p>
+        <p>Modelový odhad: {money(detail.proposal.estimated_cost, detail.proposal.currency)} · medzera {money(detail.budget_figures.budget_gap,detail.proposal.currency)}</p>
+        <p className="figures-note">{candidate.cost_basis}</p>
+        <TextList items={detail.recommendation.rationale} />
+        <details><summary>20 kritérií, analýzy a ďalšie kroky <span>+</span></summary><ReportView report={detail} showContext={false} /></details>
+      </article>;
+    })}</div>
+    <TextList items={report.limitations} />
+    <ContextView context={report.candidates[0].report.context} />
+  </div>;
+}
+
+function Scorecard({ report }: { report: Report }) {
+  const titleId = useId();
+  const scoring = report.scoring;
+  if (!scoring) return null;
+  return <section className={`scorecard ${scoring.decision.toLowerCase()}`} aria-labelledby={titleId}>
+    <span className="eyebrow">BODOVÉ HODNOTENIE JUDGE</span>
+    <div className="scorecard-header"><h2 id={titleId}>{decisionLabels[scoring.decision]}</h2>
+      <strong className="total-score">{scoring.average?.toFixed(2) ?? "—"}<small> / 10</small></strong></div>
+    <p>Hranica ≥ 7,00 · 20 rovnako vážených kritérií · vyššie skóre znamená lepšiu pripravenosť.</p>
+    <TextList items={scoring.reasons} />
+    <div className="group-scores">{Object.entries(scoring.group_averages).map(([group, average]) =>
+      <div key={group}><span>{groupLabels[group]}</span><strong>{average.toFixed(2)}<small> / 10</small></strong>
+        <meter min={1} max={10} value={average} aria-label={`${groupLabels[group]} ${average} z 10`} /></div>)}</div>
+    <details><summary>Všetkých {scoring.criterion_count} kritérií a dôvody <span>+</span></summary>
+      <div className="score-table-wrap"><table className="score-table"><thead><tr><th>Oblasť / kritérium</th><th>Skóre</th><th>Zdôvodnenie a podklady</th></tr></thead>
+        <tbody>{rubric.map(criterion => {
+          const score = report.judge_review.scores.find(s => s.criterion === criterion.id);
+          if (!score) return null;
+          return <tr key={criterion.id}><td><small>{groupLabels[criterion.group]}</small><strong>{criterion.label}</strong></td>
+            <td className={score.score >= 7 ? "score-good" : "score-low"}>{score.score}/10</td>
+            <td>{score.reasoning}<small>{score.evidence_kind === "unknown" ? "Neznáme podklady" : sourceLabels[score.evidence_kind]}{score.source_ids.length ? ` · ${score.source_ids.join(", ")}` : ""}</small></td></tr>;
+        })}</tbody></table></div>
+    </details>
+    <p className="figures-note">Skóre je úsudok o pripravenosti. Neznáme údaje znižujú pripravenosť; nie sú dôkazom zákazu. Prijatie nepredstavuje povolenie stavby.</p>
+  </section>;
 }
 
 function ContextView({ context }: { context: PreparedContext }) {
-  const sourcesCtx = context.sources;
   const groups: [string, ContextNote[]][] = [
-    ["Demand", context.demand_notes],
-    ["Location and environment", context.location_environment_notes],
-    ["Costs", context.cost_notes],
-    ["Funding", context.funding_notes],
+    ["Dopyt", context.demand_notes],
+    ["Lokalita a životné prostredie", context.location_environment_notes],
+    ["Náklady", context.cost_notes],
+    ["Financovanie", context.funding_notes],
   ];
   function contextNote(note: ContextNote, index: number) {
     return (
@@ -438,18 +459,29 @@ function ContextView({ context }: { context: PreparedContext }) {
           {sourceLabels[note.kind]}
         </span>
         <p>{note.text}</p>
-        <SourceLinks ids={note.source_ids} sources={sourcesCtx} />
+        <small>Zdroje: {note.source_ids.join(", ") || "Neuvedené"}</small>
       </div>
     );
   }
   return (
     <section id="sources" className="sources" aria-labelledby="sources-title">
-      <span className="eyebrow">ASSESSMENT EVIDENCE</span>
-      <h3 id="sources-title">Sources and evidence</h3>
+      <span className="eyebrow">PODKLADY PRE POSÚDENIE</span>
+      <h3 id="sources-title">Zdroje a podklady</h3>
+      <p>
+        Historické príklady poskytujú kontext. Nedokazujú rast cestovného ruchu
+        ani úspešnosť investície.
+      </p>
       {contextNote(context.region_summary, 0)}
+      {!!context.statistics?.length && <section className="statistics" aria-label="Historické štatistiky">
+        <h4>Historické výsledky a kapacity</h4><p>Každá hodnota patrí uvedenému obdobiu a zariadeniu. Tržba nie je zisk; prenocovania nie sú obsadenosť.</p>
+        <div className="score-table-wrap"><table className="score-table"><thead><tr><th>Zariadenie / ukazovateľ</th><th>Hodnota</th><th>Obdobie a kontext</th></tr></thead><tbody>
+          {context.statistics.map((stat, index) => <tr key={index}><td><small>{stat.scope}</small><strong>{stat.label}</strong></td>
+            <td>{stat.value.toLocaleString("sk-SK")} {stat.unit}</td><td>{stat.period}<small>{stat.text}</small><small>{stat.source_ids.join(", ")}</small></td></tr>)}
+        </tbody></table></div>
+      </section>}
       <details className="context-details">
         <summary>
-          Context and comparable projects <span>+</span>
+          Kontext a porovnateľné projekty <span>+</span>
         </summary>
         {groups.map(([title, entries]) => (
           <div key={title}>
@@ -457,11 +489,12 @@ function ContextView({ context }: { context: PreparedContext }) {
             {entries.length ? (
               entries.map(contextNote)
             ) : (
-              <p>No evidence provided.</p>
+              <p>Podklady neboli dodané.</p>
             )}
           </div>
         ))}
-        <h4>Comparable projects</h4>
+      </details>
+        <h4>Podobné existujúce projekty a skúsenosti</h4>
         {context.similar_projects.length ? (
           context.similar_projects.map((project, index) => (
             <div className="comparable" key={index}>
@@ -470,28 +503,28 @@ function ContextView({ context }: { context: PreparedContext }) {
               <p>
                 <strong>
                   {project.amount_type === "total_cost"
-                    ? "Total cost"
+                    ? "Celkové náklady"
                     : project.amount_type === "grant"
-                      ? "Grant amount"
-                      : "Amount type unknown"}
+                      ? "Výška grantu"
+                      : "Význam sumy neznámy"}
                   :
                 </strong>{" "}
                 {project.amount === null
-                  ? "Unknown"
-                  : money(project.amount, project.currency ?? "EUR")}
+                  ? "Neznáme"
+                  : money(project.amount, project.currency!)}
               </p>
               {contextNote(project, index)}
             </div>
           ))
         ) : (
-          <p>No comparable projects provided.</p>
+          <p>Porovnateľné projekty neboli dodané.</p>
         )}
-      </details>
       {context.sources.length ? (
         context.sources.map((source) => {
           const url = safeSourceUrl(source.url);
           return (
             <div className="source-row" key={source.id}>
+              <span className="source-id">{source.id}</span>
               <div>
                 {url ? (
                   <a href={url} target="_blank" rel="noopener noreferrer">
@@ -500,45 +533,108 @@ function ContextView({ context }: { context: PreparedContext }) {
                 ) : (
                   <span>{source.title}</span>
                 )}
+                {!url && <small>Externý odkaz nebol dodaný</small>}
               </div>
             </div>
           );
         })
       ) : (
         <div className="notice">
-          No source records provided. Analyst references cannot be verified from this report.
+          Záznamy zdrojov neboli dodané. Odkazy analytikov preto nemožno overiť
+          z tohto reportu.
         </div>
       )}
     </section>
   );
 }
 
+function EmptyReport({ loading, mode }: { loading: boolean; mode: Mode }) {
+  return (
+    <section
+      className={`empty-report ${loading ? "loading" : ""}`}
+      aria-labelledby="empty-title"
+    >
+      <div className="contour" aria-hidden="true">
+        <svg viewBox="0 0 500 250" fill="none">
+          <path d="M-50 230Q80 0 210 90T540 20M-40 250Q85 25 210 110T550 40M-30 270Q90 50 210 130T560 60M-20 290Q95 75 210 150T570 80M-10 310Q100 100 210 170T580 100M0 330Q105 125 210 190T590 120M10 350Q110 150 210 210T600 140" />
+        </svg>
+      </div>
+      <span className={`empty-icon ${loading ? "spinner" : ""}`}>
+        {!loading && <Icon name="leaf" size={30} />}
+      </span>
+      <span className="eyebrow">VIAC SÚVISLOSTÍ. LEPŠIE ROZHODNUTIE.</span>
+      <h2 id="empty-title">
+        {loading ? (
+          mode === "saved_demo" ? (
+            "Otvárame uložený príklad…"
+          ) : (
+            "Spájame jednotlivé pohľady…"
+          )
+        ) : (
+          <>
+            Jasnejší pohľad,
+            <br />
+            skôr než investujete.
+          </>
+        )}
+      </h2>
+      <p>
+        {loading
+          ? mode === "saved_demo"
+            ? "Načítava sa pripravený report. Žiadny model sa práve nevolá."
+            : "Porovnávame tri možnosti: parkovisko, chatu a hygienické zázemie. Štyri analýzy, Judge a záverečné odporúčanie."
+          : "Preskúmajte príležitosť, pomenujte neznáme a zistite, čo treba urobiť ďalej."}
+      </p>
+      <div className="perspective-list">
+        {roles.map((role, index) => (
+          <div key={role}>
+            <span className="perspective-icon">
+              <Icon name={roleIcons[role]} />
+            </span>
+            <div>
+              <strong>{roleLabels[role]}</strong>
+              <span>{roleDescriptions[role]}</span>
+            </div>
+            <span className="perspective-index">0{index + 1}</span>
+          </div>
+        ))}
+      </div>
+      <div className="empty-foot">
+        <Icon name="check" size={16} />
+        <span>Štyri pohľady → Kontrola Judge → Odporúčanie</span>
+      </div>
+    </section>
+  );
+}
+
 export default function App() {
   const [mode, setMode] = useState<Mode>("saved_demo");
-  const [scenario, setScenario] = useState<ScenarioId>("baseline");
-  const [proposal, setProposal] = useState<Proposal>(
-    () => getSavedReport("baseline").proposal,
+  const [scenario, setScenario] = useState<ScenarioId>("real_context");
+  const [proposal, setProposal] = useState<OpportunityRequest>(
+    () => getSavedComparison("real_context").request,
   );
-  const [report, setReport] = useState<Report | null>(null);
+  const [report, setReport] = useState<OpportunityReport | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [retryableError, setRetryableError] = useState(false);
   const active = useRef<AbortController | null>(null);
   const resultRef = useRef<HTMLElement>(null);
   useEffect(() => () => active.current?.abort(), []);
 
   function resetScenario(id: ScenarioId) {
     setScenario(id);
-    setProposal(getSavedReport(id).proposal);
+    setProposal(getSavedComparison(id).request);
     setReport(null);
     setError("");
   }
   function changeMode(next: Mode) {
     setMode(next);
+    if (next === "live" && scenario === "hypothetical") {
+      setScenario("real_context"); setProposal(getSavedComparison("real_context").request);
+    }
     setReport(null);
     setError("");
   }
-  function edit<K extends keyof Proposal>(key: K, value: Proposal[K]) {
+  function edit<K extends keyof OpportunityRequest>(key: K, value: OpportunityRequest[K]) {
     setProposal((previous) => ({ ...previous, [key]: value }));
     setReport(null);
     setError("");
@@ -556,7 +652,7 @@ export default function App() {
       controller.abort();
     }, ASSESS_TIMEOUT_MS);
     try {
-      const next = await requestAssessment(
+      const next = await requestOpportunities(
         proposal,
         mode,
         scenario,
@@ -567,16 +663,15 @@ export default function App() {
         resultRef.current?.focus({ preventScroll: true }),
       );
     } catch (cause) {
-      setRetryableError(!(cause instanceof AssessmentServiceError) || cause.retryable);
       if (timedOut)
         setError(
-          `Assessment timed out (${Math.ceil(ASSESS_TIMEOUT_MS / 1000)} s). Try again.`,
+          `Posúdenie prekročilo časový limit (${Math.ceil(ASSESS_TIMEOUT_MS / 1000)} s). Skúste to znova alebo použite uložené demo.`,
         );
       else if (!controller.signal.aborted)
         setError(
           cause instanceof Error
-            ? presentAssessmentError(cause.message)
-            : "Something went wrong. Try again.",
+            ? cause.message
+            : "Niečo sa nepodarilo. Skúste to znova.",
         );
     } finally {
       clearTimeout(timeout);
@@ -585,44 +680,35 @@ export default function App() {
     }
   }
   const editedSaved =
-    mode === "saved_demo" && !matchesSavedProposal(proposal, scenario);
+    mode === "saved_demo" && !matchesSavedRequest(proposal, scenario);
   return (
     <>
       <header className="site-header">
         <a className="brand" href="#">
-          <span className="brand-mark">
-            <span aria-hidden="true">ia</span>
-          </span>
-          <span>
-            Invest <span className="brand-light">Advisor</span>
-          </span>
+          <span className="brand-mark" aria-hidden="true">ia</span>
+          <span>Invest <span className="brand-light">Advisor</span></span>
         </a>
+        <span className="demo-pill">Ukážkové prostredie</span>
       </header>
       <main>
         <section className="hero">
-          <div>
-            <h1>
-              Invest Advisor<span className="brand-dot">.</span>
-            </h1>
-          </div>
-          <div className="region-stamp">
-            <Icon name="pin" size={19} />
-            <div>
-              <strong>Prešov / Poloniny</strong>
-              <span>REGIONAL CONTEXT</span>
-            </div>
+          <div><h1>Invest Advisor<span className="brand-dot">.</span></h1>
+            <p>Zadajte miesto, cieľ a rozpočet. Porovnáme tri možnosti investície.</p></div>
+          <div className="region-stamp"><Icon name="pin" size={19} />
+            <div><strong>Prešov / Poloniny</strong><span>REGIONÁLNY KONTEXT</span></div>
           </div>
         </section>
         <div className="workspace">
           <aside className="proposal-panel" aria-labelledby="proposal-title">
             <div className="panel-heading">
-              <h2 id="proposal-title">Investment proposal</h2>
-
+              <span className="eyebrow">01 / VÁŠ ZÁMER</span>
+              <h2 id="proposal-title">Nájsť vhodnú investíciu</h2>
+              <p>Zadajte miesto, cieľ a rozpočet. Možnosti navrhne systém.</p>
             </div>
             <form onSubmit={analyze}>
               <fieldset disabled={loading} className="form-fields">
-                <legend className="sr-only">Proposal and assessment mode</legend>
-                <div className="mode-control" aria-label="Assessment mode">
+                <legend className="sr-only">Návrh a režim posúdenia</legend>
+                <div className="mode-control" aria-label="Režim posúdenia">
                   <Button
                     type="button"
                     aria-pressed={mode === "saved_demo"}
@@ -630,7 +716,7 @@ export default function App() {
                     className={mode === "saved_demo" ? "selected" : ""}
                   >
                     <Icon name="file" size={15} />
-                    Saved
+                    Uložené demo
                   </Button>
                   <Button
                     type="button"
@@ -639,12 +725,18 @@ export default function App() {
                     className={mode === "live" ? "selected" : ""}
                   >
                     <span className="live-dot" />
-                    Live
+                    Naživo
                   </Button>
                 </div>
+                <p className="mode-help">
+                  {mode === "saved_demo"
+                    ? "Vopred pripravené analýzy a skóre. Podklady môžu obsahovať reálne historické údaje."
+                    : "Odošle váš návrh službe na posúdenie."}
+                </p>
+                {mode === "live" && <Button type="button" className="text-button" onClick={() => resetScenario("real_context")}>Načítať príklad: Nová Sedlica</Button>}
                 {mode === "saved_demo" && (
                   <label>
-                    Scenario
+                    Uložený príklad
                     <select
                       value={scenario}
                       onChange={(e) =>
@@ -659,13 +751,8 @@ export default function App() {
                     </select>
                   </label>
                 )}
-                <div className="topic-choices" aria-label="Project topics">
-                  <div className="topic-item"><img src={cottageImage} alt="" width={56} height={56} /><span>Cottages</span></div>
-                  <div className="topic-item"><img src={parkingImage} alt="" width={56} height={56} /><span>Parking</span></div>
-                  <div className="topic-item"><img src={towerImage} alt="" width={56} height={56} /><span>Lookout towers</span></div>
-                </div>
                 <label>
-                  Project description
+                  Čo chcete v tomto mieste zlepšiť?
                   <textarea
                     required
                     rows={5}
@@ -675,7 +762,7 @@ export default function App() {
                   />
                 </label>
                 <label>
-                  Location
+                  Lokalita
                   <div className="input-with-icon">
                     <Icon name="pin" size={17} />
                     <input
@@ -686,15 +773,15 @@ export default function App() {
                     />
                   </div>
                 </label>
-                <div className="amount-fields">
+                <div className="budget-field">
                   <label>
-                    Available budget
+                    Dostupný rozpočet
                     <input
                       inputMode="decimal"
                       type="number"
                       min="0"
                       step="0.01"
-                      placeholder="Unknown"
+                      placeholder="Neznáme"
                       value={proposal.available_budget ?? ""}
                       onChange={(e) =>
                         edit(
@@ -706,17 +793,18 @@ export default function App() {
                   </label>
                 </div>
                 <div className="currency-note">
-                  <span>Currency: EUR (€)</span>
-                  <span>Unknown amounts: leave blank</span>
+                  <span>Mena: EUR (€)</span>
+                  <span>Neznámy rozpočet nechajte prázdny</span>
                 </div>
                 {editedSaved && (
                   <div className="edited-note">
-                    Saved inputs changed. Switch to Live or{" "}
+                    Upravili ste vstupy uloženého príkladu. Pre nové posúdenie
+                    použite režim Naživo alebo{" "}
                     <Button
                       type="button"
                       onClick={() => resetScenario(scenario)}
                     >
-                      restore saved inputs
+                      obnovte uložené vstupy
                     </Button>
                     .
                   </div>
@@ -726,12 +814,12 @@ export default function App() {
                     <>
                       <span className="button-spinner" />
                       {mode === "saved_demo"
-                        ? "Opening report…"
-                        : "Assessing proposal…"}
+                        ? "Otvárame report…"
+                        : "Posudzujeme návrh…"}
                     </>
                   ) : (
                     <>
-                      {error && retryableError ? "Try again" : "Assess proposal"}
+                      {error ? "Skúsiť znova" : "Nájsť odporúčanie"}
                       <Icon name="arrow" size={19} />
                     </>
                   )}
@@ -743,14 +831,14 @@ export default function App() {
                   type="button"
                   onClick={() => active.current?.abort()}
                 >
-                  Cancel
+                  Zrušiť
                 </Button>
               )}
               {error && (
                 <div className="error-message" role="alert">
                   <Icon name="alert" size={19} />
                   <div>
-                    <strong>Assessment failed.</strong>
+                    <strong>Posúdenie sa nepodarilo.</strong>
                     <p>{error}</p>
                     <Button
                       className="text-button"
@@ -760,33 +848,54 @@ export default function App() {
                         resetScenario(scenario);
                       }}
                     >
-                      Restore saved
+                      Obnoviť uložené demo
                     </Button>
                   </div>
                 </div>
               )}
             </form>
+            <div className="proposal-foot">
+              <Icon name="leaf" size={17} />
+              <p>
+                Prvé posúdenie, nie schválenie.
+                <br />
+                Neznáme zostávajú viditeľné.
+              </p>
+            </div>
           </aside>
           <section
             className="results-panel"
             ref={resultRef}
             tabIndex={-1}
-            aria-label="Assessment report"
+            aria-label="Report posúdenia"
             aria-busy={loading}
           >
             <div className="sr-only" role="status" aria-live="polite">
               {loading
                 ? mode === "saved_demo"
-                  ? "Opening saved report"
-                  : "Assessment in progress"
+                  ? "Otvárame uložený report"
+                  : "Prebieha posúdenie"
                 : report
-                  ? `Report ready. ${outcomes[report.recommendation.outcome]}.`
+                  ? `Report je pripravený. ${report.decision === "RECOMMENDED" ? "Odporúčanie je pripravené" : "Zatiaľ bez odporúčanej investície"}. ${report.mode === "saved_demo" ? "Uložené demo." : "Živý výsledok."}`
                   : ""}
             </div>
-            {report && <ReportView report={report} />}
+            {report ? (
+              <ComparisonView report={report} />
+            ) : (
+              <EmptyReport loading={loading} mode={mode} />
+            )}
           </section>
         </div>
       </main>
+      <footer className="site-footer">
+        <span>
+          investadvisor<span className="brand-dot">.</span>
+        </span>
+        <p>
+          Pripravené podklady. Viditeľné predpoklady. Premyslené rozhodnutia.
+        </p>
+        <span>HACKATHONOVÉ DEMO · 2026</span>
+      </footer>
     </>
   );
 }
