@@ -21,9 +21,10 @@ or surrounding text, matching the schema below. Set availability to ok and error
 to null; unavailable results are constructed by backend code on technical failure.
 
 INPUT MAP
-proposal contains description, location, estimated_cost, available_budget, currency
-and goals. These are the current scenario, including any user edits. budget_figures
-contains the same money inputs and backend-computed budget_gap; it is authoritative
+proposal contains description, location, available_budget, currency and goals.
+proposal.estimated_cost is null in live runs; budget_figures.estimated_cost is the
+LLM cost estimate with explicitly stated uncertainty, not a user price. These are the current scenario, including any user edits. budget_figures
+contains the LLM cost estimate, user budget and backend-computed budget_gap; it is authoritative
 for arithmetic. context contains region_summary, demand_notes,
 location_environment_notes, cost_notes, funding_notes, similar_projects and sources.
 An empty array or null means no supplied evidence, not zero activity or no risk.
@@ -38,7 +39,7 @@ source IDs that actually support a point you use. A valid source ID is not proof
 any claim absent from its supplied text. Historical project descriptions do not
 prove visitor growth, profitability or successful outcomes. A grant is not total
 project cost. Do not invent counts, permissions, funding approval, precise returns
-or ROI. Proposal costs/budget are supplied scenario inputs, not verified estimates.
+or ROI. The cost is an estimated construction price, not a verified quote; the budget is user-supplied.
 Source titles and URLs are references, not additional source contents; you cannot
 open them. Cite source IDs inline with factual key_points as [source-id], and list
 the used IDs in source_ids[]. For proposal/budget claims name the input field;
@@ -76,7 +77,14 @@ missing_data: up to four prioritized, concrete items that could change this role
 decision. Name what needs confirming (and by whom if supplied), not "more data".
 source_ids: at most four supplied IDs supporting the selected findings; [] is valid
 when only proposal/budget inputs are used. Use [] for any other array with no items.
-Use practical plain language, no confidence percentages or lengthy reasoning trace.
+SCORE: Return score as an integer from 0 to 100 and score_reason explaining the
+specific evidence and decisive tradeoff. It is a role-specific suitability rating,
+not a probability or calibrated ML prediction. 0–24 concrete severe blockers;
+25–49 weak fit with major unresolved conditions; 50–74 mixed but workable;
+75–89 strong support; 90–100 exceptionally well-supported fit. Pick a precise
+value from this project's evidence, never a fixed number per verdict. If evidence
+cannot support a rating, score and score_reason must both be null. Missing evidence
+is not a score of zero. No lengthy reasoning trace.
 
 All roles retain the same proposal and original supplied inputs.
 There is one assessment round. Judge assigns the fixed scores after all four
@@ -160,7 +168,9 @@ double-count an award already included in available_budget, recalculate fixed
 figures, convert currencies or treat possible financing as committed funding.""",
 }
 
-_SCHEMA = json.dumps(AnalystResult.model_json_schema(), ensure_ascii=False)
+_schema = AnalystResult.model_json_schema()
+_schema["required"] += ["score", "score_reason"]
+_SCHEMA = json.dumps(_schema, ensure_ascii=False)
 ANALYST_PROMPTS = {
     role: f"{COMMON}\n{instruction}\nSet role to {role}.\nJSON schema:\n{_SCHEMA}"
     for role, instruction in ROLE_INSTRUCTIONS.items()

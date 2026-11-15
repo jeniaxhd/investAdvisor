@@ -11,6 +11,7 @@ from pydantic import ValidationError
 from shared.contracts import (
     AnalystResult,
     BudgetFigures,
+    CostEstimate,
     JudgeReview,
     PreparedContext,
     Proposal,
@@ -40,7 +41,7 @@ def _payload(
         "demand", "location", "economics", "budget",
     }:
         raise ValueError("Posúdenie vyžaduje práve jeden výsledok každej zo štyroch rolí.")
-    for field in ("estimated_cost", "available_budget", "currency"):
+    for field in ("available_budget", "currency"):
         if getattr(proposal, field) != getattr(budget_figures, field):
             raise ValueError("Rozpočtové údaje nezodpovedajú pôvodnému návrhu.")
     # Fresh plain JSON data for each call; client mutations cannot edit originals.
@@ -107,6 +108,7 @@ async def make_recommendation(
     judge_review: JudgeReview,
     *,
     call_llm: CallLLM,
+    cost_estimate: CostEstimate | None = None,
 ) -> Recommendation:
     """Recommend from the final Judge review, or fail closed without another call.
 
@@ -130,6 +132,8 @@ async def make_recommendation(
     expected_outcome = outcome_for(summary)
     payload["scoring"] = summary.model_dump(mode="json")
     payload["judge_review"] = judge_review.model_dump(mode="json")
+    if cost_estimate is not None:
+        payload["cost_estimate"] = cost_estimate.model_dump(mode="json")
     response = await call_llm(RECOMMENDATION_PROMPT, payload)
     try:
         recommendation = Recommendation.model_validate_json(response)
@@ -143,6 +147,11 @@ async def make_recommendation(
         raise RecommendationResponseError(
             "Odporúčanie musí uviesť 2 až 4 dôvody, najviac 3 ďalšie kroky a obmedzenia."
         )
+    for item in recommendation.improvements:
+        if set(item.source_ids) - {source.id for source in context.sources}:
+            raise RecommendationResponseError("Unknown improvement source")
+        if item.cost_line_index is not None and (cost_estimate is None or item.cost_line_index >= len(cost_estimate.breakdown)):
+            raise RecommendationResponseError("Unknown improvement cost line")
     if recommendation.outcome != expected_outcome:
         raise RecommendationResponseError(
             "Odporúčanie odporuje vypočítanému skóre alebo kritickým prekážkam Judge."

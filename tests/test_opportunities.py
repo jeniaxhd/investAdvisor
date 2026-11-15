@@ -26,7 +26,7 @@ def test_saved_comparisons_have_no_user_facility_selection():
         assert all(len(c.report.judge_review.scores)==20 for c in report.candidates)
 
 
-@pytest.mark.parametrize('case',['normal','no_qualified','two_accepted','retry','unavailable_role','unavailable_judge','bad_judge','wrong_final','internal_consistency'])
+@pytest.mark.parametrize('case',['normal','no_qualified','two_accepted','retry','unavailable_role','unavailable_judge','bad_judge','wrong_final','internal_consistency','unknown_improvement_source','unknown_improvement_line'])
 def test_place_first_pipeline_six_batched_calls(monkeypatch,saved,case):
     monkeypatch.delenv('ASSESS_CONTEXT_PATH',raising=False)
     requests=[];started=set();barrier=None;attempts={}
@@ -66,6 +66,13 @@ def test_place_first_pipeline_six_batched_calls(monkeypatch,saved,case):
         for c in payload['candidates']:
             rec=deepcopy(next(x['report']['recommendation'] for x in fixture['candidates'] if x['id']==c['candidate_id']))
             rec['outcome']='SUPPORT' if case=='wrong_final' else c['judge_review']['project_outcome']
+            if case in {'unknown_improvement_source','unknown_improvement_line'}:
+                rec['improvements']=[dict(title='Menší rozsah',rationale='Nižšie náklady',
+                    tradeoff='Menšia kapacita',cost_basis='Podmienený odhad',
+                    cost_line_index=0 if case=='unknown_improvement_line' else None,
+                    proposed_quantity=1 if case=='unknown_improvement_line' else None,
+                    proposed_unit_cost=100 if case=='unknown_improvement_line' else None,
+                    source_ids=['invented'] if case=='unknown_improvement_source' else [])]
             result['candidates'].append({'candidate_id':c['candidate_id'],'recommendation':rec})
         return json.dumps(result)
     app.dependency_overrides[get_llm_client]=lambda:llm
@@ -74,7 +81,7 @@ def test_place_first_pipeline_six_batched_calls(monkeypatch,saved,case):
             return await client.post('/recommend',json=fixture['request'])
     try:response=asyncio.run(run())
     finally:app.dependency_overrides.clear()
-    if case=='wrong_final':
+    if case in {'wrong_final','unknown_improvement_source','unknown_improvement_line'}:
         assert response.status_code==502
         return
     assert response.status_code==200,response.text

@@ -1,4 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
+import { Button } from "./components/Button.tsx";
+import cottageImage from "./assets/cottage.webp";
+import parkingImage from "./assets/parking.webp";
 import type { FormEvent, ReactNode } from "react";
 import { getSavedComparison, scenarios } from "./lib/opportunity-fixtures.ts";
 import type { ScenarioId } from "./lib/opportunity-fixtures.ts";
@@ -10,6 +13,7 @@ import {
 } from "./lib/report.ts";
 import { roles } from "./lib/types.ts";
 import { rubric, groupLabels, decisionLabels } from "./lib/scoring.ts";
+import { budgetAnalysis } from "./lib/budget.ts";
 import type {
   AnalystResult,
   Mode,
@@ -217,6 +221,7 @@ function ReportView({ report, showContext = true }: { report: Report; showContex
     recommendation,
   } = report;
   const unavailable = judge.availability === "unavailable";
+  const analysis = budgetAnalysis(report);
   return (
     <div className="report-content">
       <div className="report-title">
@@ -261,6 +266,23 @@ function ReportView({ report, showContext = true }: { report: Report; showContex
           <strong>{money(budget.budget_gap, budget.currency)}</strong>
         </div>
       </div>
+      <div className="ba-summary">
+        <div><span>Zostávajúci rozpočet</span><strong>{money(analysis.remaining, budget.currency)}</strong></div>
+        <div><span>Pokrytie nákladov rozpočtom</span><strong>{analysis.coverage === null ? "—" : `${analysis.coverage}%`}</strong></div>
+      </div>
+      {report.cost_estimate && <section className="ba-scenarios" aria-label="Rozsah odhadu nákladov">
+        {analysis.range.map((item, index) => <div key={item.label}><span>{["Nízky odhad", "Základný odhad", "Vysoký odhad"][index]}</span><strong>{money(item.cost, budget.currency)}</strong><small>Chýbajúce financie: {money(item.gap, budget.currency)}</small></div>)}
+      </section>}
+      {analysis.alternatives.length > 0 && <section className="ba-improvements" aria-label="Možné zlepšenia">
+        <h3>Možné zlepšenia</h3>
+        {analysis.alternatives.map((item, index) => <article className="ba-improvement" key={index}>
+          <h4>{item.title}</h4><p>{item.rationale}</p>
+          {item.saving !== null && <p>Upravený odhad: {money(item.cost, budget.currency)} · medzera: {money(item.gap, budget.currency)}</p>}
+          <p><strong>Dôsledky:</strong> {item.tradeoff}</p><p className="ba-basis">{item.cost_basis}</p>
+          {!!item.source_ids.length && <p>Zdroje: {item.source_ids.join(", ")}</p>}
+        </article>)}
+        <p className="ba-basis">Samostatné alternatívy; úspory sa nesčítavajú. Upravené náklady zostávajú podmienenými odhadmi.</p>
+      </section>}
       <Scorecard report={report} />
       <p className="round-count">
         Jedno kolo analýzy · pri nízkom skóre sa hodnotenie ukončí
@@ -383,7 +405,7 @@ function ComparisonView({ report }: { report: OpportunityReport }) {
       const chosen = candidate.id === report.recommended_candidate_id;
       return <article className={`candidate-option ${chosen ? "chosen" : ""}`} key={candidate.id}>
         <div className="scorecard-header"><div><span className="eyebrow">{chosen ? "ODPORÚČANÁ MOŽNOSŤ" : "POSUDZOVANÁ MOŽNOSŤ"}</span>
-          <h3>{candidate.title}</h3></div><strong className="total-score">{score.average?.toFixed(2) ?? "—"}<small> / 10</small></strong></div>
+          <h3 className="candidate-title">{candidate.id !== "toilets" && <img src={candidate.id === "cottage" ? cottageImage : parkingImage} alt="" width={48} height={48} />}{candidate.title}</h3></div><strong className="total-score">{score.average?.toFixed(2) ?? "—"}<small> / 10</small></strong></div>
         <p><strong>{decisionLabels[score.decision]}</strong></p>
         <p>Modelový odhad: {money(detail.proposal.estimated_cost, detail.proposal.currency)} · medzera {money(detail.budget_figures.budget_gap,detail.proposal.currency)}</p>
         <p className="figures-note">{candidate.cost_basis}</p>
@@ -663,42 +685,17 @@ export default function App() {
     <>
       <header className="site-header">
         <a className="brand" href="#">
-          <span className="brand-mark">
-            <Icon name="leaf" size={23} />
-          </span>
-          <span>
-            invest<span className="brand-light">advisor</span>
-            <span className="brand-dot">.</span>
-          </span>
+          <span className="brand-mark" aria-hidden="true">ia</span>
+          <span>Invest <span className="brand-light">Advisor</span></span>
         </a>
-        <div className="header-right">
-          <span className="header-tag">CESTOVNÝ RUCH · S ROZVAHOU</span>
-          <span className="demo-pill">Ukážkové prostredie</span>
-        </div>
+        <span className="demo-pill">Ukážkové prostredie</span>
       </header>
       <main>
         <section className="hero">
-          <div>
-            <div className="hero-kicker">
-              <span /> MIESTNY POTENCIÁL. INFORMOVANÉ ROZHODNUTIA.
-            </div>
-            <h1>
-              Dobré miesta si zaslúžia
-              <br />
-              <em>premyslené investície.</em>
-            </h1>
-            <p>
-              Prvý pohľad na váš ďalší projekt v cestovnom ruchu.
-              <br className="desktop-break" /> Štyri pohľady, ich podklady a
-              cesta k ďalšiemu kroku.
-            </p>
-          </div>
-          <div className="region-stamp">
-            <Icon name="pin" size={19} />
-            <div>
-              <strong>Prešov / Poloniny</strong>
-              <span>JEDEN REGIÓN. PRVÝ KROK.</span>
-            </div>
+          <div><h1>Invest Advisor<span className="brand-dot">.</span></h1>
+            <p>Zadajte miesto, cieľ a rozpočet. Porovnáme tri možnosti investície.</p></div>
+          <div className="region-stamp"><Icon name="pin" size={19} />
+            <div><strong>Prešov / Poloniny</strong><span>REGIONÁLNY KONTEXT</span></div>
           </div>
         </section>
         <div className="workspace">
@@ -712,7 +709,7 @@ export default function App() {
               <fieldset disabled={loading} className="form-fields">
                 <legend className="sr-only">Návrh a režim posúdenia</legend>
                 <div className="mode-control" aria-label="Režim posúdenia">
-                  <button
+                  <Button
                     type="button"
                     aria-pressed={mode === "saved_demo"}
                     onClick={() => changeMode("saved_demo")}
@@ -720,8 +717,8 @@ export default function App() {
                   >
                     <Icon name="file" size={15} />
                     Uložené demo
-                  </button>
-                  <button
+                  </Button>
+                  <Button
                     type="button"
                     aria-pressed={mode === "live"}
                     onClick={() => changeMode("live")}
@@ -729,14 +726,14 @@ export default function App() {
                   >
                     <span className="live-dot" />
                     Naživo
-                  </button>
+                  </Button>
                 </div>
                 <p className="mode-help">
                   {mode === "saved_demo"
                     ? "Vopred pripravené analýzy a skóre. Podklady môžu obsahovať reálne historické údaje."
                     : "Odošle váš návrh službe na posúdenie."}
                 </p>
-                {mode === "live" && <button type="button" className="text-button" onClick={() => resetScenario("real_context")}>Načítať príklad: Nová Sedlica</button>}
+                {mode === "live" && <Button type="button" className="text-button" onClick={() => resetScenario("real_context")}>Načítať príklad: Nová Sedlica</Button>}
                 {mode === "saved_demo" && (
                   <label>
                     Uložený príklad
@@ -803,16 +800,16 @@ export default function App() {
                   <div className="edited-note">
                     Upravili ste vstupy uloženého príkladu. Pre nové posúdenie
                     použite režim Naživo alebo{" "}
-                    <button
+                    <Button
                       type="button"
                       onClick={() => resetScenario(scenario)}
                     >
                       obnovte uložené vstupy
-                    </button>
+                    </Button>
                     .
                   </div>
                 )}
-                <button type="submit" className="analyze-button">
+                <Button type="submit" className="analyze-button">
                   {loading ? (
                     <>
                       <span className="button-spinner" />
@@ -826,16 +823,16 @@ export default function App() {
                       <Icon name="arrow" size={19} />
                     </>
                   )}
-                </button>
+                </Button>
               </fieldset>
               {loading && (
-                <button
+                <Button
                   className="text-button cancel-button"
                   type="button"
                   onClick={() => active.current?.abort()}
                 >
                   Zrušiť
-                </button>
+                </Button>
               )}
               {error && (
                 <div className="error-message" role="alert">
@@ -843,7 +840,7 @@ export default function App() {
                   <div>
                     <strong>Posúdenie sa nepodarilo.</strong>
                     <p>{error}</p>
-                    <button
+                    <Button
                       className="text-button"
                       type="button"
                       onClick={() => {
@@ -852,7 +849,7 @@ export default function App() {
                       }}
                     >
                       Obnoviť uložené demo
-                    </button>
+                    </Button>
                   </div>
                 </div>
               )}

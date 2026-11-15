@@ -40,6 +40,8 @@ export type PreparedContext = {
 };
 export type AnalystResult = {
   role: Role;
+  score?: number | null;
+  score_reason?: string | null;
   availability: Availability;
   error: string | null;
   summary: string;
@@ -77,12 +79,35 @@ export type ScoreSummary = {
 };
 export type Recommendation = {
   outcome: Outcome;
+  score?: number | null;
+  score_reason?: string | null;
   rationale: string[];
   changes_or_next_steps: string[];
   limitations: string[];
+  improvements?: {
+    title: string;
+    rationale: string;
+    tradeoff: string;
+    cost_line_index: number | null;
+    proposed_quantity: number | null;
+    proposed_unit_cost: number | null;
+    cost_basis: string;
+    source_ids: string[];
+  }[];
 };
 export type Report = {
   proposal: Proposal;
+  cost_estimate?: {
+    estimated_cost: number | null;
+    low: number | null;
+    high: number | null;
+    currency: string;
+    basis: string;
+    breakdown: { label: string; quantity: number; unit: string; unit_cost: number; total: number }[];
+    assumptions: string[];
+    missing_data: string[];
+    source_ids: string[];
+  };
   context: PreparedContext;
   results: AnalystResult[];
   judge_review: JudgeReview;

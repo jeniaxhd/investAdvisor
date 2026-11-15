@@ -111,6 +111,17 @@ single-project assessment is in backend/assessment.py, the review calls in
 investadvisor/review.py, and the UI in frontend/src/App.tsx. See docs/scoring.md
 for current fields and behavior; older repeat-loop notes are superseded.
 
+The minimal interface uses shared CSS tokens, a common Button and local topic
+images while retaining the place-first comparison, sources and 20-criterion
+scorecards. Budget details show remaining funds and coverage without combining
+independent improvement alternatives.
+
+Legacy POST /assess estimates cost once before the scored round (seven calls
+without technical retries). It ignores the old user cost field and validates a
+conditional low/base/high estimate and itemized totals. Its optional cost and
+improvement fields do not change the six-call POST /recommend workflow, whose
+three prepared candidate costs remain explicitly synthetic demo assumptions.
+
 ## Run locally
 
 Requires Python 3.11+ and Node.js 22.18+ (Node 24 recommended). Run from the

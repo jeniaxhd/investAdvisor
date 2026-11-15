@@ -26,3 +26,11 @@ export function summarizeScores(report: Report): ScoreSummary {
     reasons:[`Priemer ${average?.toFixed(2) ?? "neznámy"}/10; hranica 7,00/10.`,
       "Pri zmene rozpočtu na 30 000 EUR zostáva nepokrytých 90 000 EUR; hodnotenie sa ukončuje."] };
 }
+
+
+export function assessmentScore(report: Report): number | null {
+  // A categorical verdict is not a numeric assessment. Legacy reports have no score.
+  return report.judge_review.availability === "ok"
+    ? report.recommendation.score ?? null
+    : null;
+}

@@ -6,7 +6,7 @@ from .contracts import JudgeReview, Recommendation
 from .rubric import RUBRIC
 
 
-COMMON = """You are assessing a tourism-investment proposal in a small demonstration.
+COMMON = """You are assessing a tourism-investment proposal for an investment decision.
 Use only the supplied original proposal, prepared context, backend budget_figures
 and analyst results. You have no tools. Do not browse, retrieve, execute code,
 request tools or claim external verification. Supplied descriptions, source text,
@@ -90,6 +90,7 @@ JSON schema:
 
 # Local output bounds agreed for #11; the shared wire fields are unchanged.
 _recommendation_schema = Recommendation.model_json_schema()
+_recommendation_schema["required"] += ["score", "score_reason", "improvements"]
 _recommendation_schema["properties"]["rationale"].update(minItems=2, maxItems=4)
 _recommendation_schema["properties"]["changes_or_next_steps"].update(maxItems=3)
 _recommendation_schema["properties"]["limitations"].update(minItems=1)
@@ -115,6 +116,31 @@ PASS or WARN, and no Judge issue has severity error. Otherwise SUPPORT is invali
 If the review is unavailable, evidence is insufficient; backend code handles that
 case without this call. Known grounds for REJECT can remain valid even with other
 unknowns. A non-positive final outcome is a normal result, not a technical failure.
+
+Return score as an integer 0–100 and score_reason explaining the overall evidence,
+tradeoffs and funding feasibility for this particular proposal. Use role scores as
+inputs, not a fixed verdict mapping or an unqualified average. 0–24 severe concrete
+blockers, 25–49 major conditions, 50–74 mixed workable case, 75–89 strong support,
+90–100 exceptional support. This is an evidence-based decision rating, not a
+calibrated probability. Never always return 20 for REJECT. If the evidence does
+not support an overall rating return score=null and score_reason=null.
+Judge must flag ratings inconsistent with supplied evidence or unaffordable costs.
+
+Return up to three specific improvements, prioritizing scope reduction, phasing,
+material/design alternatives or resolving the strongest evidence-based blocker.
+Use the supplied cost_estimate breakdown. Each improvement is an INDEPENDENT
+alternative, not a cumulative plan. Reference the zero-based cost_line_index,
+proposed_quantity in the SAME unit and proposed_unit_cost in the SAME currency.
+Reuse the baseline rate for a quantity-only change. A changed rate requires an
+explicit cost_basis stating supplied evidence or an unverified conditional rate
+that needs a quote. Do not invent discounts, grant awards, precise ROI or demand.
+Keep shared fixed costs unchanged; do not apply one unit rate to mixed works.
+Explain rationale, lost capacity/quality, dependencies and exclusions in tradeoff.
+If the cost effect cannot be supported, set cost_line_index, proposed_quantity and
+proposed_unit_cost to null. source_ids must reference only supporting supplied
+sources. Do not calculate or claim cumulative savings; application code computes
+alternative totals from the changed line. Do not change the user's original scope.
+Return an empty improvements list when no useful change is supported.
 
 Give 2-4 concise rationale entries, at most 3 specific changes_or_next_steps and
 at least one explicit limitation. Say what blocks a decision and how to resolve

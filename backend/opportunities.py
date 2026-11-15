@@ -222,7 +222,8 @@ async def recommend_opportunities(request: OpportunityRequest, *, call_llm: Call
                 rec=final_by_id[candidate.id].recommendation
                 if rec.outcome!=outcome_for(summaries[candidate.id]) or not 2<=len(rec.rationale)<=4 or len(rec.changes_or_next_steps)>3 or not rec.limitations:
                     raise ValueError('Explanation contradicts deterministic decision')
-                candidate.report.recommendation=rec
+                candidate.report=Report.model_validate({**candidate.report.model_dump(mode='json'),
+                    'recommendation':rec.model_dump(mode='json')})
             rationale=final.rationale;limitations=final.limitations
         except LLMConfigurationError:
             raise AssessmentError('Konfigurácia LLM nie je platná. Skontrolujte nastavenia backendu.',503) from None

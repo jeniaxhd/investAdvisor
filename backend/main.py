@@ -10,11 +10,11 @@ from backend.assessment import (
 from backend.llm_client import call_llm
 from investadvisor.analysts import CallLLM
 from investadvisor.review import make_recommendation, review_analyses
-from shared.contracts import AnalystResult, BudgetFigures, JudgeReview, PreparedContext, Proposal, Report
+from shared.contracts import CostEstimate, AnalystResult, BudgetFigures, JudgeReview, PreparedContext, Proposal, Report
 
 from backend.opportunities import OpportunityRequest, OpportunityReport, recommend_opportunities
 
-app = FastAPI(title="InvestAdvisor demo")
+app = FastAPI(title="Invest Advisor")
 
 
 @app.get("/health")
@@ -41,6 +41,7 @@ def get_review_stages(llm: Annotated[CallLLM, Depends(get_llm_client)]) -> Revie
     async def recommend(payload):
         return await make_recommendation(
             *inputs(payload), JudgeReview.model_validate(payload["judge_review"]), call_llm=llm,
+            cost_estimate=CostEstimate.model_validate(payload["cost_estimate"]) if payload.get("cost_estimate") else None,
         )
 
     return judge, recommend

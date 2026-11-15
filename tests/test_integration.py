@@ -15,6 +15,7 @@ from backend import llm_client
 from backend.main import app
 from shared.contracts import Report
 from shared.prompts import ANALYST_PROMPTS
+from backend.cost_estimation import COST_PROMPT
 from shared.review_prompts import JUDGE_PROMPT, RECOMMENDATION_PROMPT
 
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
@@ -58,6 +59,8 @@ def test_endpoint_to_plain_sdk_messages(monkeypatch, case, expected_calls, round
         proposal["available_budget"] = 30000
     if case == "missing_budget":
         proposal["available_budget"] = None
+    proposal["estimated_cost"] = None
+    expected_calls += 1
     requests, options, counts = [], [], Counter()
     started, completed = set(), set()
     all_started = None
@@ -70,6 +73,15 @@ def test_endpoint_to_plain_sdk_messages(monkeypatch, case, expected_calls, round
         assert body["messages"][0]["role"] == "user"
         payload = json.loads(body["messages"][0]["content"])
         requests.append((body["system"], payload))
+        if body["system"] == COST_PROMPT:
+            assert "available_budget" not in payload["proposal"]
+            result = {"estimated_cost": 120000, "low": 100000, "high": 150000, "currency": "EUR",
+                "basis": "Offline injected cost estimate", "breakdown": [{"label": "Construction",
+                "quantity": 30, "unit": "spaces", "unit_cost": 4000, "total": 120000}],
+                "assumptions": ["Indicative rate"], "missing_data": [], "source_ids": []}
+            return httpx2.Response(200, json={"id": "offline-cost", "type": "message", "role": "assistant",
+                "model": "test-model", "content": [{"type": "text", "text": json.dumps(result)}],
+                "stop_reason": "end_turn", "usage": {"input_tokens": 1, "output_tokens": 1}})
         assert payload["proposal"] == proposal
         assert payload["context"] == context
         expected_gap = {"lower_budget": 90000, "missing_budget": None}.get(case, 30000)

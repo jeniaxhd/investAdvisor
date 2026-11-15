@@ -1,0 +1,17 @@
+Apply these files over the root of design/invest-advisor-dark-minimal (b786848).
+Then run python -m pip install -r requirements-dev.txt and restart the Python backend.
+Restart the frontend. Do not commit secrets or change the existing model configuration.
+
+Live requests ignore the legacy estimated_cost field. One additional LLM call estimates
+cost before the four analyst calls; the normal flow now has seven model calls.
+Cost estimation returns a breakdown, low/base/high range, assumptions and missing inputs.
+No live price lookup was added: rates without supplied evidence remain explicitly
+unverified assumptions, not verified current quotes. Missing scope returns unknown cost.
+Analysts and final recommendation return score (0-100 or null) and score_reason.
+The frontend never maps verdict labels to fixed scores; old saved reports show no score.
+Saved JSON fixtures are unchanged. Real provider output has not been verified with
+your local credentials. Offline Python tests: 205 passed + 90 subtests.
+Frontend tests: 23 passed; production frontend compilation passed.
+GitHub has not been changed and no pull request was created.
+
+Flow sweep: live analyst and Details panels use backend ratings and evidence, not fixture ML simulations. The text parser does not require or ask for user cost. Invalid/unavailable ratings and inconsistent cost arithmetic are rejected. Comparable grants or different currencies are not compared as total construction costs.
