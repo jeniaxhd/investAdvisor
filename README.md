@@ -1,6 +1,6 @@
 # InvestAdvisor — small hackathon demo
 
-Updated: 14 November 2026. This is the agreed **demo-only plan**. The local UI and assessment API are integrated. Saved demo works without credentials; the new batch workflow has offline integration coverage; the earlier single-project live rehearsal is historical.
+Updated: 14 November 2026. This is the agreed **demo-only plan**. The local UI and assessment API are integrated. Saved demo works without credentials; a real Claude baseline rehearsal has passed through the running UI and API.
 
 A municipality enters a place, goals/problem and available budget. The system compares three prepared demo concepts — parking, a cottage and public toilets — and recommends the highest-scoring eligible option, or explains why none qualifies. The user never chooses the facility type.
 
@@ -159,22 +159,48 @@ never silently select a saved report. Backend explanations are displayed in the 
 The browser waits up to ten minutes by default; adjust `VITE_ASSESS_TIMEOUT_MS`
 when increasing the provider timeout.
 
-## Rehearse the updated demo
+## Rehearse without a key
 
-1. Open Uložené demo → **Dostupné historické podklady**. Inspect all three
-   options and the no-recommendation result. Expand each to inspect its 20 scores.
-2. Select **Doplnené podmienky · hypotetický scenár**. Public toilets are
-   recommended at 8.00/10; the fulfilled prerequisites are explicitly synthetic.
-3. Switch to Naživo and load Nová Sedlica. The hypothetical request is reset to
-   the ordinary place-first example. One real run makes six model requests.
-4. Enter another goal/budget in live mode; every candidate must retain those
-   original inputs. Edited saved requests cannot reuse an unrelated report.
+1. Leave **Uložené demo** selected, choose the baseline and click **Posúdiť návrh**.
+   Show four cards, Judge review, recommendation and supplied €120,000 cost /
+   €90,000 budget / €30,000 gap. All saved results are prewritten synthetic examples.
+2. Choose **Rovnaký návrh · nižší rozpočet**. Its fixed €30,000 budget gives a
+   €90,000 gap. Editing a saved proposal requires restoring its matching inputs.
+3. Choose **Nepodložené tvrdenie · výhrada Judge**. Show Demand's deliberately
+   unsupported 25% growth claim, Judge's error and the recommendation addressing it.
+4. Show **Nedostupný Judge · chybový príklad**, then **Chýbajúci rozpočet · neznáme
+   údaje**. Missing evidence stays unknown; an unavailable Judge cannot imply approval.
+5. Expand context and comparables: synthetic/assumed/observed labels and grant vs
+   full-project costs remain visible. Saved reports use synthetic context; live mode uses the prepared Poloniny snapshot.
+   Local demand, parcel permissions and investment outcomes remain unknown.
+6. Try **Naživo** without a configured key: show the readable error and explicitly
+   return to **Uložené demo**. A saved result is never presented as a fresh model run.
 
-Run `.venv/bin/python -m pytest -q`, then frontend `npm test` and `npm run build`.
-Checks cover threshold boundaries, strict scores, complete criteria, source IDs,
-blockers, unknown figures, ordinary SDK messages, six-call ordering and failure
-handling. Test stand-ins do not establish live model reasoning quality.
+For a provider-independent integration rehearsal:
 
-The earlier 14 November live parking rehearsal predates the scoring change.
-See [docs/rehearsal.md](docs/rehearsal.md) for historical notes. Current editable
-workflow: [parallel-workflow.drawio](docs/diagrams/parallel-workflow.drawio).
+```sh
+.venv/bin/python -m pytest -q
+cd frontend
+npm test
+npm run build
+```
+
+On Windows, replace the Python path with `.\.venv\Scripts\python.exe`.
+`tests/test_integration.py` runs the actual `/assess` endpoint, analysts, Judge,
+recommendation and Anthropic SDK. Only provider HTTP is replaced with deterministic
+fixtures. It checks overlapping analyst calls, six-request ordering, a second
+budget, missing budget, an unsupported-claim fixture, one technical retry, partial
+unavailability, fixed inputs/feedback and the three-round limit. Every SDK request
+is inspected for ordinary messages with no tools/functions/search configuration.
+These tests verify integration, **not Claude's reasoning quality**.
+
+The live baseline was verified on 14 November 2026 with `claude-sonnet-4-6`: four
+analysts, Judge and recommendation completed three rounds, retained the €30,000 gap
+and returned REJECT. See [docs/rehearsal.md](docs/rehearsal.md) for the check record
+and additional manual scenarios.
+See [docs/assessment.md](docs/assessment.md) for endpoint/configuration details and
+[frontend/README.md](frontend/README.md) for the detailed UI walkthrough.
+
+Current editable diagram: [parallel-workflow.drawio](docs/diagrams/parallel-workflow.drawio).
+The originally supplied [final_not_really.drawio](docs/diagrams/final_not_really.drawio)
+is historical and contains features removed from this demo.
